@@ -15,7 +15,7 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
-from . import ops
+from meterread.degrade import ops
 
 ORDER = ["perspective", "glare", "dirt", "defocus", "motion_blur", "low_light", "cheap_phone"]
 STATIC = {"perspective", "glare", "dirt"}

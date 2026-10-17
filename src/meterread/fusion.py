@@ -1,4 +1,4 @@
-﻿"""Exact product-of-experts fusion of independent wheel probabilities and a ledger prior.
+"""Exact product-of-experts fusion of independent wheel probabilities and a ledger prior.
 
 Probabilities and expected absolute error are exact *under the factorized image
 model and finite-window prior*. They are not guarantees about real-world risk.
@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
 import torch
-from .history.prior import DeltaPrior
+from meterread.history.prior import DeltaPrior
 
 
 def fit_temperature(logits: torch.Tensor, labels: torch.Tensor, iters: int = 80) -> float:

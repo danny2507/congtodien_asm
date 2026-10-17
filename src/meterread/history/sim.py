@@ -1,4 +1,4 @@
-﻿"""Synthetic monthly readings for rental rooms + controlled history errors.
+"""Synthetic monthly readings for rental rooms + controlled history errors.
 
 This is the placeholder generator (má»¥c 4.3). Its parameters are hand-set until
 the real ledger (sá»• Ä‘iá»‡n nÆ°á»›c) arrives; then `fit_from_ledger` should replace

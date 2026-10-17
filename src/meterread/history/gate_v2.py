@@ -5,7 +5,7 @@ observed OCR distributions, ledger priors and their competing MAP readings.
 """
 from __future__ import annotations
 import numpy as np
-from .gate import FEATURE_NAMES, Evidence, fusion_map
+from meterread.history.gate import FEATURE_NAMES, Evidence, fusion_map
 
 EXTRA_NAMES = (
     'strong_confidence', 'strong_image_map_prob', 'image_strong_map_prob',

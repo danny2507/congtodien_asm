@@ -1,4 +1,4 @@
-﻿"""Metrics for integer-wheel readings and selective, model-based decisions."""
+"""Metrics for integer-wheel readings and selective, model-based decisions."""
 from __future__ import annotations
 import numpy as np
 

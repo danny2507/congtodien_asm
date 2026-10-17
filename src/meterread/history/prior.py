@@ -17,7 +17,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import stats
 
-from .sim import SEASON, ObservedHistory
+from meterread.history.sim import SEASON, ObservedHistory
 
 
 @dataclass

@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
 import torch
-from .prior import ConsumptionPrior
-from .sim import ObservedHistory
+from meterread.history.prior import ConsumptionPrior
+from meterread.history.sim import ObservedHistory
 
 FEATURE_NAMES = (
     'has_history', 'observed_fraction', 'log_history_length', 'log_elapsed_months',
@@ -49,7 +49,7 @@ def _digits(values, n):
 
 
 def make_evidence(probs, history: ObservedHistory | None, frame_probs=None, *, precomputed_prior=None):
-    from ..evaluate_sr_history import ledger_consistent
+    from meterread.history.validation import ledger_consistent
     probs = np.asarray(probs, dtype=np.float64)
     if probs.ndim != 2 or not len(probs) or probs.shape[1] != 10 or not np.isfinite(probs).all() or (probs < 0).any() or (probs.sum(1) <= 0).any():
         raise ValueError('Expected finite nonnegative wheel probabilities')

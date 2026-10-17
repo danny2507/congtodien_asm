@@ -7,3 +7,6 @@ data/processed/
 runs/
 *.pt
 *.pth
+*.cbm
+artifacts/tools/
+~$*

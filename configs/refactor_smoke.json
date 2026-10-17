@@ -1,0 +1,25 @@
+{
+  "seed": 137,
+  "device": "auto",
+  "amp": true,
+  "batch_size": 4,
+  "num_workers": 0,
+  "cpu_threads": 4,
+  "recognizer_args": {"n_digits": 6, "width": 8, "hidden": 32},
+  "data": {
+    "train_size": 8, "val_size": 4, "test_size": 4,
+    "image_hw": [32, 96], "n_int": 5, "n_dec": 1,
+    "levels": [0, 2, 4], "p_roll": 0.3,
+    "cache": true, "upscale": 2, "n_frames": 5
+  },
+  "sr": {
+    "model_args": {"upscale": 2, "base": 8, "blocks": 1, "growth": 4},
+    "discriminator_args": {"base": 8, "n_layers": 2}
+  },
+  "training": {
+    "warmup_epochs": 1, "branch_epochs": 1, "lr": 0.0002,
+    "pretrain_hr_epochs": 1, "joint_ocr": true, "ema_decay": 0.995,
+    "lambda_l1": 10.0, "lambda_ocr": 1.0, "lambda_perceptual": 0.1,
+    "lambda_kl": 0.2, "kl_temperature": 2.0, "lambda_adv": 0.01
+  }
+}
