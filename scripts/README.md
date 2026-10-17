@@ -1,13 +1,12 @@
-# Launcher
+# Pipeline PowerShell
 
-Các file Python ở đây có hậu tố `_depreciated`, chờ xóa trong commit sau. Dùng `python -m <module>` hoặc import trực tiếp từ các package sau:
+Thư mục này chứa các quy trình Windows đang dùng và gọi thẳng package chính:
 
-| Launcher | Package |
+| File | Công việc |
 |---|---|
-| `download_*_depreciated.py`, `prepare_*_depreciated.py` | `meterread.preparation` |
-| `train_extended_recognizer_depreciated.py` | `meterread.training.recognizer` |
-| `report_*_depreciated.py`, `build_report_visuals_depreciated.py`, `export_teacher_report_depreciated.py` | `meterread.reporting` |
-| `analyze_history_abstention_depreciated.py`, `freeze_gate_confirmation_depreciated.py`, `verify_components_depreciated.py` | `meterread.analysis` |
-| `make_demo_depreciated.py` | `meterread.inference.make_demo` |
+| `setup.ps1` | Tạo môi trường và cài dependency |
+| `run_pipeline.ps1` | Train/eval pilot |
+| `run_sr_experiments.ps1` | Chuẩn bị dữ liệu và chạy thí nghiệm SR/OCR |
+| `export_report_illustrated.ps1` | Sinh hình, draw.io và xuất báo cáo |
 
-Các file `.ps1` vẫn là quy trình setup/train/export trên Windows và gọi thẳng package chính. Lệnh thống nhất: `python -m meterread workflows`. Xem [API và dataloader](../docs/PROJECT_STRUCTURE.md), [danh sách file chờ xóa](../docs/DEPRECIATED.md).
+Launcher Python cũ nằm trong `scripts_depreciated/`, chờ xóa cùng các thư mục compatibility. Lệnh thống nhất: `python -m meterread workflows`. Xem [API và dataloader](../docs/PROJECT_STRUCTURE.md), [danh sách thư mục/file chờ xóa](../docs/DEPRECIATED.md).

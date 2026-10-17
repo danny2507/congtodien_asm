@@ -1,6 +1,6 @@
 # Cấu trúc và API
 
-Code chính nằm trong `src/meterread/`. Các module phẳng và script tương thích cũ có hậu tố `_depreciated`, chờ xóa trong commit sau; chỉnh sửa và import từ package bên dưới. Xem [danh sách chuyển đổi](DEPRECIATED.md).
+Code chính nằm trong `src/meterread/`. Các module/script tương thích cũ được gom vào `src/meterread/compat_depreciated/` và `scripts_depreciated/`; test tương thích nằm trong `tests/compat_depreciated/`. Các thư mục này chờ xóa trong commit sau. Chỉnh sửa và import từ package bên dưới. Xem [danh sách chuyển đổi](DEPRECIATED.md).
 
 | Thư mục | Trách nhiệm |
 |---|---|
@@ -93,7 +93,7 @@ run_workflow("evaluate-sr", [
 .venv/Scripts/python.exe -m pytest -q
 ```
 
-Dùng `python -m meterread.training.super_resolution`, `python -m meterread.evaluation.super_resolution` hoặc CLI thống nhất ở trên. Launcher chuyển tiếp chỉ còn ở tên có hậu tố `_depreciated`; đường dẫn cũ đã được thay trong tài liệu, test và pipeline PowerShell. Cài editable bằng `pip install -e . --no-deps` trong môi trường đã có dependency để thêm lệnh `meterread`. Khi cài package sang máy khác, đặt `METERREAD_ROOT` trỏ tới thư mục cấu hình/dữ liệu/checkpoint.
+Dùng `python -m meterread.training.super_resolution`, `python -m meterread.evaluation.super_resolution` hoặc CLI thống nhất ở trên. Launcher chuyển tiếp chỉ còn trong các thư mục `_depreciated`; tài liệu, test chính và pipeline PowerShell gọi package chính. Cài editable bằng `pip install -e . --no-deps` trong môi trường đã có dependency để thêm lệnh `meterread`. Khi cài package sang máy khác, đặt `METERREAD_ROOT` trỏ tới thư mục cấu hình/dữ liệu/checkpoint.
 
 Smoke dùng 8 train / 4 val / 4 test, train OCR từ đầu, chạy warm-up → nonGAN → GAN với joint OCR/EMA. Đây là kiểm tra chạy xuyên pipeline; kết quả nghiên cứu và báo cáo trước đó giữ nguyên.
 
