@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "amp": true,
+  "batch_size": 8,
+  "num_workers": 0,
+  "cpu_threads": 4,
+  "data": {
+    "train_size": 64,
+    "val_size": 16,
+    "test_size": 24,
+    "image_hw": [32, 128],
+    "n_int": 5,
+    "n_dec": 1,
+    "levels": [0, 1, 2, 3, 4, 5],
+    "p_roll": 0.3,
+    "cache": true
+  },
+  "recognizer": {
+    "model_args": {"n_digits": 6, "width": 8, "hidden": 32},
+    "epochs": 1,
+    "lr": 0.001,
+    "degraded_weight": 0.25
+  },
+  "restorer": {
+    "model_args": {"base": 8, "depth": 2, "z_dim": 8},
+    "discriminator_args": {"base": 8, "n_layers": 2},
+    "epochs": 1,
+    "lr": 0.0002,
+    "lambda_l1": 10.0,
+    "lambda_ocr": 1.0,
+    "lambda_perceptual": 0.1,
+    "lambda_adv": 0.05,
+    "lambda_diversity": 0.01
+  }
+}

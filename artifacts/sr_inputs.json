@@ -1,0 +1,6 @@
+{
+  "data/processed/extra_dbortnik/manifest.csv": "749788ebe2c92f00e17522a3ebd7e57b73174542a9c94ad237b9a01a1c7642ea",
+  "data/processed/extra_yamaton/manifest.csv": "66cfcbc98bea46a45415579824b50a5094ae7efa53ce5ba73b209480c2f8bd0a",
+  "data/pretrained/RealESRGAN_x2plus.pth": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+  "runs/extended_recognizer_v2/recognizer.pt": "e970f8d0b8bcdb35dffa8ae5b5e954a8a662a278f6741ebadbc995b148987fef"
+}

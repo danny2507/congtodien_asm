@@ -1,0 +1,32 @@
+{
+  "Bicubic_1": {
+    "compared": 2422,
+    "label_differences": 0,
+    "prediction_differences": 0
+  },
+  "Bicubic_logit_sum_5": {
+    "compared": 2304,
+    "label_differences": 0,
+    "prediction_differences": 0
+  },
+  "SR_nonGAN_1": {
+    "compared": 2422,
+    "label_differences": 0,
+    "prediction_differences": 0
+  },
+  "SR_nonGAN_logit_sum_5": {
+    "compared": 2304,
+    "label_differences": 0,
+    "prediction_differences": 0
+  },
+  "Joint_student_1": {
+    "compared": 2422,
+    "label_differences": 0,
+    "prediction_differences": 0
+  },
+  "Joint_student_logit_sum_5": {
+    "compared": 2304,
+    "label_differences": 0,
+    "prediction_differences": 0
+  }
+}

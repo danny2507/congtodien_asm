@@ -1,0 +1,19 @@
+{
+  "seed": 2026101703,
+  "data_seed": 2026101703,
+  "batch_size": 8,
+  "base_checkpoint": "data/pretrained/RealESRGAN_x2plus.pth",
+  "recognizer_checkpoint": "runs/sr_mixed/recognizer.pt",
+  "data": {
+    "manifest": "data/processed/extra_dbortnik/manifest.csv",
+    "train_size": 512, "val_size": 128, "test_size": 128,
+    "synthetic_sizes": {"train": 256, "val": 64, "test": 64},
+    "image_hw": [48, 192], "n_int": 6, "n_dec": 0,
+    "levels": [0, 1, 2, 3, 4, 5], "p_roll": 0.3,
+    "cache": true, "upscale": 2, "n_frames": 3
+  },
+  "training": {
+    "epochs": 3, "lr": 0.00002,
+    "lambda_ocr": 0.1, "lambda_kl": 0.05, "lambda_anchor": 0.25
+  }
+}

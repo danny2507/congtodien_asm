@@ -1,0 +1,63 @@
+{
+  "model": "RealESRGAN_x2plus",
+  "scope": "Official pretrained general-image blind super-resolution x2; not license-plate-specific; not trained on this project data",
+  "source_repo": "https://github.com/xinntao/Real-ESRGAN",
+  "release_tag": "v0.2.1",
+  "download_url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+  "download_date": "2026-10-14",
+  "bytes": 67061725,
+  "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+  "release_asset_digest": null,
+  "license": "BSD-3-Clause (upstream repository LICENSE; no separate weight license found in release)",
+  "realesrgan_source_commit": "a4abfb2979a7bbff3f69f58f58ae324608821e27",
+  "basicsr_source_repo": "https://github.com/XPixelGroup/BasicSR",
+  "basicsr_source_commit": "8d56e3a045f9fb3e1d8872f92ee4a4f07f886b0a",
+  "basicsr_license": "Apache-2.0",
+  "architecture": {
+    "class": "RRDBNet",
+    "num_in_ch": 3,
+    "num_out_ch": 3,
+    "num_feat": 64,
+    "num_block": 23,
+    "num_grow_ch": 32,
+    "scale": 2
+  },
+  "architecture_notes": "x2 pixel-unshuffle2 yields12 input channels; two nearest-neighbor2x stages; RRDB residual scaling0.2. Input H,W must be even or padded then cropped.",
+  "static_checkpoint_inspection": {
+    "container": "PyTorch ZIP",
+    "entry_strings_first": [
+      "params_ema",
+      "conv_first.weight",
+      "storage",
+      "94766516466256",
+      "cpu",
+      "conv_first.bias",
+      "94766550975728",
+      "body.0.rdb1.conv1.weight",
+      "94766550976656",
+      "body.0.rdb1.conv1.bias",
+      "94766550977264",
+      "body.0.rdb1.conv2.weight",
+      "94766550978144",
+      "body.0.rdb1.conv2.bias",
+      "94766516475552",
+      "body.0.rdb1.conv3.weight",
+      "94766516476112",
+      "body.0.rdb1.conv3.bias"
+    ],
+    "pickle_globals": [
+      "collections OrderedDict",
+      "torch FloatStorage",
+      "torch._utils _rebuild_tensor_v2"
+    ],
+    "inspection_method": "zipfile+pickletools.genops only; no unpickle/torch.load/code execution"
+  },
+  "reference_files_sha256": {
+    "arch_util.py": "be2cec6482fba5455cc1f03ff40da84a89e27feadf886018a4fa7b97b8a1bb55",
+    "BasicSR_LICENSE.txt": "5447872f21ddc29dc0dc060d5c885513c01c904e9da9931bba69898a6fb4d415",
+    "Real-ESRGAN_inference.py": "389af1172b8ae830dc940283a5e7197d05ab6d9ec15c673bb383c03d957f84bf",
+    "Real-ESRGAN_LICENSE.txt": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2",
+    "rrdbnet_arch.py": "6aa8eb3f77e918b90eeff4ebfaf8745abe0c40eb8fcc03abbc1928693d70ab58",
+    "sources.json": "7ced7066b70ba1e52bf3efc6062671836a2d62d4f14b5a64e76cdde2a683ece9"
+  }
+}

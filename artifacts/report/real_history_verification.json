@@ -1,0 +1,23 @@
+{
+  "histories": 2832,
+  "prediction_rows": 339840,
+  "source_images": 118,
+  "frozen_models": true,
+  "histories_are_simulated": true,
+  "old_image_predictions_identical": 2832,
+  "md_sha256": "8effcd8b72c07024d83325f688ef9ea349e4e855a2da64c31b7fac7f14a527e1",
+  "pdf": "REPORT_GUI_THAY_HISTORY_ANH_THAT.pdf",
+  "docx": "REPORT_GUI_THAY_HISTORY_ANH_THAT.docx",
+  "pages": 8,
+  "embedded_images": 8,
+  "tables": 6,
+  "tests_passed": 64,
+  "drawio_pages": 2,
+  "sha256": {
+    "REPORT_GUI_THAY_HISTORY_ANH_THAT.pdf": "4ac4d536b574bbcd62d2e7d2553c77cb1acecd03bc7c50123e47cdd6ef691870",
+    "REPORT_GUI_THAY_HISTORY_ANH_THAT.docx": "7f0b9e82144ba9d308be7538ad46c94ef390ca596737913d0fed7251a5e25dac",
+    "REPORT_GUI_THAY_HISTORY_ANH_THAT.md": "8effcd8b72c07024d83325f688ef9ea349e4e855a2da64c31b7fac7f14a527e1",
+    "PIPELINE_CONGTODIEN.drawio": "e92f09065bc2a228ba2472db56b3835f8c3c9db5d228776d38597481ec9942a5",
+    "artifacts/report/pipeline.png": "ab46fea81afe29f5908f341037ad1069afd54238e3255b346cd1dc9a0ced499d"
+  }
+}

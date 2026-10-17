@@ -1,0 +1,19 @@
+{
+  "pytest": {
+    "passed": 28,
+    "seconds": 7.47
+  },
+  "cuda_smoke": "all three training stages passed",
+  "pilot": "all stages completed",
+  "synthetic_cases": 960,
+  "synthetic_method_rows": 9600,
+  "real_cases": 22,
+  "real_methods": 7,
+  "demo": {
+    "truth": 31008.3,
+    "prediction": "31008.3",
+    "matches": true
+  },
+  "powershell_scripts": "syntax passed",
+  "compileall": "passed"
+}

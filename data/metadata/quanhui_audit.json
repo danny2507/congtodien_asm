@@ -1,0 +1,238 @@
+{
+  "source": "https://github.com/QuanhuiZhao/water-datasets",
+  "review_date": "2026-10-13",
+  "method": "Manual visual comparison of filename five-digit reading against original image; rectangular counter boxes manually estimated in original 320x240 coordinates. Rolling digits follow upstream filename reading; no relabeling.",
+  "selection": "24 unique readings spaced uniformly through sorted five-digit filenames, 2 excluded for uncertain legibility; selected for smoke evaluation, not a random representative benchmark.",
+  "excluded": [
+    {
+      "file": "01206.jpg",
+      "reason": "Uncertain visible digits due dirty display"
+    },
+    {
+      "file": "10248 (2).jpg",
+      "reason": "Last digits partly obscured/glared"
+    }
+  ],
+  "samples": [
+    {
+      "file": "00000 (10).jpg",
+      "label": "00000",
+      "bbox_xyxy": [
+        48,
+        89,
+        247,
+        151
+      ]
+    },
+    {
+      "file": "00012.jpg",
+      "label": "00012",
+      "bbox_xyxy": [
+        45,
+        91,
+        246,
+        151
+      ]
+    },
+    {
+      "file": "00025 (2).jpg",
+      "label": "00025",
+      "bbox_xyxy": [
+        58,
+        78,
+        255,
+        142
+      ]
+    },
+    {
+      "file": "00036 (2).jpg",
+      "label": "00036",
+      "bbox_xyxy": [
+        51,
+        80,
+        247,
+        145
+      ]
+    },
+    {
+      "file": "00048 (2).jpg",
+      "label": "00048",
+      "bbox_xyxy": [
+        59,
+        104,
+        267,
+        166
+      ]
+    },
+    {
+      "file": "00061 (2).jpg",
+      "label": "00061",
+      "bbox_xyxy": [
+        0,
+        100,
+        280,
+        185
+      ]
+    },
+    {
+      "file": "00073 (2).jpg",
+      "label": "00073",
+      "bbox_xyxy": [
+        0,
+        100,
+        285,
+        175
+      ]
+    },
+    {
+      "file": "00086 (2).jpg",
+      "label": "00086",
+      "bbox_xyxy": [
+        71,
+        75,
+        277,
+        135
+      ]
+    },
+    {
+      "file": "00098 (2).jpg",
+      "label": "00098",
+      "bbox_xyxy": [
+        24,
+        106,
+        227,
+        161
+      ]
+    },
+    {
+      "file": "00112 (2).jpg",
+      "label": "00112",
+      "bbox_xyxy": [
+        49,
+        102,
+        251,
+        164
+      ]
+    },
+    {
+      "file": "00130.jpg",
+      "label": "00130",
+      "bbox_xyxy": [
+        40,
+        84,
+        249,
+        147
+      ]
+    },
+    {
+      "file": "00152 (2).jpg",
+      "label": "00152",
+      "bbox_xyxy": [
+        0,
+        90,
+        290,
+        175
+      ]
+    },
+    {
+      "file": "00194 (2).jpg",
+      "label": "00194",
+      "bbox_xyxy": [
+        0,
+        100,
+        275,
+        180
+      ]
+    },
+    {
+      "file": "00277 (2).jpg",
+      "label": "00277",
+      "bbox_xyxy": [
+        52,
+        75,
+        259,
+        147
+      ]
+    },
+    {
+      "file": "00424.jpg",
+      "label": "00424",
+      "bbox_xyxy": [
+        79,
+        90,
+        282,
+        163
+      ]
+    },
+    {
+      "file": "00554.jpg",
+      "label": "00554",
+      "bbox_xyxy": [
+        64,
+        92,
+        272,
+        150
+      ]
+    },
+    {
+      "file": "00795 (2).jpg",
+      "label": "00795",
+      "bbox_xyxy": [
+        38,
+        82,
+        251,
+        144
+      ]
+    },
+    {
+      "file": "02364.jpg",
+      "label": "02364",
+      "bbox_xyxy": [
+        65,
+        53,
+        259,
+        116
+      ]
+    },
+    {
+      "file": "04583.jpg",
+      "label": "04583",
+      "bbox_xyxy": [
+        64,
+        75,
+        274,
+        139
+      ]
+    },
+    {
+      "file": "05724.jpg",
+      "label": "05724",
+      "bbox_xyxy": [
+        0,
+        100,
+        280,
+        185
+      ]
+    },
+    {
+      "file": "19541.jpg",
+      "label": "19541",
+      "bbox_xyxy": [
+        37,
+        111,
+        247,
+        178
+      ]
+    },
+    {
+      "file": "99986.jpg",
+      "label": "99986",
+      "bbox_xyxy": [
+        49,
+        80,
+        263,
+        146
+      ]
+    }
+  ]
+}

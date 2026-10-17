@@ -1,0 +1,32 @@
+{
+  "completed_utc": "2026-10-15T10:10:56.711826+00:00",
+  "dataset_counts": {
+    "train": 4096,
+    "validation": 1024,
+    "test": 2048,
+    "ood": 1024
+  },
+  "monthly_ledger_rows": 87339,
+  "room_splits_disjoint": true,
+  "data_hashes_verified": true,
+  "selected_method": "mlp37_soft",
+  "inference_missing_history_fallback_verified": true,
+  "inference_unrelated_history_demo_effective_weight": 3.73060384880272e-05,
+  "inference_matches_cached_ocr": true,
+  "sha256": {
+    "src/meterread/history/gate.py": "f34b25502aa92e031901715bba074678dc47ca5e6263f8f3749d97df524196a2",
+    "src/meterread/train_history_gate.py": "e24185c1a75544ae5e0aa698406314a1b58dcc1ffca94d74b189db2dab7fd0f3",
+    "src/meterread/infer_history_gate.py": "b78c598d9b56d41b570735d76cad21ddebc8bc33fec5423e64e8d4db09484b5e",
+    "scripts/report_history_gate.py": "ec64653de7b3c65b0191b8af22da8cd345a9949a2435cebbf97aa880ff25b1bd",
+    "tests/test_history_gate.py": "c7db579b13e6d8f5eed606fe6356ff14264e0aededcff3c85ef0decfededf2ea",
+    "runs/learned_history_gate/gate.pt": "64d30c52bb6c46317e412ce8633de2cb2fa4b676d1e3f267c64c3af15f197011",
+    "runs/learned_history_gate/calibration.json": "aa39f1ec067a9b45cfb989b5332370e6c486e784c0924b43b6007f8c3b03fe89",
+    "RESULTS_LEARNED_GATE.md": "c868caba19d85b7854a489346da174a98b50611d4966d28fbdf43d3deb6cb233"
+  },
+  "pytest": {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "passed": 48,
+    "failed": 0,
+    "seconds": 11.17
+  }
+}

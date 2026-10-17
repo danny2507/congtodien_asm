@@ -1,0 +1,8 @@
+{
+  "python": "3.11.14",
+  "torch": "2.5.1+cu118",
+  "cuda_available": true,
+  "cuda_runtime": "11.8",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "vram_gb": 6.0
+}

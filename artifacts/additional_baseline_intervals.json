@@ -1,0 +1,79 @@
+[
+  {
+    "dataset_or_method": "dbortnik",
+    "a": "Joint_student_soft_vote_5",
+    "b": "Joint_student_logit_sum_5",
+    "clusters": 256,
+    "difference_percentage_points": 0.06510416666666666,
+    "paired_cluster_bootstrap_95_interval": [
+      -0.390625,
+      0.5859375
+    ]
+  },
+  {
+    "dataset_or_method": "synthetic_renderer",
+    "a": "Joint_student_soft_vote_5",
+    "b": "Joint_student_logit_sum_5",
+    "clusters": 128,
+    "difference_percentage_points": 0.13020833333333331,
+    "paired_cluster_bootstrap_95_interval": [
+      -0.78125,
+      1.0416666666666665
+    ]
+  },
+  {
+    "dataset_or_method": "dbortnik",
+    "a": "Fixed_student_mix_5",
+    "b": "Joint_student_logit_sum_5",
+    "clusters": 256,
+    "difference_percentage_points": 0.13020833333333331,
+    "paired_cluster_bootstrap_95_interval": [
+      -0.39062499999999994,
+      0.6510416666666666
+    ]
+  },
+  {
+    "dataset_or_method": "synthetic_renderer",
+    "a": "Fixed_student_mix_5",
+    "b": "Joint_student_logit_sum_5",
+    "clusters": 128,
+    "difference_percentage_points": 1.0416666666666665,
+    "paired_cluster_bootstrap_95_interval": [
+      -0.26041666666666663,
+      2.2135416666666665
+    ]
+  },
+  {
+    "dataset_or_method": "Bicubic_5",
+    "a": "guarded_prior",
+    "b": "image_only",
+    "clusters": 128,
+    "difference_percentage_points": 1.25,
+    "paired_cluster_bootstrap_95_interval": [
+      0.6770833333333334,
+      1.8489583333333333
+    ]
+  },
+  {
+    "dataset_or_method": "SR_nonGAN_5",
+    "a": "guarded_prior",
+    "b": "image_only",
+    "clusters": 128,
+    "difference_percentage_points": 0.9375,
+    "paired_cluster_bootstrap_95_interval": [
+      0.3645833333333333,
+      1.5364583333333335
+    ]
+  },
+  {
+    "dataset_or_method": "Joint_student_5",
+    "a": "guarded_prior",
+    "b": "image_only",
+    "clusters": 128,
+    "difference_percentage_points": 1.2760416666666667,
+    "paired_cluster_bootstrap_95_interval": [
+      0.7031250000000001,
+      1.8489583333333333
+    ]
+  }
+]

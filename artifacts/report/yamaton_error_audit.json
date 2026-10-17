@@ -1,0 +1,362 @@
+{
+  "L0": {
+    "n": 96,
+    "exact": 65,
+    "digit_accuracy": 0.939236111111111,
+    "error_digit_counts": {
+      "1": 27,
+      "0": 65,
+      "2": 4
+    },
+    "wrong_per_wheel_left_to_right": [
+      0,
+      0,
+      0,
+      9,
+      1,
+      25
+    ],
+    "only_last_wheel_wrong": 22,
+    "first_five_exact": 87
+  },
+  "all_attacks": {
+    "n": 3840,
+    "exact": 1943,
+    "digit_accuracy": 0.8622395833333427,
+    "error_digit_counts": {
+      "1": 1199,
+      "2": 381,
+      "3": 151,
+      "4": 96,
+      "0": 1943,
+      "6": 26,
+      "5": 44
+    },
+    "wrong_per_wheel_left_to_right": [
+      397,
+      298,
+      369,
+      674,
+      261,
+      1175
+    ],
+    "only_last_wheel_wrong": 749,
+    "first_five_exact": 2692
+  },
+  "combined_L0_L5": {
+    "n": 576,
+    "exact": 229,
+    "digit_accuracy": 0.7821180555555547,
+    "error_digit_counts": {
+      "1": 158,
+      "2": 81,
+      "0": 229,
+      "4": 32,
+      "5": 16,
+      "3": 45,
+      "6": 15
+    },
+    "wrong_per_wheel_left_to_right": [
+      134,
+      102,
+      102,
+      141,
+      71,
+      203
+    ],
+    "only_last_wheel_wrong": 89,
+    "first_five_exact": 318
+  },
+  "combined_by_level": [
+    {
+      "level": 0,
+      "n": 96,
+      "exact": 65,
+      "digit_accuracy": 0.939236111111111
+    },
+    {
+      "level": 1,
+      "n": 96,
+      "exact": 58,
+      "digit_accuracy": 0.9218749999999996
+    },
+    {
+      "level": 2,
+      "n": 96,
+      "exact": 55,
+      "digit_accuracy": 0.9010416666666669
+    },
+    {
+      "level": 3,
+      "n": 96,
+      "exact": 34,
+      "digit_accuracy": 0.8281249999999994
+    },
+    {
+      "level": 4,
+      "n": 96,
+      "exact": 11,
+      "digit_accuracy": 0.6336805555555557
+    },
+    {
+      "level": 5,
+      "n": 96,
+      "exact": 6,
+      "digit_accuracy": 0.46874999999999994
+    }
+  ],
+  "L0_failures": [
+    {
+      "id": "yamaton:0000:baseline:L0",
+      "truth": "000856",
+      "pred": "000859",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0002:baseline:L0",
+      "truth": "000874",
+      "pred": "000877",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0005:baseline:L0",
+      "truth": "000883",
+      "pred": "000882",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0007:baseline:L0",
+      "truth": "000896",
+      "pred": "000096",
+      "digits_wrong": [
+        4
+      ]
+    },
+    {
+      "id": "yamaton:0008:baseline:L0",
+      "truth": "000901",
+      "pred": "000900",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0015:baseline:L0",
+      "truth": "000932",
+      "pred": "000931",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0017:baseline:L0",
+      "truth": "000947",
+      "pred": "000946",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0019:baseline:L0",
+      "truth": "000960",
+      "pred": "000968",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0025:baseline:L0",
+      "truth": "000976",
+      "pred": "000979",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0026:baseline:L0",
+      "truth": "000980",
+      "pred": "000984",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0027:baseline:L0",
+      "truth": "000984",
+      "pred": "000983",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0033:baseline:L0",
+      "truth": "001026",
+      "pred": "001028",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0035:baseline:L0",
+      "truth": "001046",
+      "pred": "001048",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0040:baseline:L0",
+      "truth": "001066",
+      "pred": "001068",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0044:baseline:L0",
+      "truth": "001091",
+      "pred": "001990",
+      "digits_wrong": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0049:baseline:L0",
+      "truth": "001113",
+      "pred": "001112",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0050:baseline:L0",
+      "truth": "001117",
+      "pred": "001116",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0058:baseline:L0",
+      "truth": "001166",
+      "pred": "001168",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0059:baseline:L0",
+      "truth": "001167",
+      "pred": "001160",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0060:baseline:L0",
+      "truth": "001171",
+      "pred": "001774",
+      "digits_wrong": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0061:baseline:L0",
+      "truth": "001173",
+      "pred": "001773",
+      "digits_wrong": [
+        4
+      ]
+    },
+    {
+      "id": "yamaton:0062:baseline:L0",
+      "truth": "001173",
+      "pred": "001773",
+      "digits_wrong": [
+        4
+      ]
+    },
+    {
+      "id": "yamaton:0063:baseline:L0",
+      "truth": "001175",
+      "pred": "001775",
+      "digits_wrong": [
+        4
+      ]
+    },
+    {
+      "id": "yamaton:0064:baseline:L0",
+      "truth": "001176",
+      "pred": "001778",
+      "digits_wrong": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0065:baseline:L0",
+      "truth": "001177",
+      "pred": "001777",
+      "digits_wrong": [
+        4
+      ]
+    },
+    {
+      "id": "yamaton:0068:baseline:L0",
+      "truth": "001184",
+      "pred": "001187",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0075:baseline:L0",
+      "truth": "001216",
+      "pred": "001196",
+      "digits_wrong": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "yamaton:0078:baseline:L0",
+      "truth": "001219",
+      "pred": "001210",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0079:baseline:L0",
+      "truth": "001222",
+      "pred": "001221",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0090:baseline:L0",
+      "truth": "001250",
+      "pred": "001251",
+      "digits_wrong": [
+        6
+      ]
+    },
+    {
+      "id": "yamaton:0093:baseline:L0",
+      "truth": "001255",
+      "pred": "001254",
+      "digits_wrong": [
+        6
+      ]
+    }
+  ]
+}

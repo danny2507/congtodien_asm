@@ -1,0 +1,23 @@
+{
+  "source_comparisons": 101952,
+  "threshold_rows": 407808,
+  "source_model_predictions_preserved": true,
+  "no_new_model_or_threshold_fitting": true,
+  "primary_history_threshold": 0.01,
+  "reading_threshold": 0.95,
+  "pdf_source_sha256": "5804324e1b77239701825025e93cf9d7639fc3b30048b0b29429b0d184e7d82f",
+  "analysis_summary_sha256": "8fee69b4dad11edf27c4013be19e7296b41d9dc0e8bfb36ee53750de92109628",
+  "pdf": "REPORT_GUI_THAY_ABSTENTION.pdf",
+  "docx": "REPORT_GUI_THAY_ABSTENTION.docx",
+  "pages": 11,
+  "images": 11,
+  "tables": 12,
+  "tests_passed": 74,
+  "sha256": {
+    "REPORT_GUI_THAY_ABSTENTION.pdf": "e5c3cd218c6f6781e7361414f12526477f257f2e5d67bed31bc431396a7eb95d",
+    "REPORT_GUI_THAY_ABSTENTION.docx": "fc711990dfc9f3984bb1480a71023b41c755171ef7f99de359631f5f18627399",
+    "REPORT_GUI_THAY_ABSTENTION.md": "5804324e1b77239701825025e93cf9d7639fc3b30048b0b29429b0d184e7d82f",
+    "runs/history_abstention/protocol.json": "9ee0ef54c3ca60145cc3fbce1723506765c8e1087821bc5f78e5fc91123bfa0c",
+    "runs/history_abstention/summary.json": "8fee69b4dad11edf27c4013be19e7296b41d9dc0e8bfb36ee53750de92109628"
+  }
+}

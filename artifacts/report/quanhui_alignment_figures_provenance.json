@@ -1,0 +1,70 @@
+{
+  "examples": [
+    {
+      "source_index": 1,
+      "truth": "00012",
+      "variant": "original",
+      "input": "runs\\quanhui_alignment\\inputs\\01\\L0\\original\\lr_0.png",
+      "input_file_sha256": "7ef717e69a938844235120de1dd27538bab0b95275ac60a06e26ad284daeafa6",
+      "RealESRGAN_prediction_1frame": "90012"
+    },
+    {
+      "source_index": 1,
+      "truth": "00012",
+      "variant": "rectified",
+      "input": "runs\\quanhui_alignment\\inputs\\01\\L0\\rectified\\lr_0.png",
+      "input_file_sha256": "bdce00dc33233e228add5cb4dc40250bcdb5baada88b97d451bb47715479a37b",
+      "RealESRGAN_prediction_1frame": "00012"
+    },
+    {
+      "source_index": 1,
+      "truth": "00012",
+      "variant": "per_wheel",
+      "input": "runs\\quanhui_alignment\\inputs\\01\\L0\\per_wheel\\lr_0.png",
+      "input_file_sha256": "70ff1322c17d45a6cc3a8e9ce5788a05b9f2f3f969a79198d9d2e249a4ca4896",
+      "RealESRGAN_prediction_1frame": "00012"
+    },
+    {
+      "source_index": 1,
+      "truth": "00012",
+      "variant": "per_wheel_5slot",
+      "input": "runs\\quanhui_alignment\\inputs\\01\\L0\\per_wheel_5slot\\lr_0.png",
+      "input_file_sha256": "10e10c15b2a68d428592e214eb982348093709cf3579a7ccd1f858ae0475a180",
+      "RealESRGAN_prediction_1frame": "00012"
+    },
+    {
+      "source_index": 11,
+      "truth": "00152",
+      "variant": "original",
+      "input": "runs\\quanhui_alignment\\inputs\\11\\L0\\original\\lr_0.png",
+      "input_file_sha256": "416140c103f20fada645080102d4c8ba0d730b077c7fadf97b7c09936b404ec0",
+      "RealESRGAN_prediction_1frame": "69084"
+    },
+    {
+      "source_index": 11,
+      "truth": "00152",
+      "variant": "rectified",
+      "input": "runs\\quanhui_alignment\\inputs\\11\\L0\\rectified\\lr_0.png",
+      "input_file_sha256": "dab3ef17bd7ef5db35b034515fc34462e325e6e8b182969167cb196d2dce3c65",
+      "RealESRGAN_prediction_1frame": "90164"
+    },
+    {
+      "source_index": 11,
+      "truth": "00152",
+      "variant": "per_wheel",
+      "input": "runs\\quanhui_alignment\\inputs\\11\\L0\\per_wheel\\lr_0.png",
+      "input_file_sha256": "54c532733bb18dce420a209892aa207b518c23507b3d09661d66d5d5be7a5aa4",
+      "RealESRGAN_prediction_1frame": "98134"
+    },
+    {
+      "source_index": 11,
+      "truth": "00152",
+      "variant": "per_wheel_5slot",
+      "input": "runs\\quanhui_alignment\\inputs\\11\\L0\\per_wheel_5slot\\lr_0.png",
+      "input_file_sha256": "23f8f4338041f1223aa9b860592f5ec22c55b82cb310567b7d49fc21d4baee8d",
+      "RealESRGAN_prediction_1frame": "90194"
+    }
+  ],
+  "image_sha256": "cd243c40aad539d391dde36984e248b3c748b38812223f35b6f709c0c5085e4c",
+  "protocol_sha256": "48972f2eb8e51fe27ce83f4372b30bdecbe94f5ae3e4177df4ee5e96861e26b4"
+}

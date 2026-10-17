@@ -1,0 +1,826 @@
+{
+  "figures": {
+    "datasets.png": {
+      "render": [
+        {
+          "value_tenths": 124578,
+          "seed": 400,
+          "roll_t": 0
+        },
+        {
+          "value_tenths": 620419,
+          "seed": 401,
+          "roll_t": 0.12
+        },
+        {
+          "value_tenths": 803761,
+          "seed": 402,
+          "roll_t": 0.28
+        },
+        {
+          "value_tenths": 193289,
+          "seed": 403,
+          "roll_t": 0.42
+        }
+      ],
+      "glyph_members": [
+        "new_dataset_staro/0/0_1_1050.png",
+        "new_dataset_staro/1/1_3_1050.png",
+        "new_dataset_staro/2/2_3_2050.png",
+        "new_dataset_staro/3/3_3_3000.png",
+        "new_dataset_staro/4/4_3_4000.png",
+        "new_dataset_staro/5/5_3_5000.png",
+        "new_dataset_staro/6/6_4_2600.png",
+        "new_dataset_staro/7/7_4_2700.png",
+        "new_dataset_staro/8/8_4_2800.png",
+        "new_dataset_staro/9/9_4_2900.png"
+      ],
+      "compositions": [
+        {
+          "image": "data/processed/extra_dbortnik/test/00000.png",
+          "label": "050084",
+          "text": "050084",
+          "split": "test",
+          "group_id": "dbortnik_compositions_test",
+          "domain": "synthetic_composition_real_dbortnik_glyphs",
+          "digit_length": "6",
+          "source_family": "dbortnik",
+          "capture_group_ids": "[\"frameblock_3\"]",
+          "source_pixel_sha256": "[\"fec98934b8e1b29ca2f01057c40f42cf9b9bd77277ca9fa95376394271b63c71\", \"5b2ac94c802b8b5948436e817a830d1f2651929bce1b42b1b9007df57cf79a73\", \"9fc6ca86450179c91eb6a7bf7fb70ff2f917b731a9fbc0f4d1eb0418b4fd71d8\", \"dd24de8585dea35c1b76e47c5cc40a6ee127770a8d55b04642047afabb01cb78\", \"5c69410505afc23a66fd9fd9b279d1d88ea048b103d4722e1ba38c200bf2a54f\", \"f95fb1f43e827ea7b0fdc69d2c1e9e974999b7fbf3c21d19ddc869c22d6eafe6\"]",
+          "paired_capture": "False"
+        },
+        {
+          "image": "data/processed/extra_dbortnik/test/00023.png",
+          "label": "424967",
+          "text": "424967",
+          "split": "test",
+          "group_id": "dbortnik_compositions_test",
+          "domain": "synthetic_composition_real_dbortnik_glyphs",
+          "digit_length": "6",
+          "source_family": "dbortnik",
+          "capture_group_ids": "[\"frameblock_3\"]",
+          "source_pixel_sha256": "[\"6234765429fcf6a38dc3bb0f8a1ed90ad26b443e075fc03042613669277c1d6e\", \"350612127f9a5ea3a1f09fa92ae5fb75ed2d657ca5009c7b9b272bc18636ba4b\", \"d77194ae6995020680ba5b061ff908abb7495751df7ed308edbe5a60a1089ace\", \"9a47ac004eb9bb4bc3349f2b5fe37a0b5b125dd13f1c4ecdf490d52c7e7c6bd1\", \"9e6ee4e234227504573641f6136613694d262edacf3af3955b74c0baa889ff3b\", \"869654f1df1260bb611e467d712438b18da14cd9ed4cc43d7e032b8c4f43c81e\"]",
+          "paired_capture": "False"
+        }
+      ],
+      "yamaton": {
+        "image": "data/processed/extra_yamaton/2016-05-01_09_53.png",
+        "label": "000856",
+        "text": "000856",
+        "split": "test",
+        "group_id": "yamaton_single_water_meter",
+        "domain": "real_yamaton_water_six_integer_wheels",
+        "digit_length": "6",
+        "source_family": "yamaton",
+        "source_image": "data/raw/extra_yamaton/images/2016-05-01_09_53.jpg",
+        "bbox_xyxy": "[17, 28, 418, 139]",
+        "label_source": "upstream_manual_reading_csv_and_notebook_mapping",
+        "source_sha256": "c376bfe207392308ba4d7ac2efdd749286f7d50303a06b77beb1ee72f458e0bb",
+        "paired_capture": "False"
+      },
+      "quanhui": {
+        "image": "data/processed/real_water/00152_2.png",
+        "label": "00152",
+        "split": "test",
+        "group_id": "quanhui_real_all",
+        "domain": "real_water",
+        "source_image": "data/raw/quanhui_water/images/00152 (2).jpg",
+        "bbox_xyxy": "[0, 90, 290, 175]",
+        "bbox_source": "manual_visual_review",
+        "label_source": "filename_and_visual_review",
+        "digit_length": "5",
+        "source_sha256": "f97d34248d058bcd7b3309042228153fd5b2a91dfaacd30507642f80d3466293"
+      },
+      "sha256": "67280561c7cd90956819fb641e52e0bda0f9cf8efe4f4c7f5f0c5f980a30b5a1"
+    },
+    "attacks_by_type.png": {
+      "truth": "124578",
+      "render_seed": 620,
+      "input_hw": [
+        48,
+        192
+      ],
+      "plans": [
+        {
+          "op": "perspective",
+          "level": 0,
+          "seed": 810,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "perspective",
+          "level": 1,
+          "seed": 810,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "perspective",
+                "level": 1,
+                "seed": 267721115,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "perspective",
+          "level": 3,
+          "seed": 810,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "perspective",
+                "level": 3,
+                "seed": 267721115,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "perspective",
+          "level": 5,
+          "seed": 810,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "perspective",
+                "level": 5,
+                "seed": 267721115,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "glare",
+          "level": 0,
+          "seed": 811,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "glare",
+          "level": 1,
+          "seed": 811,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 1,
+                "seed": 264139398,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "glare",
+          "level": 3,
+          "seed": 811,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 3,
+                "seed": 264139398,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "glare",
+          "level": 5,
+          "seed": 811,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 5,
+                "seed": 264139398,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "dirt",
+          "level": 0,
+          "seed": 812,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "dirt",
+          "level": 1,
+          "seed": 812,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "dirt",
+                "level": 1,
+                "seed": 1615078347,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "dirt",
+          "level": 3,
+          "seed": 812,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "dirt",
+                "level": 3,
+                "seed": 1615078347,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "dirt",
+          "level": 5,
+          "seed": 812,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "dirt",
+                "level": 5,
+                "seed": 1615078347,
+                "static": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "defocus",
+          "level": 0,
+          "seed": 813,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "defocus",
+          "level": 1,
+          "seed": 813,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "defocus",
+                "level": 1,
+                "seed": 936365185,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "defocus",
+          "level": 3,
+          "seed": 813,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "defocus",
+                "level": 3,
+                "seed": 936365185,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "defocus",
+          "level": 5,
+          "seed": 813,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "defocus",
+                "level": 5,
+                "seed": 936365185,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "motion_blur",
+          "level": 0,
+          "seed": 814,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "motion_blur",
+          "level": 1,
+          "seed": 814,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "motion_blur",
+                "level": 1,
+                "seed": 515484350,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "motion_blur",
+          "level": 3,
+          "seed": 814,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "motion_blur",
+                "level": 3,
+                "seed": 515484350,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "motion_blur",
+          "level": 5,
+          "seed": 814,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "motion_blur",
+                "level": 5,
+                "seed": 515484350,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "low_light",
+          "level": 0,
+          "seed": 815,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "low_light",
+          "level": 1,
+          "seed": 815,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "low_light",
+                "level": 1,
+                "seed": 2039933970,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "low_light",
+          "level": 3,
+          "seed": 815,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "low_light",
+                "level": 3,
+                "seed": 2039933970,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "low_light",
+          "level": 5,
+          "seed": 815,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "low_light",
+                "level": 5,
+                "seed": 2039933970,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cheap_phone",
+          "level": 0,
+          "seed": 816,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "op": "cheap_phone",
+          "level": 1,
+          "seed": 816,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "cheap_phone",
+                "level": 1,
+                "seed": 428431273,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cheap_phone",
+          "level": 3,
+          "seed": 816,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "cheap_phone",
+                "level": 3,
+                "seed": 428431273,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cheap_phone",
+          "level": 5,
+          "seed": 816,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "cheap_phone",
+                "level": 5,
+                "seed": 428431273,
+                "static": false
+              }
+            ]
+          }
+        }
+      ],
+      "display": "Before LR downsampling; identical draw seed within each operation",
+      "sha256": "35bf2ba680573dcf6fc7c2fceaadddf236a545d267ab44388668b6317401203f"
+    },
+    "levels_burst.png": {
+      "source": "attack_clean.png",
+      "combined_levels": [
+        {
+          "level": 0,
+          "seed": 907,
+          "plan": {
+            "level": 0,
+            "steps": []
+          }
+        },
+        {
+          "level": 1,
+          "seed": 907,
+          "plan": {
+            "level": 1,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 1,
+                "seed": 1689784404,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 1,
+                "seed": 1176649123,
+                "static": false
+              },
+              {
+                "op": "low_light",
+                "level": 1,
+                "seed": 858723974,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 1,
+                "seed": 2076889893,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "seed": 907,
+          "plan": {
+            "level": 2,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 2,
+                "seed": 1176649123,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 2,
+                "seed": 858723974,
+                "static": false
+              },
+              {
+                "op": "low_light",
+                "level": 2,
+                "seed": 414638682,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 2,
+                "seed": 41330220,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "level": 3,
+          "seed": 907,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 3,
+                "seed": 1176649123,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 3,
+                "seed": 858723974,
+                "static": false
+              },
+              {
+                "op": "low_light",
+                "level": 3,
+                "seed": 414638682,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 3,
+                "seed": 41330220,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "level": 4,
+          "seed": 907,
+          "plan": {
+            "level": 4,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 4,
+                "seed": 1176649123,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 4,
+                "seed": 858723974,
+                "static": false
+              },
+              {
+                "op": "low_light",
+                "level": 4,
+                "seed": 414638682,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 4,
+                "seed": 41330220,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "level": 5,
+          "seed": 907,
+          "plan": {
+            "level": 5,
+            "steps": [
+              {
+                "op": "glare",
+                "level": 5,
+                "seed": 1176649123,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 5,
+                "seed": 858723974,
+                "static": false
+              },
+              {
+                "op": "low_light",
+                "level": 5,
+                "seed": 414638682,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 5,
+                "seed": 41330220,
+                "static": false
+              }
+            ]
+          }
+        }
+      ],
+      "burst_plan": {
+        "level": 4,
+        "steps": [
+          {
+            "op": "glare",
+            "level": 4,
+            "seed": 1176649123,
+            "static": true
+          },
+          {
+            "op": "defocus",
+            "level": 4,
+            "seed": 858723974,
+            "static": false
+          },
+          {
+            "op": "low_light",
+            "level": 4,
+            "seed": 414638682,
+            "static": false
+          },
+          {
+            "op": "cheap_phone",
+            "level": 4,
+            "seed": 41330220,
+            "static": false
+          }
+        ]
+      },
+      "burst_frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "downsample": "cv2.INTER_AREA ×2",
+      "sha256": "e398aa4d2cdcfb2606d0dc80006eefc8f88b81166a2207254ca8acf2f523d44c"
+    },
+    "source_processing.png": {
+      "examples": [
+        {
+          "name": "Render",
+          "label": "124578",
+          "seed": 1700,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "perspective",
+                "level": 3,
+                "seed": 949758791,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 3,
+                "seed": 50285092,
+                "static": false
+              },
+              {
+                "op": "motion_blur",
+                "level": 3,
+                "seed": 1517969286,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 2,
+                "seed": 1223180966,
+                "static": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "Glyph ghép",
+          "label": "050084",
+          "seed": 1701,
+          "plan": {
+            "level": 3,
+            "steps": [
+              {
+                "op": "perspective",
+                "level": 3,
+                "seed": 137201188,
+                "static": true
+              },
+              {
+                "op": "glare",
+                "level": 3,
+                "seed": 2070853022,
+                "static": true
+              },
+              {
+                "op": "defocus",
+                "level": 2,
+                "seed": 755935677,
+                "static": false
+              },
+              {
+                "op": "low_light",
+                "level": 3,
+                "seed": 1171459685,
+                "static": false
+              },
+              {
+                "op": "cheap_phone",
+                "level": 2,
+                "seed": 1902626377,
+                "static": false
+              }
+            ]
+          }
+        }
+      ],
+      "glyph_source": {
+        "image": "data/processed/extra_dbortnik/test/00000.png",
+        "label": "050084",
+        "text": "050084",
+        "split": "test",
+        "group_id": "dbortnik_compositions_test",
+        "domain": "synthetic_composition_real_dbortnik_glyphs",
+        "digit_length": "6",
+        "source_family": "dbortnik",
+        "capture_group_ids": "[\"frameblock_3\"]",
+        "source_pixel_sha256": "[\"fec98934b8e1b29ca2f01057c40f42cf9b9bd77277ca9fa95376394271b63c71\", \"5b2ac94c802b8b5948436e817a830d1f2651929bce1b42b1b9007df57cf79a73\", \"9fc6ca86450179c91eb6a7bf7fb70ff2f917b731a9fbc0f4d1eb0418b4fd71d8\", \"dd24de8585dea35c1b76e47c5cc40a6ee127770a8d55b04642047afabb01cb78\", \"5c69410505afc23a66fd9fd9b279d1d88ea048b103d4722e1ba38c200bf2a54f\", \"f95fb1f43e827ea7b0fdc69d2c1e9e974999b7fbf3c21d19ddc869c22d6eafe6\"]",
+        "paired_capture": "False"
+      },
+      "sha256": "cdd67bf2927e7ca5fbce9ef0cc2be1a123b213d7c3301e16da7bbcdc0cd8e1f6"
+    }
+  },
+  "seed": 20261017,
+  "source": "Existing dataset files and actual meterread degradation code",
+  "drawio": {
+    "file": "PIPELINE_CONGTODIEN.drawio",
+    "pages": [
+      "Pipeline suy luan",
+      "Tao du lieu va attack"
+    ],
+    "native_editable_cells": true
+  }
+}
