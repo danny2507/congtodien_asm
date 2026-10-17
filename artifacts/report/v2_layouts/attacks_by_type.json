@@ -1,0 +1,154 @@
+{
+  "caption": "Hình 2. Mỗi hàng chỉ bật đúng phép ghi ở cột trái. Hàng lóa được tách riêng; các hàng blur, thiếu sáng và JPEG không thêm phép lóa. GT chung: 124578.",
+  "blocks": [
+    {
+      "rows": [
+        [
+          {
+            "label": "Phép suy giảm"
+          },
+          {
+            "label": "Sạch"
+          },
+          {
+            "label": "L1"
+          },
+          {
+            "label": "L3"
+          },
+          {
+            "label": "L5"
+          }
+        ],
+        [
+          {
+            "label": "Phối cảnh"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_perspective_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_perspective_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_perspective_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_perspective_L5.png"
+          }
+        ],
+        [
+          {
+            "label": "Lóa / phản xạ"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_glare_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_glare_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_glare_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_glare_L5.png"
+          }
+        ],
+        [
+          {
+            "label": "Bụi / che khuất"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_dirt_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_dirt_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_dirt_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_dirt_L5.png"
+          }
+        ],
+        [
+          {
+            "label": "Defocus"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_defocus_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_defocus_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_defocus_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_defocus_L5.png"
+          }
+        ],
+        [
+          {
+            "label": "Motion blur"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_motion_blur_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_motion_blur_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_motion_blur_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_motion_blur_L5.png"
+          }
+        ],
+        [
+          {
+            "label": "Thiếu sáng / nhiễu"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_low_light_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_low_light_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_low_light_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_low_light_L5.png"
+          }
+        ],
+        [
+          {
+            "label": "Camera / JPEG"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_cheap_phone_L0.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_cheap_phone_L1.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_cheap_phone_L3.png"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/isolated_cheap_phone_L5.png"
+          }
+        ]
+      ],
+      "widths": [
+        1.15,
+        1,
+        1,
+        1,
+        1
+      ],
+      "header_rows": 1,
+      "max_height_cm": 0.85
+    }
+  ]
+}

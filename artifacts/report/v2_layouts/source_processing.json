@@ -1,0 +1,53 @@
+{
+  "caption": "Hình 4. Cùng quy trình tạo LR áp dụng cho render và dãy ghép glyph. Ví dụ dùng defocus + camera/JPEG, không thêm lóa; Bicubic và SR nhận cùng LR.",
+  "blocks": [
+    {
+      "title": "Render · GT 124578",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_0_0.png",
+            "label": "HR / crop chuẩn"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_0_1.png",
+            "label": "Defocus + JPEG · L3"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_0_2.png",
+            "label": "LR 24×96"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_0_3.png",
+            "label": "Bicubic 48×192"
+          }
+        ]
+      ],
+      "max_height_cm": 1.1
+    },
+    {
+      "title": "Glyph ghép · GT 050084",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_1_0.png",
+            "label": "HR / crop chuẩn"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_1_1.png",
+            "label": "Defocus + JPEG · L3"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_1_2.png",
+            "label": "LR 24×96"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/process_1_3.png",
+            "label": "Bicubic 48×192"
+          }
+        ]
+      ],
+      "max_height_cm": 1.1
+    }
+  ]
+}

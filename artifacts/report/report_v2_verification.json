@@ -2,41 +2,49 @@
   "title": "BÁO CÁO GỬI THẦY V2",
   "source": "REPORT_GUI_THAY_V2.md",
   "pdf_pages": 13,
-  "headings": [
-    "1. Tổng quan",
-    "2. Dữ liệu ảnh",
-    "3. Mô phỏng suy giảm ảnh",
-    "4. Dữ liệu lịch sử mô phỏng",
-    "5. Phương pháp và thiết kế so sánh",
-    "6. Thực nghiệm và kết quả",
-    "7. Thảo luận"
-  ],
-  "figures": {
-    "artifacts/report/datasets.png": "67280561c7cd90956819fb641e52e0bda0f9cf8efe4f4c7f5f0c5f980a30b5a1",
-    "artifacts/report/attacks_by_type.png": "35bf2ba680573dcf6fc7c2fceaadddf236a545d267ab44388668b6317401203f",
-    "artifacts/report/levels_burst.png": "e398aa4d2cdcfb2606d0dc80006eefc8f88b81166a2207254ca8acf2f523d44c",
-    "artifacts/report/source_processing.png": "cdd67bf2927e7ca5fbce9ef0cc2be1a123b213d7c3301e16da7bbcdc0cd8e1f6",
-    "artifacts/report/real_attacks_by_type.png": "45c1acf48a3e6966ce3a98d9e44a9a5e91416092d6c68501f42b97dedad581c5",
-    "artifacts/report/pipeline.png": "ab46fea81afe29f5908f341037ad1069afd54238e3255b346cd1dc9a0ced499d",
-    "artifacts/report/real_attacks_results.png": "17b4705dcdebc66bda142d4408b648ddff78f1bf73206d96183f821975633aa1",
-    "artifacts/report/real_history_examples.png": "dcf5522305c36d70580e11c8d23e6c7ece26588e208dcbbb49be7a56a82b9793",
-    "artifacts/report/realesrgan_finetune_examples.png": "246ef815627d25d25accd50fe4d39564401c1c0f5c7ca66c06475d0cbb272dda",
-    "artifacts/report/quanhui_alignment_examples.png": "cd243c40aad539d391dde36984e248b3c748b38812223f35b6f709c0c5085e4c",
-    "artifacts/report/history_abstention_example.png": "f803867a5376bd57164415231664f80d3868c0b5179ec9268f1e31af84ee72f3"
-  },
-  "outputs_sha256": {
-    "REPORT_GUI_THAY_V2.md": "39da680ccdcfda9e834768ac0591a631c833db39c48fe9dbc8a3ff74d5bf5a1e",
-    "REPORT_GUI_THAY_V2.docx": "a48d24299acd374966313430b2cb3c950f00125fa1ac084639723a40b85c1656",
-    "REPORT_GUI_THAY_V2.pdf": "5b2052a6e3530a860ccfbcd8af82408484f7a542eac170db5494fffd7feb1ec1"
-  },
-  "existing_figures_preserved": true,
+  "native_gallery_count": 9,
+  "separate_image_assets": 155,
+  "word_inline_pictures": 157,
+  "word_tables": 36,
+  "word_verification": "Separate OOXML drawings in editable table cells; labels are native text",
+  "flattened_photo_panels_embedded": false,
   "question_headings": false,
-  "data_sources": [
-    "REPORT_GUI_THAY_ABSTENTION.md",
-    "src/meterread/evaluation/real_history.py",
-    "src/meterread/history/sim.py",
-    "runs/history_gate_confirmed/selection.json"
-  ],
-  "history_scenarios": 12,
-  "numerical_table_rows_checked": 36
+  "numerical_result_table_rows_preserved": 36,
+  "benchmark_manifest_unchanged": true,
+  "attack_coverage": {
+    "old_illustration_seed": 907,
+    "old_illustration_ops": [
+      "glare",
+      "defocus",
+      "low_light",
+      "cheap_phone"
+    ],
+    "configured_operation_probabilities": {
+      "perspective": 0.6,
+      "glare": 0.4,
+      "dirt": 0.3,
+      "defocus": 0.4,
+      "motion_blur": 0.5,
+      "low_light": 0.4,
+      "cheap_phone": 0.8
+    },
+    "evaluated_combined_sources_at_L3": 118,
+    "evaluated_combined_operation_counts": {
+      "perspective": 71,
+      "defocus": 49,
+      "low_light": 51,
+      "cheap_phone": 90,
+      "motion_blur": 60,
+      "glare": 49,
+      "dirt": 32
+    },
+    "benchmark_manifest_sha256": "ec9c96be3120121550cdea07245eaf68257e0ae63244e0e1bad9840cc383b8c2",
+    "illustration_policy": "Fixed contrasting operation sets; three without glare and one with glare. No benchmark regeneration."
+  },
+  "layouts_manifest_sha256": "e97c159da4d59d01b104b5b2b9401dee9e2dc1feb77b2b54929d62a4d82b913a",
+  "outputs_sha256": {
+    "REPORT_GUI_THAY_V2.md": "efe798ca903f68e9c8fc031dd581e858c0d4eab7f3a4851e9a2114b3de393466",
+    "REPORT_GUI_THAY_V2.docx": "aa8c2c2b5b7371e178345b532a2f27eaa732b983319f844fa9384fa5d90ce8ba",
+    "REPORT_GUI_THAY_V2.pdf": "563a8758a3736846f50e1171785ff71b6b8c0b58047008565e92ac0a6a4c7c8a"
+  }
 }

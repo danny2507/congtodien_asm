@@ -1,0 +1,61 @@
+{
+  "caption": "Hình 10. Giữ nguyên ảnh nguồn và model Real-ESRGAN, thay crop/alignment. Hai ví dụ cố định ở L0, chấm dự đoán 1 frame.",
+  "blocks": [
+    {
+      "title": "Quanhui 01 · GT 00012 · L0",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_1_original.png",
+            "label": "Crop cũ",
+            "text": "OCR: 90012"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_1_rectified.png",
+            "label": "Căn cả dãy",
+            "text": "OCR: 00012"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_1_per_wheel.png",
+            "label": "Căn từng bánh",
+            "text": "OCR: 00012"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_1_per_wheel_5slot.png",
+            "label": "Căn bánh + 5 slot",
+            "text": "OCR: 00012"
+          }
+        ]
+      ],
+      "max_height_cm": 1.05
+    },
+    {
+      "title": "Quanhui 11 · GT 00152 · L0",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_11_original.png",
+            "label": "Crop cũ",
+            "text": "OCR: 69084"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_11_rectified.png",
+            "label": "Căn cả dãy",
+            "text": "OCR: 90164"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_11_per_wheel.png",
+            "label": "Căn từng bánh",
+            "text": "OCR: 98134"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/alignment_11_per_wheel_5slot.png",
+            "label": "Căn bánh + 5 slot",
+            "text": "OCR: 90194"
+          }
+        ]
+      ],
+      "max_height_cm": 1.05
+    }
+  ]
+}

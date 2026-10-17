@@ -4,7 +4,7 @@ API import, dataloader, các component và train/eval: **[Cấu trúc và cách 
 
 **Báo cáo gửi thầy V2:** [PDF](REPORT_GUI_THAY_V2.pdf), [Word](REPORT_GUI_THAY_V2.docx), [nội dung](REPORT_GUI_THAY_V2.md). Bố cục: tổng quan → dữ liệu ảnh → attack → dữ liệu history → phương pháp và baseline → thực nghiệm → thảo luận. Sơ đồ chỉnh sửa bằng draw.io: [PIPELINE_CONGTODIEN.drawio](PIPELINE_CONGTODIEN.drawio). Hình dataset/attack và seed lưu ở `artifacts/report/`.
 
-Xuất lại bản V2 bằng `.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_V2.md --output REPORT_GUI_THAY_V2.docx --pdf`.
+Ảnh minh họa V2 được căn bằng bảng Word, từng ảnh/nhãn chỉnh riêng. Tạo lại ảnh rời và layout bằng `.venv/Scripts/python.exe -m meterread.reporting.build_report_layouts`, rồi xuất bằng `.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_V2.md --output REPORT_GUI_THAY_V2.docx --pdf`.
 
 History không khớp ảnh / abstention: **[định nghĩa và cách chấm](docs/HISTORY_ABSTENTION.md)**, [kết quả](runs/history_abstention/RESULTS.md). Tách bỏ history (trọng số thực tế < 1%) khỏi yêu cầu kiểm tra/chụp lại (confidence < 95%); báo tỷ lệ bỏ history lỗi/sạch, AUROC, lỗi sửa ảnh đúng thành sai và coverage.
 

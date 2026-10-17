@@ -8,6 +8,7 @@ from docx.shared import Cm, Pt, RGBColor
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from meterread.reporting.gallery import gallery_path, add_word_gallery, pdf_gallery
 
 ROOT = PROJECT_ROOT
 
@@ -54,6 +55,9 @@ def main(argv=None):
     while i < len(lines):
         line = lines[i].strip(); i += 1
         if not line: continue
+        if gallery_path(line):
+            add_word_gallery(doc, gallery_path(line))
+            continue
         if line.startswith('<!--') and line!='<!-- pagebreak -->':continue
         if line=='<!-- pagebreak -->':
             doc.add_page_break()
@@ -139,6 +143,9 @@ def export_pdf(lines,path):
     while i<len(lines):
         line=lines[i].strip();i+=1
         if not line:continue
+        if gallery_path(line):
+            story.extend(pdf_gallery(gallery_path(line), normal, caption))
+            continue
         if line.startswith('<!--') and line!='<!-- pagebreak -->':continue
         if line=='<!-- pagebreak -->':story.append(PageBreak())
         elif line.startswith('!['):

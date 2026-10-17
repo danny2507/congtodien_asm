@@ -1,0 +1,132 @@
+{
+  "caption": "Hình 1. Mẫu từng nguồn: dãy render, glyph chụp thật, dãy ghép glyph và crop ảnh thật. yamaton giữ 6 bánh chuyển động; Quanhui chấm 5 bánh số.",
+  "blocks": [
+    {
+      "title": "A. Render công tơ",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/render_0.png",
+            "label": "GT 124578 · roll 0.00"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/render_1.png",
+            "label": "GT 620419 · roll 0.12"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/render_2.png",
+            "label": "GT 803761 · roll 0.28"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/render_3.png",
+            "label": "GT 193289 · roll 0.42"
+          }
+        ]
+      ],
+      "max_height_cm": 1.05
+    },
+    {
+      "title": "B. Glyph chụp thật và dãy ghép",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_0.png",
+            "label": "0"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_1.png",
+            "label": "1"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_2.png",
+            "label": "2"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_3.png",
+            "label": "3"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_4.png",
+            "label": "4"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_5.png",
+            "label": "5"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_6.png",
+            "label": "6"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_7.png",
+            "label": "7"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_8.png",
+            "label": "8"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/glyph_9.png",
+            "label": "9"
+          }
+        ]
+      ],
+      "max_height_cm": 1.25
+    },
+    {
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/composition_0.png",
+            "label": "Dãy ghép · GT 050084"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/composition_23.png",
+            "label": "Dãy ghép · GT 424967"
+          }
+        ]
+      ],
+      "max_height_cm": 1.1
+    },
+    {
+      "title": "C. yamaton · GT 000856",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/yamaton_source.png",
+            "label": "Ảnh nguồn"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/yamaton_crop.png",
+            "label": "Vùng dãy số dùng cho OCR"
+          }
+        ]
+      ],
+      "widths": [
+        1,
+        1.5
+      ],
+      "max_height_cm": 1.65
+    },
+    {
+      "title": "D. Quanhui · GT 00012",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/v2_layouts/assets/Quanhui_source.png",
+            "label": "Ảnh nguồn"
+          },
+          {
+            "image": "artifacts/report/v2_layouts/assets/Quanhui_crop.png",
+            "label": "Vùng dãy số dùng cho OCR"
+          }
+        ]
+      ],
+      "widths": [
+        1,
+        1.5
+      ],
+      "max_height_cm": 2.1
+    }
+  ]
+}
