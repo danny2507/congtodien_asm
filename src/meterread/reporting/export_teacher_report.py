@@ -45,6 +45,7 @@ def main(argv=None):
         doc.styles[name].paragraph_format.space_before = Pt(8)
         doc.styles[name].paragraph_format.space_after = Pt(4)
     lines = (ROOT/args.source).read_text(encoding='utf-8').splitlines(); i = 0
+    report_title = next((line[2:].strip() for line in lines if line.startswith('# ')), 'Báo cáo thực nghiệm')
     explicit_breaks=any('<!-- pagebreak -->' in line for line in lines)
     if explicit_breaks:
         normal.font.name='Arial';normal.font.size=Pt(10)
@@ -72,6 +73,8 @@ def main(argv=None):
             p = doc.add_heading(line[3:], level=1)
             if line.startswith('## 4.') and not explicit_breaks:
                 p.paragraph_format.page_break_before = True
+        elif line.startswith('### '):
+            doc.add_heading(line[4:], level=2)
         elif line.startswith('|'):
             rows = [line]
             while i < len(lines) and lines[i].strip().startswith('|'):
@@ -100,7 +103,7 @@ def main(argv=None):
             inline(p, line[2:] if line.startswith('- ') else line)
     footer = section.footer.paragraphs[0]; footer.alignment = 2
     field = OxmlElement('w:fldSimple'); field.set(qn('w:instr'), 'PAGE'); footer._p.append(field)
-    doc.core_properties.title = 'Đọc chỉ số công tơ từ ảnh suy giảm kết hợp lịch sử'
+    doc.core_properties.title = report_title
     doc.core_properties.subject = 'Báo cáo thực nghiệm'
     doc.save(ROOT/args.output)
     print('Saved',args.output)
@@ -128,6 +131,7 @@ def export_pdf(lines,path):
     normal=ParagraphStyle('report',fontName='Arial',fontSize=10,leading=12.2,spaceAfter=5,textColor=colors.HexColor('#172f3f'))
     heading=ParagraphStyle('report_heading',parent=normal,fontName='Arial-Bold',fontSize=12,leading=14,spaceBefore=5,spaceAfter=7,keepWithNext=True)
     title=ParagraphStyle('report_title',parent=heading,fontSize=16,leading=19,spaceAfter=9)
+    subheading=ParagraphStyle('report_subheading',parent=heading,fontSize=10.5,leading=13,spaceBefore=5,spaceAfter=5)
     caption=ParagraphStyle('report_caption',parent=normal,fontName='Arial-Italic',fontSize=8.6,leading=10.3,spaceAfter=7)
     tabletext=ParagraphStyle('report_table',parent=normal,fontSize=9,leading=10.8,spaceAfter=0)
     from PIL import Image as PILImage
@@ -143,6 +147,7 @@ def export_pdf(lines,path):
             story.append(KeepTogether([Image(str(image_path),width=width,height=width*h/w),Spacer(1,3),Paragraph(pdf_inline(match[1]),caption)]))
         elif line.startswith('# '):story.append(Paragraph(pdf_inline(line[2:]),title))
         elif line.startswith('## '):story.append(Paragraph(pdf_inline(line[3:]),heading))
+        elif line.startswith('### '):story.append(Paragraph(pdf_inline(line[4:]),subheading))
         elif line.startswith('|'):
             source=[line]
             while i<len(lines) and lines[i].strip().startswith('|'):source.append(lines[i].strip());i+=1
@@ -159,12 +164,15 @@ def export_pdf(lines,path):
         else:
             if line.startswith('- '):line='• '+line[2:]
             story.append(Paragraph(pdf_inline(line),normal))
+    report_title = next((line[2:].strip() for line in lines if line.startswith('# ')), 'Báo cáo thực nghiệm')
+    footer_title = ('Báo cáo gửi thầy V2 · Đọc công tơ từ ảnh suy giảm'
+                    if report_title == 'BÁO CÁO GỬI THẦY V2' else 'Đọc công tơ từ ảnh suy giảm · Báo cáo thực nghiệm')
     def footer(canvas,doc):
         canvas.setFont('Arial',8);canvas.setFillColor(colors.HexColor('#607483'))
-        canvas.drawString(1.7*cm,.8*cm,'Đọc công tơ từ ảnh suy giảm · Báo cáo thực nghiệm')
+        canvas.drawString(1.7*cm,.8*cm,footer_title)
         canvas.drawRightString(19.3*cm,.8*cm,str(doc.page))
     pdf=SimpleDocTemplate(str(path),pagesize=(21*cm,29.7*cm),leftMargin=1.7*cm,rightMargin=1.7*cm,
-                          topMargin=1.3*cm,bottomMargin=1.3*cm,title='Đọc chỉ số công tơ từ ảnh suy giảm kết hợp lịch sử',author='')
+                          topMargin=1.3*cm,bottomMargin=1.3*cm,title=report_title,author='')
     pdf.build(story,onFirstPage=footer,onLaterPages=footer)
     print('Saved',path.name)
 

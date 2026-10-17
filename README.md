@@ -2,7 +2,9 @@
 
 API import, dataloader, các component và train/eval: **[Cấu trúc và cách chạy](docs/PROJECT_STRUCTURE.md)**. Ví dụ Python: [đọc ảnh](examples/read_meter.py), [dataloader](examples/dataloaders.py), [train nhỏ](examples/train_small.py).
 
-Báo cáo gửi giảng viên có ảnh minh họa, attack, history, fine-tune, alignment và abstention: [PDF](REPORT_GUI_THAY_ABSTENTION.pdf), [Word](REPORT_GUI_THAY_ABSTENTION.docx), [nội dung](REPORT_GUI_THAY_ABSTENTION.md). Sơ đồ chỉnh sửa bằng draw.io: [PIPELINE_CONGTODIEN.drawio](PIPELINE_CONGTODIEN.drawio). Hình dataset/attack và seed lưu ở `artifacts/report/`; tái tạo bằng `scripts/export_report_illustrated.ps1` với draw.io Desktop, python-docx và reportlab.
+**Báo cáo gửi thầy V2:** [PDF](REPORT_GUI_THAY_V2.pdf), [Word](REPORT_GUI_THAY_V2.docx), [nội dung](REPORT_GUI_THAY_V2.md). Bố cục: tổng quan → dữ liệu ảnh → attack → dữ liệu history → phương pháp và baseline → thực nghiệm → thảo luận. Sơ đồ chỉnh sửa bằng draw.io: [PIPELINE_CONGTODIEN.drawio](PIPELINE_CONGTODIEN.drawio). Hình dataset/attack và seed lưu ở `artifacts/report/`.
+
+Xuất lại bản V2 bằng `.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_V2.md --output REPORT_GUI_THAY_V2.docx --pdf`.
 
 History không khớp ảnh / abstention: **[định nghĩa và cách chấm](docs/HISTORY_ABSTENTION.md)**, [kết quả](runs/history_abstention/RESULTS.md). Tách bỏ history (trọng số thực tế < 1%) khỏi yêu cầu kiểm tra/chụp lại (confidence < 95%); báo tỷ lệ bỏ history lỗi/sạch, AUROC, lỗi sửa ảnh đúng thành sai và coverage.
 
