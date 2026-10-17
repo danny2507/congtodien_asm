@@ -1,6 +1,6 @@
 # Cấu trúc và API
 
-Code chính nằm trong `src/meterread/`. Các module/script tương thích cũ được gom vào `src/meterread/compat_depreciated/` và `scripts_depreciated/`; test tương thích nằm trong `tests/compat_depreciated/`. Các thư mục này chờ xóa trong commit sau. Chỉnh sửa và import từ package bên dưới. Xem [danh sách chuyển đổi](DEPRECIATED.md).
+Code chính nằm trong `src/meterread/`. Chỉnh sửa, import và chạy trực tiếp từ các package bên dưới.
 
 | Thư mục | Trách nhiệm |
 |---|---|
@@ -93,13 +93,13 @@ run_workflow("evaluate-sr", [
 .venv/Scripts/python.exe -m pytest -q
 ```
 
-Dùng `python -m meterread.training.super_resolution`, `python -m meterread.evaluation.super_resolution` hoặc CLI thống nhất ở trên. Launcher chuyển tiếp chỉ còn trong các thư mục `_depreciated`; tài liệu, test chính và pipeline PowerShell gọi package chính. Cài editable bằng `pip install -e . --no-deps` trong môi trường đã có dependency để thêm lệnh `meterread`. Khi cài package sang máy khác, đặt `METERREAD_ROOT` trỏ tới thư mục cấu hình/dữ liệu/checkpoint.
+Dùng `python -m meterread.training.super_resolution`, `python -m meterread.evaluation.super_resolution` hoặc CLI thống nhất ở trên. Tài liệu, test và pipeline PowerShell gọi package chính. Cài editable bằng `pip install -e . --no-deps` trong môi trường đã có dependency để thêm lệnh `meterread`. Khi cài package sang máy khác, đặt `METERREAD_ROOT` trỏ tới thư mục cấu hình/dữ liệu/checkpoint.
 
 Smoke dùng 8 train / 4 val / 4 test, train OCR từ đầu, chạy warm-up → nonGAN → GAN với joint OCR/EMA. Đây là kiểm tra chạy xuyên pipeline; kết quả nghiên cứu và báo cáo trước đó giữ nguyên.
 
 ## Kết quả kiểm tra refactor
 
-- 89 test pass, gồm seed/shuffle, chống trùng capture group, mask nhãn/frame, worker Windows, API inference và tương thích module cũ.
+- 88 test pass, gồm seed/shuffle, chống trùng capture group, mask nhãn/frame, worker Windows và API inference.
 - Smoke train/eval hoàn tất trên CUDA; peak VRAM allocated 60,86 MB. Output: `runs/refactor_smoke/`.
 - API mới khớp 80 dự đoán ảnh và 32 dự đoán learned-history đã lưu trên Yamaton/Quanhui, L0/L3, 1/5 frame. Giá trị gate khớp hoàn toàn. Sai khác confidence ảnh lớn nhất 0,000665 giữa các batch CUDA.
 - Chi tiết: [verification JSON](../artifacts/component_refactor_verification.json). Chạy lại: `python -m meterread.analysis.verify_components --device cuda` (cần dữ liệu/checkpoint cục bộ).
