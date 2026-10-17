@@ -16,24 +16,24 @@ $levels = if ($Profile -eq 'smoke') { '0,2,5' } else { '0,1,2,3,4,5' }
 
 & $projectPython -m pytest -q
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
-& $projectPython -m meterread.train --config $configPath --output $runPath
+& $projectPython -m meterread.training.pilot --config $configPath --output $runPath
 if ($LASTEXITCODE -ne 0) { throw 'Training failed' }
-$evaluationArgs = @('-m', 'meterread.evaluate', '--config', $configPath, '--run', $runPath,
+$evaluationArgs = @('-m', 'meterread.evaluation.pilot', '--config', $configPath, '--run', $runPath,
     '--cases', "$cases", '--calibration-cases', "$cases", '--levels', $levels, '--k', "$draws")
 if ($WithEasyOCR) { $evaluationArgs += '--easyocr' }
 & $projectPython @evaluationArgs
 if ($LASTEXITCODE -ne 0) { throw 'Synthetic evaluation failed' }
 if ($WithRealData) {
-    & $projectPython scripts/download_datasets.py
+    & $projectPython -m meterread.preparation.download_datasets
     if ($LASTEXITCODE -ne 0) { throw 'Dataset download failed' }
-    & $projectPython scripts/prepare_real.py
+    & $projectPython -m meterread.preparation.prepare_real
     if ($LASTEXITCODE -ne 0) { throw 'Real crop preparation failed' }
-    $realArgs = @('-m', 'meterread.evaluate', '--config', $configPath, '--run', $runPath,
+    $realArgs = @('-m', 'meterread.evaluation.pilot', '--config', $configPath, '--run', $runPath,
         '--output', "$runPath/real_evaluation", '--manifest', 'data/processed/real_water/manifest.csv', '--k', "$draws")
     if ($WithEasyOCR) { $realArgs += '--easyocr' }
     & $projectPython @realArgs
     if ($LASTEXITCODE -ne 0) { throw 'Real evaluation failed' }
 }
-& $projectPython scripts/report_results.py --run $runPath --output "$runPath/RESULTS.md"
+& $projectPython -m meterread.reporting.report_results --run $runPath --output "$runPath/RESULTS.md"
 if ($LASTEXITCODE -ne 0) { throw 'Result report failed' }
 Write-Output "Completed: $runPath/RESULTS.md"

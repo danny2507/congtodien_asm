@@ -37,8 +37,8 @@ Manifest: `data/processed/extra_yamaton/manifest.csv`, SHA-256 **`66cfcbc98bea46
 Cả hai manifest có `image`, `label`, `text`, `split`, `group_id`, `domain`, `digit_length=6`. Đường dẫn `image` tính từ root project; `label` và `text` là chuỗi, không ép thành integer khi đọc CSV. Domain dbortnik là `synthetic_composition_real_dbortnik_glyphs`; domain yamaton là `real_yamaton_water_six_integer_wheels`. Các cột bổ sung ghi source family, hash và box/provenance. `paired_capture=False` nghĩa là không có cặp LR/HR chụp thật.
 
 ```powershell
-.venv/Scripts/python.exe scripts/download_extra_datasets.py
-.venv/Scripts/python.exe scripts/prepare_extra.py
+.venv/Scripts/python.exe -m meterread.preparation.download_extra_datasets
+.venv/Scripts/python.exe -m meterread.preparation.prepare_extra
 ```
 
 Downloader ghim commit, giới hạn từng file, resume/retry, kiểm SHA archive dbortnik, lưu license. Không cần tải GB dữ liệu: archive chính 94,76 MB, nguồn yamaton chỉ 96 ảnh nhỏ. Chạy lại preparation ghi đè các ảnh ghép với cùng seed; không chạy khi job training/evaluation đang đọc manifest đó.

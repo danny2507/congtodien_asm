@@ -188,9 +188,9 @@ Exploratory 5,000-resample percentile bootstrap intervals, clustering all severi
 - All candidates were run together; this report makes no isolated latency claim.
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_baselines
-.venv/Scripts/python.exe -m meterread.evaluate_sr_history
-.venv/Scripts/python.exe scripts/report_additional_baselines.py
+.venv/Scripts/python.exe -m meterread.evaluation.baselines
+.venv/Scripts/python.exe -m meterread.evaluation.sr_history
+.venv/Scripts/python.exe -m meterread.reporting.report_additional_baselines
 ```
 
 Raw predictions, calibration, hashes and JSON summaries: `runs/additional_baselines/` and `runs/sr_history_baselines/`.

@@ -1,6 +1,5 @@
 import csv
-import importlib.util
-from pathlib import Path
+import importlib
 
 import numpy as np
 from PIL import Image
@@ -8,11 +7,7 @@ import pytest
 
 
 def module():
-    path = Path(__file__).resolve().parents[1] / 'scripts/train_extended_recognizer.py'
-    spec = importlib.util.spec_from_file_location('extended_recognition_script', path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    return importlib.import_module('meterread.training.recognizer')
 
 
 def manifest(tmp_path, label='001234'):

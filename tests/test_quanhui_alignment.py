@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from meterread.ablate_quanhui_alignment import validate_geometry,align_native,make_inputs,VARIANTS
-from meterread.evaluate_sr import adapt_counter_crop
+from meterread.evaluation.alignment import validate_geometry,align_native,make_inputs,VARIANTS
+from meterread.evaluation.super_resolution import adapt_counter_crop
 
 
 def geometry():

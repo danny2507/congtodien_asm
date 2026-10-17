@@ -11,26 +11,26 @@ Attack được áp dụng lên crop kích thước nguồn **trước resize**,
 Chạy thử nhỏ trước (1 ảnh mỗi bộ):
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_real_attacks --limit 1 --data data/processed/real_attacks_smoke --output runs/real_attacks_smoke
+.venv/Scripts/python.exe -m meterread.evaluation.real_attacks --limit 1 --data data/processed/real_attacks_smoke --output runs/real_attacks_smoke
 ```
 
 Chạy toàn bộ:
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_real_attacks
+.venv/Scripts/python.exe -m meterread.evaluation.real_attacks
 ```
 
 Tái sử dụng ảnh đã tạo, ghi kết quả sang thư mục mới:
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_real_attacks --reuse-data --output runs/real_attacks_repeat
+.venv/Scripts/python.exe -m meterread.evaluation.real_attacks --reuse-data --output runs/real_attacks_repeat
 ```
 
 Tổng hợp và cập nhật báo cáo minh họa:
 
 ```powershell
-.venv/Scripts/python.exe scripts/report_real_attacks.py
-.venv/Scripts/python.exe scripts/export_teacher_report.py --source REPORT_GUI_THAY_MINH_HOA.md --output REPORT_GUI_THAY_ATTACK_ANH_THAT.docx --pdf
+.venv/Scripts/python.exe -m meterread.reporting.report_real_attacks
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_MINH_HOA.md --output REPORT_GUI_THAY_ATTACK_ANH_THAT.docx --pdf
 ```
 
 Kết quả `runs/real_attacks/`: `details.csv` (44.368 dự đoán), `summary.json` (theo nguồn, loại attack, mức, model), `calibration.json`, `verification.json` và `RESULTS.md`. `all_attacks` chỉ gộp kết quả 1 frame trên L1–L5; `combined_L0_L5` gộp riêng tổ hợp và L0, có cả 1/5 frame. Mỗi loại và mức được tính trọng số bằng nhau. Exact match là đúng toàn chuỗi số.

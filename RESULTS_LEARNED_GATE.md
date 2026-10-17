@@ -186,10 +186,10 @@ OCR temperature: 4.0681. Feature normalization is fit only on train records, and
 - The current CLI expects five cropped, aligned frames of a six-wheel meter (five integer wheels plus decimal). No detector or real-burst validation is added.
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.train_history_gate
+.venv/Scripts/python.exe -m meterread.training.history_gate
 # Reuse verified generated records/logits to retrain only the gates:
-.venv/Scripts/python.exe -m meterread.train_history_gate --reuse-data
-.venv/Scripts/python.exe scripts/report_history_gate.py
+.venv/Scripts/python.exe -m meterread.training.history_gate --reuse-data
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate
 ```
 
 Generated ledgers: `runs/learned_history_gate/data/{train,validation,test,ood}.jsonl`; frozen OCR evidence: matching `.npz` files. Seeds, hashes and split provenance: `data/manifest.json`.

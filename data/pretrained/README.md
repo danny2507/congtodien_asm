@@ -13,7 +13,7 @@ Static ZIP/pickle opcode inspection found outer key `params_ema` and parameter n
 The Real-ESRGAN repository supplies BSD-3-Clause; its notice is retained as `upstream/Real-ESRGAN_LICENSE.txt`. The pinned BasicSR source supplies Apache-2.0, retained as `upstream/BasicSR_LICENSE.txt`. Retain these notices with any copied/adapted upstream source.
 
 ```powershell
-.venv/Scripts/python.exe scripts/download_realesrgan.py
+.venv/Scripts/python.exe -m meterread.preparation.download_realesrgan
 ```
 
 The download script verifies the weight hash, supports partial-download resume and limits the model download to 70 MB. It downloads references as inert files and does not install or execute the upstream packages.

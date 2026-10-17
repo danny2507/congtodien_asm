@@ -16,13 +16,13 @@ OCR và backbone SR đều không nhận cập nhật. Learning rate 2e-5, batch
 Chạy smoke rồi full tuần tự trên GPU 6 GB:
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.finetune_realesrgan --config configs/realesrgan_finetune_smoke.json --output runs/realesrgan_finetune_smoke
-.venv/Scripts/python.exe -m meterread.evaluate_finetuned_realesrgan --run runs/realesrgan_finetune_smoke --limit 1 --output runs/realesrgan_finetune_smoke/evaluation_v2
-.venv/Scripts/python.exe -m meterread.finetune_realesrgan
-.venv/Scripts/python.exe -m meterread.evaluate_finetuned_realesrgan
-.venv/Scripts/python.exe -m meterread.evaluate_finetuned_history
-.venv/Scripts/python.exe scripts/report_realesrgan_finetune.py
-.venv/Scripts/python.exe scripts/export_teacher_report.py --source REPORT_GUI_THAY_FINETUNE.md --output REPORT_GUI_THAY_FINETUNE.docx --pdf
+.venv/Scripts/python.exe -m meterread.training.realesrgan --config configs/realesrgan_finetune_smoke.json --output runs/realesrgan_finetune_smoke
+.venv/Scripts/python.exe -m meterread.evaluation.finetuned_sr --run runs/realesrgan_finetune_smoke --limit 1 --output runs/realesrgan_finetune_smoke/evaluation_v2
+.venv/Scripts/python.exe -m meterread.training.realesrgan
+.venv/Scripts/python.exe -m meterread.evaluation.finetuned_sr
+.venv/Scripts/python.exe -m meterread.evaluation.finetuned_history
+.venv/Scripts/python.exe -m meterread.reporting.report_realesrgan_finetune
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_FINETUNE.md --output REPORT_GUI_THAY_FINETUNE.docx --pdf
 ```
 
 Mỗi lượt dùng đường dẫn output mới để giữ kết quả cũ. Lượt smoke hoàn tất lưu trong `runs/realesrgan_finetune_smoke/evaluation_v2/`.
@@ -30,7 +30,7 @@ Mỗi lượt dùng đường dẫn output mới để giữ kết quả cũ. L�
 Trong `runs/realesrgan_finetune/`:
 
 - `config.json`, `data_provenance.json`, `protocol.json`: tham số, split glyph, nguồn, hash pretrained/OCR và quy tắc chọn checkpoint.
-- `pixel.pt`, `ocr_guided.pt`: chỉ lưu phần tail đã học cùng hash backbone bắt buộc; loader `meterread.finetune_realesrgan.load_adapted` ghép với pretrained.
+- `pixel.pt`, `ocr_guided.pt`: chỉ lưu phần tail đã học cùng hash backbone bắt buộc; loader `meterread.training.realesrgan.load_adapted` ghép với pretrained.
 - `training.json`, `training_summary.json`: loss, validation mỗi epoch, checkpoint được chọn và VRAM.
 - `evaluation/`: so sánh 3 model với cùng OCR trên **4.838 case thật**, 1 frame cho mọi attack, thêm 5 frame cho baseline/tổ hợp; **16.638 dự đoán**. Calibration dùng cùng 192 validation, không dùng nhãn ảnh thật. Có thêm test glyph/render độc lập.
 - `evaluation/real_logits.npz`: logits từng frame của cả ba model, checksum và thứ tự case trong manifest đi kèm.

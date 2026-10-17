@@ -1,6 +1,6 @@
 # Cấu trúc và API
 
-Code chính nằm trong `src/meterread/`. Các module phẳng và script cũ là launcher tương thích; chỉnh sửa trong package bên dưới.
+Code chính nằm trong `src/meterread/`. Các module phẳng và script tương thích cũ có hậu tố `_depreciated`, chờ xóa trong commit sau; chỉnh sửa và import từ package bên dưới. Xem [danh sách chuyển đổi](DEPRECIATED.md).
 
 | Thư mục | Trách nhiệm |
 |---|---|
@@ -93,7 +93,7 @@ run_workflow("evaluate-sr", [
 .venv/Scripts/python.exe -m pytest -q
 ```
 
-Các lệnh `python -m meterread.train_sr`, `python -m meterread.evaluate_sr` và `python scripts/...` vẫn hoạt động. Cài editable bằng `pip install -e . --no-deps` trong môi trường đã có dependency để thêm lệnh `meterread`. Khi cài package sang máy khác, đặt `METERREAD_ROOT` trỏ tới thư mục cấu hình/dữ liệu/checkpoint.
+Dùng `python -m meterread.training.super_resolution`, `python -m meterread.evaluation.super_resolution` hoặc CLI thống nhất ở trên. Launcher chuyển tiếp chỉ còn ở tên có hậu tố `_depreciated`; đường dẫn cũ đã được thay trong tài liệu, test và pipeline PowerShell. Cài editable bằng `pip install -e . --no-deps` trong môi trường đã có dependency để thêm lệnh `meterread`. Khi cài package sang máy khác, đặt `METERREAD_ROOT` trỏ tới thư mục cấu hình/dữ liệu/checkpoint.
 
 Smoke dùng 8 train / 4 val / 4 test, train OCR từ đầu, chạy warm-up → nonGAN → GAN với joint OCR/EMA. Đây là kiểm tra chạy xuyên pipeline; kết quả nghiên cứu và báo cáo trước đó giữ nguyên.
 
@@ -102,4 +102,4 @@ Smoke dùng 8 train / 4 val / 4 test, train OCR từ đầu, chạy warm-up → 
 - 89 test pass, gồm seed/shuffle, chống trùng capture group, mask nhãn/frame, worker Windows, API inference và tương thích module cũ.
 - Smoke train/eval hoàn tất trên CUDA; peak VRAM allocated 60,86 MB. Output: `runs/refactor_smoke/`.
 - API mới khớp 80 dự đoán ảnh và 32 dự đoán learned-history đã lưu trên Yamaton/Quanhui, L0/L3, 1/5 frame. Giá trị gate khớp hoàn toàn. Sai khác confidence ảnh lớn nhất 0,000665 giữa các batch CUDA.
-- Chi tiết: [verification JSON](../artifacts/component_refactor_verification.json). Chạy lại: `python scripts/verify_components.py --device cuda` (cần dữ liệu/checkpoint cục bộ).
+- Chi tiết: [verification JSON](../artifacts/component_refactor_verification.json). Chạy lại: `python -m meterread.analysis.verify_components --device cuda` (cần dữ liệu/checkpoint cục bộ).

@@ -25,11 +25,11 @@ Lệnh thực hiện:
 
 ```powershell
 .venv/Scripts/python.exe -m pytest tests/test_quanhui_alignment.py -q
-.venv/Scripts/python.exe -m meterread.ablate_quanhui_alignment --prepare-only
+.venv/Scripts/python.exe -m meterread.evaluation.alignment --prepare-only
 # Xem runs/quanhui_alignment/geometry_preview_*.png trước khi chạy OCR.
-.venv/Scripts/python.exe -m meterread.ablate_quanhui_alignment --reuse-inputs
-.venv/Scripts/python.exe scripts/report_quanhui_alignment.py
-.venv/Scripts/python.exe scripts/export_teacher_report.py --source REPORT_GUI_THAY_ALIGNMENT.md --output REPORT_GUI_THAY_ALIGNMENT.docx --pdf
+.venv/Scripts/python.exe -m meterread.evaluation.alignment --reuse-inputs
+.venv/Scripts/python.exe -m meterread.reporting.report_quanhui_alignment
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_ALIGNMENT.md --output REPORT_GUI_THAY_ALIGNMENT.docx --pdf
 ```
 
 Dùng `--limit 1 --output runs/quanhui_alignment_smoke` cho lượt nhỏ riêng. Mỗi output mới chỉ được tạo một lần; không ghi đè kết quả hoàn tất.

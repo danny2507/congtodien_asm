@@ -29,9 +29,9 @@ Ví dụ minh họa tại `artifacts/report/history_abstention_example.png/.json
 ## Lệnh tái tạo
 
 ```powershell
-.venv/Scripts/python.exe scripts/analyze_history_abstention.py
-.venv/Scripts/python.exe scripts/report_history_abstention.py
-.venv/Scripts/python.exe scripts/export_teacher_report.py --source REPORT_GUI_THAY_ABSTENTION.md --output REPORT_GUI_THAY_ABSTENTION.docx --pdf
+.venv/Scripts/python.exe -m meterread.analysis.analyze_history_abstention
+.venv/Scripts/python.exe -m meterread.reporting.report_history_abstention
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_ABSTENTION.md --output REPORT_GUI_THAY_ABSTENTION.docx --pdf
 ```
 
 Analysis không ghi đè một output đã tồn tại. Report có thể tạo lại từ kết quả đã khóa. Các kiểm thử abstention ở `tests/test_history_abstention.py` xác nhận fallback dùng confidence của ảnh, history rejection độc lập với reading rejection, quyết định không phụ thuộc truth/scenario và các metric xử lý tie đúng.

@@ -5,26 +5,26 @@ $ErrorActionPreference = 'Stop'
 $reportRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $reportRoot
 $reportPython = Join-Path $reportRoot '.venv/Scripts/python.exe'
-& $reportPython 'scripts/build_report_visuals.py'
+& $reportPython '-m' 'meterread.reporting.build_report_visuals'
 if ($LASTEXITCODE -ne 0) { throw 'Figure generation failed.' }
 if (Test-Path -LiteralPath 'runs/real_attacks/summary.json') {
-    & $reportPython 'scripts/report_real_attacks.py'
+    & $reportPython '-m' 'meterread.reporting.report_real_attacks'
     if ($LASTEXITCODE -ne 0) { throw 'Real-photo attack report failed.' }
 }
 if (Test-Path -LiteralPath 'runs/real_history/summary.json') {
-    & $reportPython 'scripts/report_real_history.py'
+    & $reportPython '-m' 'meterread.reporting.report_real_history'
     if ($LASTEXITCODE -ne 0) { throw 'Real-photo history report failed.' }
 }
 if (Test-Path -LiteralPath 'runs/realesrgan_finetune/history_evaluation/summary.json') {
-    & $reportPython 'scripts/report_realesrgan_finetune.py'
+    & $reportPython '-m' 'meterread.reporting.report_realesrgan_finetune'
     if ($LASTEXITCODE -ne 0) { throw 'Real-ESRGAN fine-tuning report failed.' }
 }
 if (Test-Path -LiteralPath 'runs/quanhui_alignment/summary.json') {
-    & $reportPython 'scripts/report_quanhui_alignment.py'
+    & $reportPython '-m' 'meterread.reporting.report_quanhui_alignment'
     if ($LASTEXITCODE -ne 0) { throw 'Quanhui alignment ablation report failed.' }
 }
 if (Test-Path -LiteralPath 'runs/history_abstention/summary.json') {
-    & $reportPython 'scripts/report_history_abstention.py'
+    & $reportPython '-m' 'meterread.reporting.report_history_abstention'
     if ($LASTEXITCODE -ne 0) { throw 'History abstention report failed.' }
 }
 if (-not (Test-Path -LiteralPath $DrawioExe)) { throw 'Provide -DrawioExe with a draw.io Desktop executable.' }
@@ -47,5 +47,5 @@ if (Test-Path -LiteralPath 'runs/history_abstention/summary.json') {
     $reportSourceMd = 'REPORT_GUI_THAY_ABSTENTION.md'
     $reportOutput = 'REPORT_GUI_THAY_ABSTENTION.docx'
 }
-& $reportPython 'scripts/export_teacher_report.py' '--source' $reportSourceMd '--output' $reportOutput '--pdf'
+& $reportPython '-m' 'meterread.reporting.export_teacher_report' '--source' $reportSourceMd '--output' $reportOutput '--pdf'
 if ($LASTEXITCODE -ne 0) { throw 'Report export failed.' }

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 import torch
-from meterread.evaluate_baselines import aggregate, mixed_score, select_ensembles
+from meterread.evaluation.baselines import aggregate, mixed_score, select_ensembles
 
 
 def test_fusion_sharpest_and_soft_votes_have_different_behavior():
@@ -27,7 +27,7 @@ def test_ensemble_can_select_endpoint_on_validation_and_apply_to_masked_real_lab
 
 
 def test_history_map_matches_full_exact_fusion_and_guard_can_reject():
-    from meterread.evaluate_sr_history import map_with_prior, guarded_value, ledger_consistent
+    from meterread.evaluation.sr_history import map_with_prior, guarded_value, ledger_consistent
     from meterread.fusion import fuse
     from meterread.history.prior import DeltaPrior
     from meterread.history.sim import ObservedHistory

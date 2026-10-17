@@ -7,7 +7,7 @@ from meterread.history.gate import (FEATURE_NAMES, fusion_map, fusion_map_raw, m
 from meterread.history.sim import ObservedHistory
 from meterread.fusion import fuse
 from meterread.history.prior import ConsumptionPrior
-from meterread.train_history_gate import generate_profile, SCENARIOS, OOD_SCENARIOS
+from meterread.training.history_gate import generate_profile, SCENARIOS, OOD_SCENARIOS
 
 
 def test_soft_posterior_confidence_matches_full_distribution_and_endpoints():

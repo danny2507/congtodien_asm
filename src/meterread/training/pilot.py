@@ -1,6 +1,6 @@
 """Train a small recognizer, reconstruction baseline, and conditional GAN.
 
-Example: python -m meterread.train --config configs/smoke.json --output runs/smoke
+Example: python -m meterread.training.pilot --config configs/smoke.json --output runs/smoke
 All checkpoints retain the arguments needed by the model loading functions.
 """
 from __future__ import annotations

@@ -1,8 +1,8 @@
-﻿import numpy as np
+import numpy as np
 import pytest
 import torch
 import torch.nn.functional as F
-from meterread.evaluate_sr import adapt_counter_crop,validate_label,decode,image_quality,predict,stratified_indices
+from meterread.evaluation.super_resolution import adapt_counter_crop,validate_label,decode,image_quality,predict,stratified_indices
 
 
 def test_five_wheel_geometry_adapter_never_fabricates_sixth_label():
@@ -83,7 +83,7 @@ def test_sr_checkpoint_roundtrip(tmp_path):
 
 
 def test_sr_dataset_actual2x_and_shared_content():
-    from meterread.train_sr import SRDataset
+    from meterread.training.super_resolution import SRDataset
     dataset=SRDataset(size=2,image_hw=(32,96),seed=97,split='test',cache=False)
     clean=dataset.sample(0,level=0,n_frames=5)
     noisy=dataset.sample(0,level=3,n_frames=5)
@@ -96,7 +96,7 @@ def test_sr_dataset_actual2x_and_shared_content():
 
 def test_manifest_group_leakage_is_rejected(tmp_path):
     import csv
-    from meterread.train_sr import make_sr_datasets
+    from meterread.training.super_resolution import make_sr_datasets
     path=tmp_path/'manifest.csv'
     with path.open('w',newline='',encoding='utf8') as f:
         writer=csv.DictWriter(f,fieldnames=['image','label','split','group_id'])
@@ -124,7 +124,7 @@ def test_mixed_cap_includes_each_source_and_full_cap_preserves_every_index():
 
 
 def test_joint_ocr_guidance_backpropagates_without_teacher_or_frozen_ocr_grads():
-    from meterread.train_sr import freeze,guidance_losses
+    from meterread.training.super_resolution import freeze,guidance_losses
     class TinyOCR(torch.nn.Module):
         def __init__(self):
             super().__init__()
@@ -148,7 +148,7 @@ def test_joint_ocr_guidance_backpropagates_without_teacher_or_frozen_ocr_grads()
 
 
 def test_teacher_ema_updates_parameters_float_buffers_and_copies_integer_counter():
-    from meterread.train_sr import ema_update
+    from meterread.training.super_resolution import ema_update
     teacher=torch.nn.BatchNorm1d(2)
     student=torch.nn.BatchNorm1d(2)
     with torch.no_grad():

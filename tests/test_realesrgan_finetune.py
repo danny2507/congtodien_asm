@@ -4,8 +4,8 @@ import hashlib
 import pytest
 import torch
 from meterread.models.pretrained_sr import OfficialX2RRDB
-from meterread.finetune_realesrgan import AdaptedHead,task_sample,masked_kl,HEAD_LAYERS
-from meterread.train_sr import SRDataset
+from meterread.training.realesrgan import AdaptedHead,task_sample,masked_kl,HEAD_LAYERS
+from meterread.training.super_resolution import SRDataset
 
 
 def test_split_head_exactly_reproduces_original_network_and_freezes_backbone():
@@ -40,7 +40,7 @@ def test_distillation_does_not_learn_unobserved_padding_label():
 
 
 def test_adapter_checkpoint_roundtrip_and_wrong_base_rejection(tmp_path,monkeypatch):
-    import meterread.finetune_realesrgan as module
+    import meterread.training.realesrgan as module
     base=OfficialX2RRDB(width=8,blocks=1,growth=4).eval();head=AdaptedHead(base).eval()
     with torch.no_grad():head.conv_last.bias.add_(.02)
     original=tmp_path/'original.pth';original.write_bytes(b'test pretrained base')

@@ -15,15 +15,15 @@ Gate ban đầu có 5 bộ feature vị trí. Adapter yamaton dùng đầy đủ
 Chạy thử trước:
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_real_history --limit 1 --output runs/real_history_smoke
+.venv/Scripts/python.exe -m meterread.evaluation.real_history --limit 1 --output runs/real_history_smoke
 ```
 
 Chạy đủ và xuất report:
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_real_history
-.venv/Scripts/python.exe scripts/report_real_history.py
-.venv/Scripts/python.exe scripts/export_teacher_report.py --source REPORT_GUI_THAY_HISTORY_ANH_THAT.md --output REPORT_GUI_THAY_HISTORY_ANH_THAT.docx --pdf
+.venv/Scripts/python.exe -m meterread.evaluation.real_history
+.venv/Scripts/python.exe -m meterread.reporting.report_real_history
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_HISTORY_ANH_THAT.md --output REPORT_GUI_THAY_HISTORY_ANH_THAT.docx --pdf
 ```
 
 Mỗi lượt dùng thư mục output mới. Để chạy tiếp một lượt đã trích xong logits nhưng chưa có `summary.json`, dùng `--reuse-logits` cùng `--output` và `--limit` cũ. Không ghi đè lượt đã hoàn tất.

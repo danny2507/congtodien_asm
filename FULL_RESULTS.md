@@ -127,18 +127,18 @@ Fusion: `P_final = (1−g) P_image + g P_image+history`. The history expert has 
 
 - Final generator records both selection and evaluation-plan SHA256 before producing final labels. Evaluator refuses changed models/plans and refuses accidental repeat evaluation.
 - Final rooms have a new seed namespace, separate from development, validation and previously reported experiments.
-- Deployment: `python -m meterread.infer_history_gate_v2 --frames <five crops> --history <observed_history.json>`.
+- Deployment: `python -m meterread.inference.history_gate_v2 --frames <five crops> --history <observed_history.json>`.
 - The .95 acceptance column is a diagnostic, not an independently calibrated field acceptance policy.
 - CatBoost is an optional project dependency; its [official classifier API](https://catboost.ai/docs/en/concepts/python-reference_catboostclassifier) supplies probability predictions. A sigmoid calibration and a validation-selected ceiling convert them into a continuous soft gate.
 
 ```powershell
-.venv/Scripts/python.exe scripts/freeze_gate_confirmation.py
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --run runs/history_gate_confirmed --freeze-plan --primary-only
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split test --count 8192 --seed-version 2026101603 --output runs/history_gate_confirmed/data
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split unseen --count 4096 --seed-version 2026101603 --output runs/history_gate_confirmed/data
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --run runs/history_gate_confirmed --split test
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --run runs/history_gate_confirmed --split unseen
-.venv/Scripts/python.exe scripts/report_history_gate_v2.py --run runs/history_gate_confirmed --output RESULTS_LEARNED_GATE_CONFIRMED.md
+.venv/Scripts/python.exe -m meterread.analysis.freeze_gate_confirmation
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --freeze-plan --primary-only
+.venv/Scripts/python.exe -m meterread.datasets.history --split test --count 8192 --seed-version 2026101603 --output runs/history_gate_confirmed/data
+.venv/Scripts/python.exe -m meterread.datasets.history --split unseen --count 4096 --seed-version 2026101603 --output runs/history_gate_confirmed/data
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split test
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split unseen
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output RESULTS_LEARNED_GATE_CONFIRMED.md
 ```
 
 Completed split generation/selection/evaluation is protected from accidental overwrites. Use a new output/run directory for a new experiment. Run artifacts: `runs/history_gate_v2/`.
@@ -268,19 +268,19 @@ Fusion: `P_final = (1−g) P_image + g P_image+history`. The history expert has 
 
 - Final generator records both selection and evaluation-plan SHA256 before producing final labels. Evaluator refuses changed models/plans and refuses accidental repeat evaluation.
 - Final rooms have a new seed namespace, separate from development, validation and previously reported experiments.
-- Deployment: `python -m meterread.infer_history_gate_v2 --frames <five crops> --history <observed_history.json>`.
+- Deployment: `python -m meterread.inference.history_gate_v2 --frames <five crops> --history <observed_history.json>`.
 - The .95 acceptance column is a diagnostic, not an independently calibrated field acceptance policy.
 - CatBoost is an optional project dependency; its [official classifier API](https://catboost.ai/docs/en/concepts/python-reference_catboostclassifier) supplies probability predictions. A sigmoid calibration and a validation-selected ceiling convert them into a continuous soft gate.
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split validation --count 2048
-.venv/Scripts/python.exe -m meterread.train_history_gate_v2
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --freeze-plan
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split test --count 4096
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split unseen --count 2048
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --split test
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --split unseen
-.venv/Scripts/python.exe scripts/report_history_gate_v2.py
+.venv/Scripts/python.exe -m meterread.datasets.history --split validation --count 2048
+.venv/Scripts/python.exe -m meterread.training.history_gate_v2
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --freeze-plan
+.venv/Scripts/python.exe -m meterread.datasets.history --split test --count 4096
+.venv/Scripts/python.exe -m meterread.datasets.history --split unseen --count 2048
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --split test
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --split unseen
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2
 ```
 
 Completed split generation/selection/evaluation is protected from accidental overwrites. Use a new output/run directory for a new experiment. Run artifacts: `runs/history_gate_v2/`.
@@ -474,10 +474,10 @@ OCR temperature: 4.0681. Feature normalization is fit only on train records, and
 - The current CLI expects five cropped, aligned frames of a six-wheel meter (five integer wheels plus decimal). No detector or real-burst validation is added.
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.train_history_gate
+.venv/Scripts/python.exe -m meterread.training.history_gate
 # Reuse verified generated records/logits to retrain only the gates:
-.venv/Scripts/python.exe -m meterread.train_history_gate --reuse-data
-.venv/Scripts/python.exe scripts/report_history_gate.py
+.venv/Scripts/python.exe -m meterread.training.history_gate --reuse-data
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate
 ```
 
 Generated ledgers: `runs/learned_history_gate/data/{train,validation,test,ood}.jsonl`; frozen OCR evidence: matching `.npz` files. Seeds, hashes and split provenance: `data/manifest.json`.
@@ -677,9 +677,9 @@ Exploratory 5,000-resample percentile bootstrap intervals, clustering all severi
 - All candidates were run together; this report makes no isolated latency claim.
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.evaluate_baselines
-.venv/Scripts/python.exe -m meterread.evaluate_sr_history
-.venv/Scripts/python.exe scripts/report_additional_baselines.py
+.venv/Scripts/python.exe -m meterread.evaluation.baselines
+.venv/Scripts/python.exe -m meterread.evaluation.sr_history
+.venv/Scripts/python.exe -m meterread.reporting.report_additional_baselines
 ```
 
 Raw predictions, calibration, hashes and JSON summaries: `runs/additional_baselines/` and `runs/sr_history_baselines/`.

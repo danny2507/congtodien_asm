@@ -2,8 +2,8 @@ import numpy as np
 from meterread.history.gate import make_evidence, fusion_map, rule_soft
 from meterread.history.gate_v2 import candidate_features, valid_interval, V2_FEATURE_NAMES
 from meterread.history.sim import ObservedHistory
-from meterread.train_history_gate_v2 import pack, compact, accuracy, vector_rule
-from meterread.data_history_gate_v2 import profile, KNOWN, UNSEEN
+from meterread.training.history_gate_v2 import pack, compact, accuracy, vector_rule
+from meterread.datasets.history import profile, KNOWN, UNSEEN
 
 
 def test_exact_map_intervals_match_direct_fusion_at_endpoints_and_interior():

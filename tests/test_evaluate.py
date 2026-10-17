@@ -1,6 +1,6 @@
-﻿import numpy as np
+import numpy as np
 import pytest
-from meterread.evaluate import make_cases, representation, validate_calibration
+from meterread.evaluation.pilot import make_cases, representation, validate_calibration
 
 
 def test_history_scenarios_share_crop_degradation_and_restoration_seed():

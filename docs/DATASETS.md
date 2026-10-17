@@ -13,8 +13,8 @@ Các crop giữ **5 bánh số đen**, giữ số 0 đầu; không có nhãn ph�
 Toàn bộ 22 ảnh nằm ở **test**, cùng `group_id=quanhui_real_all`; không dùng để train hoặc chọn checkpoint. Vì nguồn không có device IDs, không thể khẳng định chia theo ảnh hay tên reading tạo được các tập thiết bị độc lập. Giữ toàn bộ nguồn thật ở ngoài train/val tránh vấn đề này. Mẫu nhỏ được chọn theo khả năng đọc, ảnh cùng loại thiết bị có thể tương quan; kết quả chỉ là smoke test, không đại diện độ chính xác triển khai.
 
 ```powershell
-.venv/Scripts/python.exe scripts/download_datasets.py
-.venv/Scripts/python.exe scripts/prepare_real.py
+.venv/Scripts/python.exe -m meterread.preparation.download_datasets
+.venv/Scripts/python.exe -m meterread.preparation.prepare_real
 ```
 
 Downloader có resume `.part`, retry, kiểm checksum archive, chặn vượt ngân sách mặc định 30 MB và kiểm đường dẫn khi giải nén. Manifest kết quả: `data/processed/real_water/manifest.csv`.

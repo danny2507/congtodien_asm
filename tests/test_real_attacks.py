@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from meterread.evaluate_real_attacks import attack_case,attack_seed
-from meterread.evaluate_sr import adapt_counter_crop
+from meterread.evaluation.real_attacks import attack_case,attack_seed
+from meterread.evaluation.super_resolution import adapt_counter_crop
 
 
 def source(label):

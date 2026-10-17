@@ -108,10 +108,10 @@ def main(argv=None):
               '- Soft mixture posterior confidence is not calibrated again after gate fitting. The .95 acceptance column is a fixed diagnostic threshold, not a validated billing policy.',
               '- Novel error families have different frequencies and severity than training; report ID and OOD separately.',
               '- The current CLI expects five cropped, aligned frames of a six-wheel meter (five integer wheels plus decimal). No detector or real-burst validation is added.', '',
-              '```powershell', '.venv/Scripts/python.exe -m meterread.train_history_gate',
+              '```powershell', '.venv/Scripts/python.exe -m meterread.training.history_gate',
               '# Reuse verified generated records/logits to retrain only the gates:',
-              '.venv/Scripts/python.exe -m meterread.train_history_gate --reuse-data',
-              '.venv/Scripts/python.exe scripts/report_history_gate.py', '```', '',
+              '.venv/Scripts/python.exe -m meterread.training.history_gate --reuse-data',
+              '.venv/Scripts/python.exe -m meterread.reporting.report_history_gate', '```', '',
               'Generated ledgers: `runs/learned_history_gate/data/{train,validation,test,ood}.jsonl`; frozen OCR evidence: matching `.npz` files. Seeds, hashes and split provenance: `data/manifest.json`.', '',
               f'Observed monthly ledger table: `runs/learned_history_gate/data/ledger_months.csv`, {ledger_count:,} rows, with no current truth or scenario labels. Missing readings remain blank.', '',
               'Selected model: `runs/learned_history_gate/gate.pt`; raw predictions and summaries: `test_details.csv`, `ood_details.csv`, `test_summary.json`, `ood_summary.json`.']

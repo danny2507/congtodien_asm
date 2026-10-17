@@ -2,10 +2,10 @@ import numpy as np
 import pytest
 import torch
 
-from meterread.data import SyntheticMeterDataset, make_datasets
+from meterread.datasets.synthetic import SyntheticMeterDataset, make_datasets
 from meterread.models.recognizer import WheelRecognizer, load_recognizer
 from meterread.models.restorer import StochasticUNet, load_restorer
-from meterread.train import frozen_ocr_loss
+from meterread.training.pilot import frozen_ocr_loss
 
 
 def test_synthetic_pairs_reproduce_with_and_without_cache():

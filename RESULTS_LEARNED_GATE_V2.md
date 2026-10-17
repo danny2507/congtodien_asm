@@ -121,19 +121,19 @@ Fusion: `P_final = (1−g) P_image + g P_image+history`. The history expert has 
 
 - Final generator records both selection and evaluation-plan SHA256 before producing final labels. Evaluator refuses changed models/plans and refuses accidental repeat evaluation.
 - Final rooms have a new seed namespace, separate from development, validation and previously reported experiments.
-- Deployment: `python -m meterread.infer_history_gate_v2 --frames <five crops> --history <observed_history.json>`.
+- Deployment: `python -m meterread.inference.history_gate_v2 --frames <five crops> --history <observed_history.json>`.
 - The .95 acceptance column is a diagnostic, not an independently calibrated field acceptance policy.
 - CatBoost is an optional project dependency; its [official classifier API](https://catboost.ai/docs/en/concepts/python-reference_catboostclassifier) supplies probability predictions. A sigmoid calibration and a validation-selected ceiling convert them into a continuous soft gate.
 
 ```powershell
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split validation --count 2048
-.venv/Scripts/python.exe -m meterread.train_history_gate_v2
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --freeze-plan
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split test --count 4096
-.venv/Scripts/python.exe -m meterread.data_history_gate_v2 --split unseen --count 2048
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --split test
-.venv/Scripts/python.exe -m meterread.evaluate_history_gate_v2 --split unseen
-.venv/Scripts/python.exe scripts/report_history_gate_v2.py
+.venv/Scripts/python.exe -m meterread.datasets.history --split validation --count 2048
+.venv/Scripts/python.exe -m meterread.training.history_gate_v2
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --freeze-plan
+.venv/Scripts/python.exe -m meterread.datasets.history --split test --count 4096
+.venv/Scripts/python.exe -m meterread.datasets.history --split unseen --count 2048
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --split test
+.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --split unseen
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2
 ```
 
 Completed split generation/selection/evaluation is protected from accidental overwrites. Use a new output/run directory for a new experiment. Run artifacts: `runs/history_gate_v2/`.

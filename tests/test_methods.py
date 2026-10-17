@@ -1,4 +1,3 @@
-import importlib
 import json
 
 import numpy as np
@@ -103,10 +102,3 @@ def test_crop_preparation_needs_only_wheel_count_and_strict_inputs():
         reader.predict(image.astype(float))
     with pytest.raises(ValueError, match='Unknown method'):
         create_method('typo')
-
-
-def test_legacy_modules_alias_canonical_implementations():
-    for old, canonical in [('train', 'training.pilot'), ('train_sr', 'training.super_resolution'),
-                           ('evaluate_sr', 'evaluation.super_resolution'),
-                           ('finetune_realesrgan', 'training.realesrgan')]:
-        assert importlib.import_module('meterread.' + old) is importlib.import_module('meterread.' + canonical)
