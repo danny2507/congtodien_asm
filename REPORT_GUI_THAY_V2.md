@@ -31,9 +31,13 @@ Glyph chia theo block nguồn trước khi ghép, có vùng đệm và kiểm tr
 
 Attack mô phỏng các sai lệch trong quá trình chụp: góc nhìn, phản xạ, vật che, mất nét, rung máy, thiếu sáng và xử lý camera. Mục tiêu là đo mức giảm chất lượng đọc số theo từng dạng suy giảm, kiểm tra khả năng phục hồi bằng SR và lợi ích khi kết hợp nhiều frame. Nhãn dãy số được giữ nguyên trong quá trình tạo ảnh.
 
+Đánh giá theo loại suy giảm và năm mức cường độ đặt trong khung **common-corruption robustness** của ImageNet-C [1] và benchmark vùng chữ IC15-C/CTW-C [6]. Các phép mô phỏng điều kiện chụp được triển khai riêng cho crop công tơ; hệ số L1–L5 là tham số của project.
+
 ### 3.2. Các phép suy giảm và mức cường độ
 
 L0 là đầu vào sạch theo từng nguồn; L1–L5 tăng cường độ tham số. Mỗi kế hoạch chọn một tập phép và áp dụng theo thứ tự: **phối cảnh → lóa/bụi → blur → thiếu sáng → camera/JPEG → căn lại phối cảnh → downsample ×2**.
+
+Tổ hợp blur–resize–noise–JPEG liên quan tới practical degradation modeling trong **BSRGAN [2] và Real-ESRGAN [3]**; code hiện dùng thứ tự chuỗi chụp ảnh cố định. Mô phỏng noise/gain liên quan tới mô hình camera của **Unprocessing [4]**. Phối cảnh, lóa và vật che có tiền lệ trong scene transformations cho text detection [5,6]; giọt nước bám kính được nghiên cứu trong [7].
 
 <!-- gallery: artifacts/report/v2_layouts/attacks_by_type.json -->
 
@@ -58,6 +62,8 @@ Với ảnh render/glyph, giữ ảnh sạch 48×192 làm HR, áp dụng kế ho
 Các tổ hợp minh họa được chọn cố định để đối chiếu mất nét, rung/thiếu sáng, hình học/bụi và lóa. Trong pipeline lấy mẫu, xác suất bật phép lóa là 40%; tại L3, 49/118 tổ hợp ảnh thật đã đánh giá có bật phép này. Ví dụ burst ở trên dùng motion blur + camera/JPEG, không thêm lóa. Các minh họa bổ sung giữ nguyên dataset và kết quả benchmark đã báo cáo.
 
 Burst dùng chung ảnh và nhãn. Với tổ hợp có lóa/bụi/hình học, các phép này giữ seed chung; blur, noise và JPEG thay đổi theo frame, kèm rung hình học nhỏ khi bật phối cảnh.
+
+Khai thác nhiều quan sát cùng nội dung có liên hệ với **Deep Burst Super-Resolution [8]**. Thí nghiệm hiện tại gộp logit OCR trên burst RGB mô phỏng; nghiên cứu [8] thực hiện căn chỉnh và fusion đặc trưng từ burst RAW.
 
 <!-- gallery: artifacts/report/v2_layouts/source_processing.json -->
 
@@ -369,8 +375,36 @@ History và burst hiện là mô phỏng. yamaton có 96 ảnh cùng camera; Qua
 
 Bước tiếp theo là thu ảnh đi kèm sổ ghi số thật theo thiết bị/thời gian; bổ sung detector/rectifier vùng số; thích nghi SR/OCR trên dữ liệu train mới; và calibration confidence để cân bằng lỗi với tỷ lệ yêu cầu chụp lại. Thí nghiệm gate cần tiếp tục so với rule tune lại trên nguồn test độc lập.
 
+Hai hướng thử nghiệm là **gate theo từng bánh số và chất lượng cục bộ**, và **adapter SR nhận history qua gate**. ABINet [11] đã có gated fusion giữa ảnh và ngôn ngữ; TATT [9] đưa prior nhận dạng vào SR, còn NCAP [10] phân tích tác hại của prior sai. Điểm cần kiểm chứng của project là sử dụng history ghi số ngoài hệ thống có thể lỗi thời/nhầm thiết bị, với các cặp cùng ảnh nhưng history đúng/sai. Các hướng này nằm trong kế hoạch thử nghiệm tiếp theo.
+
 ### 7.3. Nguồn và đối chiếu
 
 Nguồn ảnh: [dbortnik/digitsDataset](https://github.com/dbortnik/digitsDataset), [yamaton/water-meter-reading](https://github.com/yamaton/water-meter-reading), [QuanhuiZhao/water-datasets](https://github.com/QuanhuiZhao/water-datasets). Ảnh con được xuất riêng; bố cục, seed, phép đang bật và nguồn ảnh lưu trong artifacts/report/v2_layouts/manifest.json. Kế hoạch benchmark giữ tại data/processed/real_attacks/manifest.jsonl.
 
 Kết quả đối chiếu tại runs/sr_joint_mixed/, runs/history_gate_confirmed/, runs/real_attacks/, runs/real_history/, runs/realesrgan_finetune/, runs/quanhui_alignment/ và runs/history_abstention/. Đối chiếu baseline/fusion theo từng mã mẫu lưu tại **runs/report_matched_history/**; số đúng, mẫu số, coverage và SHA256 đầu vào lưu tại **artifacts/report/matched_history_results.json**. Chạy lại phép đối chiếu bằng `python -m meterread.reporting.matched_history`.
+
+<!-- pagebreak -->
+
+## 8. Tài liệu tham khảo
+
+[1] D. Hendrycks and T. Dietterich. [Benchmarking Neural Network Robustness to Common Corruptions and Perturbations](https://arxiv.org/abs/1903.12261). ICLR, 2019.
+
+[2] K. Zhang, J. Liang, L. Van Gool and R. Timofte. [Designing a Practical Degradation Model for Deep Blind Image Super-Resolution](https://openaccess.thecvf.com/content/ICCV2021/html/Zhang_Designing_a_Practical_Degradation_Model_for_Deep_Blind_Image_Super-Resolution_ICCV_2021_paper.html). ICCV, 2021, pp. 4791–4800.
+
+[3] X. Wang, L. Xie, C. Dong and Y. Shan. [Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data](https://arxiv.org/abs/2107.10833). ICCV Workshops, 2021.
+
+[4] T. Brooks et al. [Unprocessing Images for Learned Raw Denoising](https://openaccess.thecvf.com/content_CVPR_2019/html/Brooks_Unprocessing_Images_for_Learned_Raw_Denoising_CVPR_2019_paper.html). CVPR, 2019, pp. 11036–11045.
+
+[5] Y. Cao, M. Zhou and J. Chen. [Robust Scene Text Detection via Learnable Scene Transformations](https://proceedings.mlr.press/v189/cao23a.html). PMLR 189, 2023, pp. 137–152.
+
+[6] S. Wu et al. [On Exploring and Improving Robustness of Scene Text Detection Models](https://arxiv.org/abs/2110.05700). arXiv:2110.05700, 2021.
+
+[7] R. Qian et al. [Attentive Generative Adversarial Network for Raindrop Removal From a Single Image](https://openaccess.thecvf.com/content_cvpr_2018/html/Qian_Attentive_Generative_Adversarial_CVPR_2018_paper.html). CVPR, 2018, pp. 2482–2491.
+
+[8] G. Bhat, M. Danelljan, L. Van Gool and R. Timofte. [Deep Burst Super-Resolution](https://openaccess.thecvf.com/content/CVPR2021/html/Bhat_Deep_Burst_Super-Resolution_CVPR_2021_paper.html). CVPR, 2021, pp. 9209–9218.
+
+[9] J. Ma, Z. Liang and L. Zhang. [A Text Attention Network for Spatial Deformation Robust Scene Text Image Super-Resolution](https://openaccess.thecvf.com/content/CVPR2022/html/Ma_A_Text_Attention_Network_for_Spatial_Deformation_Robust_Scene_Text_CVPR_2022_paper.html). CVPR, 2022, pp. 5911–5920.
+
+[10] D. Park and S. P. Ko. [NCAP: Scene Text Image Super-Resolution with Non-CAtegorical Prior](https://arxiv.org/abs/2504.00410). WACV, 2025.
+
+[11] S. Fang et al. [Read Like Humans: Autonomous, Bidirectional and Iterative Language Modeling for Scene Text Recognition](https://arxiv.org/abs/2103.06495). CVPR, 2021, pp. 7098–7107.

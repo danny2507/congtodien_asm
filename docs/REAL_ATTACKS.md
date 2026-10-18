@@ -1,5 +1,7 @@
 # Attack trên crop ảnh chụp thật
 
+Cơ sở nghiên cứu, mức kế thừa ý tưởng và nguồn citation cho từng nhóm phép: [ATTACK_RELATED_WORK.md](ATTACK_RELATED_WORK.md). BibTeX: [references.bib](references.bib).
+
 Chạy trên toàn bộ **96 ảnh yamaton + 22 ảnh Quanhui** trong các manifest test hiện có. Nhãn được giữ dạng chuỗi: yamaton 6 số, Quanhui 5 số, giữ số 0 đầu. Các ảnh cùng nguồn/camera có thể tương quan; số biến thể attack không phải số ảnh chụp độc lập.
 
 Mỗi ảnh có 41 trường hợp: L0 gốc; 7 phép suy giảm riêng và 1 tổ hợp, mỗi loại ở L1–L5. Tổng **4.838 trường hợp** gồm 3.936 yamaton và 902 Quanhui. Các phép: perspective, glare, dirt, defocus, motion blur, low light và cheap-phone/JPEG. Code và thứ tự được dùng lại từ `meterread.degrade.pipeline`, không thay đổi pipeline train.
