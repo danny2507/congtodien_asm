@@ -1,0 +1,46 @@
+{
+  "source_room_sets_disjoint": true,
+  "holdouts_generated_after_freeze": true,
+  "inference_examples": [
+    {
+      "id": "local:2026101803:000000:view1:unrelated_history",
+      "prediction": "46219",
+      "matches_cached_evaluation": true
+    },
+    {
+      "id": "local:2026101803:000006:view1:clean",
+      "prediction": "12498",
+      "matches_cached_evaluation": true
+    },
+    {
+      "id": "local:2026101803:000022:view0:near_wrong_room",
+      "prediction": "24786",
+      "matches_cached_evaluation": true
+    }
+  ],
+  "test_local_gate_diagnostic": {
+    "mean_on_attacked_wheel": 0.5324664090585429,
+    "mean_on_other_wheels": 0.2841669888605338
+  },
+  "stress_local_gate_diagnostic": {
+    "mean_on_attacked_wheel": 0.339561623550253,
+    "mean_on_other_wheels": 0.2604489496006863
+  },
+  "code_sha256": {
+    "src\\meterread\\history\\local_gate.py": "c9d2de607fc30a62ea7fea3529785d7d06f2f6fe522c304d36138705b50dbf8c",
+    "src\\meterread\\datasets\\local_gate.py": "f936f619f822db80c559397e4031130b51514e1acf296e0684ade8001b6fbcfd",
+    "src\\meterread\\training\\local_gate.py": "2fb0c684881a1718c817bdaabf2b5b06727e45c2a12bface125781f1f15d46ae",
+    "src\\meterread\\preprocessing\\wheel_quality.py": "9ab28704f8291e470518210e49893809213dcba3a64c0ad3e89f2481b2a60f3e"
+  },
+  "tests_passed": 97,
+  "paired_ids_and_labels_verified": true,
+  "checkpoints_unchanged": true,
+  "trained_head_count": 4,
+  "pdf_pages": 2,
+  "native_word_images": 3,
+  "outputs_sha256": {
+    "REPORT_LOCAL_HISTORY_GATE_PILOT.docx": "26225c42a6417cbf19ef1b8347a839b22f47240821237fa7cedaa3e050716d19",
+    "REPORT_LOCAL_HISTORY_GATE_PILOT.pdf": "62fa7db45942ccb051056533a1ed850c12868244b23baa9f58a0df30989668b9",
+    "RESULTS_LOCAL_HISTORY_GATE.md": "c0246430dad5fe26c921c12e8ca76ee39baecf088acdaefa84f0892bd8fbe6c4"
+  }
+}

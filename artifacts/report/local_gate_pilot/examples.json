@@ -1,0 +1,62 @@
+{
+  "caption": "Ảnh LR frame đầu được tái tạo đúng seed; chất lượng từng bánh khớp feature cache đã đánh giá. Gate cục bộ trung tính là 0,5; w_history là tỷ trọng history thực tế sau kiểm tra đồng thuận.",
+  "blocks": [
+    {
+      "title": "Sửa lỗi ảnh · glare · L4 · clean",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/local_gate_pilot/example_0.png",
+            "label": "GT 12498"
+          },
+          {
+            "text": "History 6 kỳ cuối: 11795.3 → 11936.1 → 12081.9 → 12227.5 → 12285.3 → 12386.5\nHistory-only trước fusion: 12464\nImage-only: 11498 · Scalar CatBoost: 11498\nLocal gate: 12498 · g = 0.750 · w_history = 0.748968\ng từng bánh: 0.29, 0.82, 0.24, 0.22, 0.24"
+          }
+        ]
+      ],
+      "widths": [
+        1,
+        2.3
+      ],
+      "max_height_cm": 1.3
+    },
+    {
+      "title": "History làm sai ảnh đúng · standard · L4 · near_wrong_room",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/local_gate_pilot/example_1.png",
+            "label": "GT 24706"
+          },
+          {
+            "text": "History 6 kỳ cuối: 23773.2 → 24016.3 → 24265.9 → 24441.3 → 24583.4 → 24777.2\nHistory-only trước fusion: 24926\nImage-only: 24706 · Scalar CatBoost: 24786\nLocal gate: 24786 · g = 0.750 · w_history = 0.735824\ng từng bánh: 0.72, 0.46, 0.37, 0.42, 0.36"
+          }
+        ]
+      ],
+      "widths": [
+        1,
+        2.3
+      ],
+      "max_height_cm": 1.3
+    },
+    {
+      "title": "History nhầm phòng · glare · L1 · unrelated_history",
+      "rows": [
+        [
+          {
+            "image": "artifacts/report/local_gate_pilot/example_2.png",
+            "label": "GT 46219"
+          },
+          {
+            "text": "History 6 kỳ cuối: 47812.7 → 48329.0 → 48708.3 → 49012.4 → 49419.5 → 49774.4\nHistory-only trước fusion: 50061\nImage-only: 46219 · Scalar CatBoost: 46219\nLocal gate: 46219 · g = 0.683 · w_history = 0.000000\ng từng bánh: 0.29, 0.21, 0.26, 0.40, 0.38"
+          }
+        ]
+      ],
+      "widths": [
+        1,
+        2.3
+      ],
+      "max_height_cm": 1.3
+    }
+  ]
+}

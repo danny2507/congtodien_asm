@@ -8,6 +8,8 @@ API import, dataloader, các component và train/eval: **[Cấu trúc và cách 
 
 Cơ sở phần attack: [ánh xạ related work với code](docs/ATTACK_RELATED_WORK.md), [BibTeX](docs/references.bib). Hướng nghiên cứu tiếp theo và pilot: [NEXT_EXPERIMENTS.md](docs/NEXT_EXPERIMENTS.md).
 
+Gate theo từng bánh số: [phương pháp, dataloader và API](docs/LOCAL_HISTORY_GATE.md), [kết quả pilot cùng mẫu](RESULTS_LOCAL_HISTORY_GATE.md). Chạy bằng `.venv/Scripts/python.exe -m meterread.training.local_gate`; SR/OCR giữ nguyên, head dùng đặc trưng LR và history đối chứng.
+
 History không khớp ảnh / abstention: **[định nghĩa và cách chấm](docs/HISTORY_ABSTENTION.md)**, [kết quả](runs/history_abstention/RESULTS.md). Tách bỏ history (trọng số thực tế < 1%) khỏi yêu cầu kiểm tra/chụp lại (confidence < 95%); báo tỷ lệ bỏ history lỗi/sạch, AUROC, lỗi sửa ảnh đúng thành sai và coverage.
 
 Ablation Quanhui: **[quy trình](docs/QUANHUI_ALIGNMENT.md)** và [kết quả](runs/quanhui_alignment/RESULTS.md). Giữ nguyên 22 ảnh và model, so 6 cách crop/geometry/màu/chia slot trên cùng L0–L5, tổng 9.504 dự đoán. Geometry đánh dấu thủ công và khóa trước inference; không báo như detector tự động.

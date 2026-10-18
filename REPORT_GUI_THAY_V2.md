@@ -361,6 +361,24 @@ Benchmark ảnh gồm **1.536 trường hợp glyph (256 dãy × 6 mức)** và 
 
 Gộp frame và joint training cải thiện OCR trên hai nguồn này. Nhánh GAN không tạo lợi thế nhất quán so với nhánh không GAN.
 
+### 6.10. Pilot gate cục bộ theo từng bánh số
+
+Mở rộng scalar gate bằng năm gate mềm điều chỉnh likelihood OCR từng bánh bên trong expert history; giải mã cả số cùng H(y). Head có **5.410 tham số**, nhận đặc trưng saturation, độ nét, gradient và biến thiên frame từ LR. SR/OCR và CatBoost nền giữ nguyên; head học phần điều chỉnh bằng reading NLL trên các nhóm cùng ảnh với history sạch/sai.
+
+Pilot dùng **1.024 phòng train, 256 validation**; test mới có **512 phòng × 3 burst × 4 history = 6.144 cặp**, stress có **256 phòng = 3.072 cặp**. Hai vị trí glare/defocus tạo các ca sai lệch cục bộ; stress thay bằng localized motion blur và history thiếu đuôi. Các policy trong bảng nhận cùng mẫu, chấm 5 bánh số nguyên và 5 frame. Đây là cohort riêng với mục 6.2–6.3; model được khóa trước khi sinh test.
+
+| Phương pháp | Test: 6.144 cặp | Stress: 3.072 cặp |
+|---|---:|---:|
+| Image-only | 81,18% | 93,75% |
+| Rule tune trên validation pilot | 83,40% | 94,24% |
+| Scalar CatBoost đã freeze | 83,63% | 94,60% |
+| Scalar MLP + quality + đối chứng | 83,95% | 94,53% |
+| Local gate bỏ quality | 84,10% | 94,17% |
+| Local gate: loss chỉ history sạch | 83,63% | 94,27% |
+| **Local gate + quality + đối chứng** | **84,33%** | **94,47%** |
+
+Local đầy đủ tăng **43 ca đúng (+0,70 điểm)** so với CatBoost ở test; bootstrap theo phòng cho CI 95% **[0,44; 0,99]**. Stress giảm **4 ca (−0,13 điểm)**, CI **[−0,36; 0,07]**. So với bỏ quality, local đầy đủ tăng 14 ca test và giảm gây hại 21 → 12. So với loss chỉ history sạch, đối chứng giảm gây hại 46 → 12. Scalar CatBoost gây hại 8 ca test và 1 ca stress; local đầy đủ là 12 và 6 ca. Chi tiết cùng ảnh/gate từng bánh: **REPORT_LOCAL_HISTORY_GATE_PILOT.pdf**.
+
 ## 7. Thảo luận
 
 ### 7.1. Đóng góp và diễn giải kết quả
@@ -375,7 +393,7 @@ History và burst hiện là mô phỏng. yamaton có 96 ảnh cùng camera; Qua
 
 Bước tiếp theo là thu ảnh đi kèm sổ ghi số thật theo thiết bị/thời gian; bổ sung detector/rectifier vùng số; thích nghi SR/OCR trên dữ liệu train mới; và calibration confidence để cân bằng lỗi với tỷ lệ yêu cầu chụp lại. Thí nghiệm gate cần tiếp tục so với rule tune lại trên nguồn test độc lập.
 
-Hai hướng thử nghiệm là **gate theo từng bánh số và chất lượng cục bộ**, và **adapter SR nhận history qua gate**. ABINet [11] đã có gated fusion giữa ảnh và ngôn ngữ; TATT [9] đưa prior nhận dạng vào SR, còn NCAP [10] phân tích tác hại của prior sai. Điểm cần kiểm chứng của project là sử dụng history ghi số ngoài hệ thống có thể lỗi thời/nhầm thiết bị, với các cặp cùng ảnh nhưng history đúng/sai. Các hướng này nằm trong kế hoạch thử nghiệm tiếp theo.
+Pilot gate theo từng bánh số đã chạy ở mục 6.10; bước tiếp theo là xác nhận trên ảnh thật và bổ sung seed độc lập. Hướng **adapter SR nhận history qua gate** còn ở kế hoạch. ABINet [11] đã có gated fusion giữa ảnh và ngôn ngữ; TATT [9] đưa prior nhận dạng vào SR, còn NCAP [10] phân tích tác hại của prior sai. Điểm cần kiểm chứng của project là sử dụng history ghi số ngoài hệ thống có thể lỗi thời/nhầm thiết bị, với các cặp cùng ảnh nhưng history đúng/sai.
 
 ### 7.3. Nguồn và đối chiếu
 
