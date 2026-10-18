@@ -137,7 +137,7 @@ Thiết kế so sánh tách thành ba nhóm để xác định đóng góp của
 | Super-resolution | RRDB SR không/có GAN với OCR cố định; joint SR–OCR + EMA không/có GAN; Real-ESRGAN pretrained; fine-tune Real-ESRGAN. |
 | Fusion nhiều frame | Frame đầu, frame nét nhất, mean/median ảnh, vote chữ số, gộp xác suất/logit, trọng số theo độ nét/confidence. |
 | Ensemble/routing | Kết hợp đầu ra OCR từ nhiều nhánh và chọn nhánh theo bằng chứng ảnh; cấu hình được chọn bằng validation. |
-| History và gate | Image-only; cửa sổ đơn điệu; prior tiêu thụ; always-history; hard/soft rule; gate tuyến tính, MLP và CatBoost. |
+| History và gate | History-only; image-only; cửa sổ đơn điệu; fusion g = 1; hard/soft rule; gate tuyến tính, MLP và CatBoost. |
 
 **Nhánh SR–OCR:** RRDB đưa LR 24×96 lên 48×192; CNN–BiLSTM trả phân phối 10 chữ số tại mỗi bánh. Sau warm-up tái tạo, so hai nhánh không/có GAN với cùng khởi tạo và lịch batch. Nhánh joint cập nhật SR/OCR cùng nhau, dùng EMA teacher với decay 0,995; loss kết hợp L1, nhận dạng, đặc trưng và KL. Nhánh GAN thêm loss đối kháng.
 
@@ -151,9 +151,15 @@ Với 5 frame, OCR tạo logit cho từng bánh số. Cộng logit theo frame r�
 
 Prior H dự báo mức tăng từ lần ghi gần nhất. Các chênh lệch dương trong history được thống kê bằng median và độ phân tán; mô hình kết hợp tiêu thụ thông thường với nhánh ít hoạt động và xét số kỳ đã trôi qua. Biến nước/mùa được dùng khi có trong dữ liệu mô phỏng phòng.
 
+**Hai đầu ra trước fusion:** history-only dự báo **y_H = argmax H(y)**; image-only đọc **y_I = argmax P_image(y)**. History-only chỉ nhận chuỗi quá khứ và các biến phụ có sẵn. Thiếu history hoặc prior nằm ngoài miền số của công tơ thì không xuất dự báo. Accuracy vẫn chia cho toàn bộ mẫu, tính ca không dự báo là chưa đúng; coverage được báo kèm.
+
+Ví dụ ở Hình 8: history kết thúc tại **000858**, dự báo history-only **000858**; ảnh-only đọc **040874**; learned fusion trả **000874**, khớp nhãn. Fusion nhận toàn bộ phân phối H(y), bao gồm xác suất tại các số lân cận, thay vì chỉ nhận số MAP y_H.
+
 Đặt ε = 0,02 và n là số bánh số. Prior có thành phần ngoại lệ đều: **B(y) = 0,98 H(y) + 0,02 / 10^n**. Kết hợp với ảnh để được **P_image+history(y) ∝ P_image(y) B(y)**, rồi trộn hai phân phối:
 
 **P_final(y) = (1 − g) P_image(y) + g P_image+history(y).**
+
+Baseline **fusion g = 1** luôn lấy posterior ảnh + history; baseline **history-only** lấy trực tiếp y_H. Khi thiếu history, các phương pháp fusion trả về image-only.
 
 CatBoost nhận **89 đặc trưng**: độ chắc/entropy OCR, độ đồng thuận giữa frame, độ dài và độ cũ history, bước nhảy trong sổ, mức đồng thuận OCR–prior và chữ số của các ứng viên cạnh tranh. Nhãn học được tạo từ khả năng history sửa dự đoán ảnh và nhãn đúng của tập train. Ngoài CatBoost, so MLP và các ensemble gate; tìm 15 boosted model, 4 neural model và 3 ensemble, đồng thời tune 1.050 cấu hình rule trên validation.
 
@@ -181,37 +187,44 @@ Chỉ số chính là **exact match toàn chuỗi**, giữ số 0 đầu và ch�
 
 OCR ban đầu được train 8 epoch trên 4.096 dãy glyph và 4.096 render. Train SR dùng 2.048 dãy glyph + 2.048 render, validation 256 + 128 dãy; warm-up 4 epoch rồi 4 epoch cho mỗi nhánh. Chạy nhánh OCR cố định với hai seed 137/237 và nhánh joint SR–OCR/EMA. Các bảng ảnh thật giữ model và temperature đã chọn từ validation. So sánh gate được chọn trước đợt xác nhận seed mới.
 
-### 6.2. Nhận dạng trên render và glyph ghép
+### 6.2. Baseline ảnh và lịch sử trước fusion
 
-Benchmark gồm 1.536 trường hợp glyph (256 dãy × 6 mức) và 768 render (128 × 6). Bảng dùng cùng LR và OCR tương ứng của từng phương pháp.
+Dùng **8.192 phòng test và 4.096 phòng stress** của đợt xác nhận gate. Mỗi phòng có một history, một mức attack L0–L5 và burst 5 frame. Chấm exact match **5 bánh số nguyên**. Nhánh ảnh là Joint SR–OCR + EMA không GAN; checkpoint, temperature, ảnh, history và mã phòng giữ nguyên sang mục 6.3.
 
-| Phương pháp | Glyph ghép | Render |
+| Nguồn thông tin trước fusion | Test: 8.192 phòng | Stress: 4.096 phòng |
 |---|---:|---:|
-| Bicubic + OCR, 1 frame | 68,55% | 72,14% |
-| Bicubic + OCR, 5 frame | 71,68% | 77,60% |
-| SR không GAN + OCR cố định, 5 frame | 76,50% | 80,08% |
-| SR có GAN + OCR cố định, 5 frame | 76,76% | 79,69% |
-| Joint SR–OCR + EMA, không GAN, 5 frame | 81,58% | 80,73% |
-| Joint SR–OCR + EMA, có GAN, 5 frame | 81,38% | 80,21% |
-| Ensemble OCR, 5 frame | 81,71% | 81,77% |
+| History-only: y_H = argmax H(y) | 63/8.192 · 0,77% | 197/4.096 · 4,81% |
+| Image-only: y_I = argmax P_image(y) | 6.863/8.192 · 83,78% | 3.404/4.096 · 83,11% |
 
-Gộp frame và joint training cải thiện OCR trên hai nguồn này. Nhánh GAN không tạo lợi thế nhất quán so với nhánh không GAN.
+History-only xuất dự báo ở 7.508/8.192 ca test (**91,65% coverage**) và 4.096/4.096 ca stress (**100%**). Các tỷ lệ exact ở bảng dùng toàn bộ mẫu, gồm cả ca thiếu history. Dự báo một số chính xác từ history có exact thấp; phân phối H(y) vẫn cung cấp thông tin về miền số cho fusion.
+
+Benchmark so các nhánh SR/OCR trên render và glyph được trình bày riêng tại mục 6.9: tập đó chấm đủ 6 bánh số trên các dãy khác. Mức tăng do history được tính bằng các cặp cùng mã phòng trong mục 6.2–6.3.
 
 <!-- pagebreak -->
 
-### 6.3. Xác nhận learned soft gate trên dữ liệu mô phỏng
+### 6.3. Fusion và learned soft gate trên cùng mẫu
 
-Chấm 5 bánh số nguyên, dùng cùng checkpoint SR/OCR và cùng history cho mọi policy.
+Hai dòng baseline lặp lại đúng kết quả mục 6.2. Mỗi policy được đối chiếu theo cùng mã phòng và cùng nhãn; giữ nguyên bằng chứng ảnh và history, chỉ thay cách fusion. Mỗi ô ghi số chuỗi đúng/tổng mẫu và exact match.
 
 | Phương pháp | Test: 8.192 phòng | Stress: 4.096 phòng |
 |---|---:|---:|
-| SR–OCR, không history | 83,78% | 83,11% |
-| Soft rule ban đầu | 84,40% | 86,28% |
-| Soft rule tune lại | 84,36% | 86,47% |
-| Learned soft gate MLP phiên bản đầu | 84,56% | 86,33% |
-| **Learned soft gate CatBoost** | **84,91%** | **86,62%** |
+| History-only, trước fusion | 63/8.192 · 0,77% | 197/4.096 · 4,81% |
+| Image-only, trước fusion | 6.863/8.192 · 83,78% | 3.404/4.096 · 83,11% |
+| Fusion g = 1, ảnh + history | 6.753/8.192 · 82,43% | 3.504/4.096 · 85,55% |
+| Fusion soft rule ban đầu | 6.914/8.192 · 84,40% | 3.534/4.096 · 86,28% |
+| Fusion soft rule tune lại | 6.911/8.192 · 84,36% | 3.542/4.096 · 86,47% |
+| Fusion learned gate MLP ban đầu | 6.927/8.192 · 84,56% | 3.536/4.096 · 86,33% |
+| **Fusion learned soft gate CatBoost** | **6.956/8.192 · 84,91%** | **3.548/4.096 · 86,62%** |
 
-CatBoost tăng 0,51 và 0,34 điểm phần trăm so với rule ban đầu; khoảng tin cậy 95% lần lượt [0,34; 0,70] và [0,07; 0,61]. So với rule tune lại ở stress, mức tăng 0,15 điểm có khoảng tin cậy chứa 0. Trên test, số ca history sửa ảnh đúng thành sai giảm từ 36 xuống 18; số ca sửa đúng tăng từ 84 lên 111 so với rule ban đầu.
+So với image-only, CatBoost đúng thêm **93/8.192 ca test (+1,14 điểm phần trăm)** và **144/4.096 ca stress (+3,52 điểm)**. So với rule ban đầu, mức tăng là **42 ca (+0,51 điểm)** và **14 ca (+0,34 điểm)**; bootstrap ghép cặp theo phòng, 5.000 lần, cho khoảng tin cậy 95% [0,34; 0,70] và [0,07; 0,61]. So với rule tune lại ở stress, mức tăng 6 ca (+0,15 điểm) có khoảng tin cậy [−0,12; 0,42].
+
+| Thay đổi so với image-only trên 8.192 ca test | Sửa sai thành đúng | Sửa đúng thành sai | Tăng ròng số đúng |
+|---|---:|---:|---:|
+| Soft rule ban đầu | 81 | 30 | +51 |
+| Soft rule tune lại | 84 | 36 | +48 |
+| Learned soft gate CatBoost | 111 | 18 | +93 |
+
+<!-- pagebreak -->
 
 ### 6.4. Nhận dạng ảnh chụp thật sau attack
 
@@ -236,15 +249,18 @@ Real-ESRGAN cao nhất trên trung bình attack YA: 50,60%; CLAHE cao nhất tr�
 
 ### 6.5. Ảnh thật kết hợp history mô phỏng
 
-Giữ nguyên gate/rule, ghép 2.832 history với 708 trường hợp ảnh phối hợp L0–L5; so 1/5 frame, hai nhánh ảnh và năm policy, tổng **339.840 dự đoán**. Bảng dưới dùng 5 frame. Joint = joint SR–OCR không GAN; Real = Real-ESRGAN.
+Giữ nguyên gate/rule, ghép 2.832 history với 708 trường hợp ảnh phối hợp L0–L5; so 1/5 frame, hai nhánh ảnh và năm policy, tổng **339.840 dự đoán fusion/ảnh**. Bổ sung history-only trên cùng các cặp ảnh–history. Bảng dưới dùng 5 frame; mỗi cột YA có **13.824 cặp**, mỗi cột QH có **3.168 cặp**. Joint = joint SR–OCR không GAN; Real = Real-ESRGAN.
 
 | History policy, 5 frame | Joint YA | Joint QH | Real YA | Real QH |
 |---|---:|---:|---:|---:|
-| Không history | 16,32% | 4,55% | 46,88% | 5,30% |
-| Luôn dùng history | 33,33% | 13,73% | 39,33% | 18,50% |
+| History-only, trước fusion | 0,69% | 1,70% | 0,69% | 1,70% |
+| Image-only, trước fusion | 16,32% | 4,55% | 46,88% | 5,30% |
+| Fusion g = 1, ảnh + history | 33,33% | 13,73% | 39,33% | 18,50% |
 | Soft rule ban đầu | 26,60% | 6,69% | 50,80% | 8,84% |
 | Soft rule tune cũ | 28,43% | 7,48% | 50,35% | 11,77% |
 | Learned soft gate | 33,85% | 11,02% | 51,69% | 16,60% |
+
+History-only giống nhau giữa hai nhánh ảnh: YA đúng **96/13.824 cặp**, coverage **91,67%**; QH đúng **54/3.168 cặp**, coverage **91,10%**. Các cặp thiếu history hoặc có prior ngoài miền số vẫn nằm trong mẫu số exact. Joint image-only 16,32%/4,55% khớp cấu hình 5 frame, phối hợp L0–L5 ở mục 6.4; bảng 1 frame/8 kiểu attack của mục đó là phạm vi khác.
 
 <!-- gallery: artifacts/report/v2_layouts/real_history_examples.json -->
 
@@ -321,6 +337,24 @@ Phân tích Real-ESRGAN pretrained, 5 frame, phối hợp L0–L5 và crop trư�
 
 Tỷ lệ bỏ history đo **toàn bộ gate + fallback**, còn raw g đo riêng đầu ra learned gate. Ngưỡng confidence 95% cho coverage thấp trên hai nguồn ảnh thật.
 
+<!-- pagebreak -->
+
+### 6.9. Ablation nhánh ảnh trên render và glyph ghép
+
+Benchmark ảnh gồm **1.536 trường hợp glyph (256 dãy × 6 mức)** và **768 render (128 × 6)**; chấm exact match **đủ 6 bánh số**. Các phương pháp trong bảng nhận cùng LR/frame và nhãn của benchmark này. Bảng đo đóng góp của SR, GAN và gộp frame; thí nghiệm fusion ở mục 6.2–6.3 dùng tập phòng mô phỏng riêng và chấm 5 bánh số nguyên.
+
+| Phương pháp | Glyph ghép | Render |
+|---|---:|---:|
+| Bicubic + OCR, 1 frame | 68,55% | 72,14% |
+| Bicubic + OCR, 5 frame | 71,68% | 77,60% |
+| SR không GAN + OCR cố định, 5 frame | 76,50% | 80,08% |
+| SR có GAN + OCR cố định, 5 frame | 76,76% | 79,69% |
+| Joint SR–OCR + EMA, không GAN, 5 frame | 81,58% | 80,73% |
+| Joint SR–OCR + EMA, có GAN, 5 frame | 81,38% | 80,21% |
+| Ensemble OCR, 5 frame | 81,71% | 81,77% |
+
+Gộp frame và joint training cải thiện OCR trên hai nguồn này. Nhánh GAN không tạo lợi thế nhất quán so với nhánh không GAN.
+
 ## 7. Thảo luận
 
 ### 7.1. Đóng góp và diễn giải kết quả
@@ -339,4 +373,4 @@ Bước tiếp theo là thu ảnh đi kèm sổ ghi số thật theo thiết b�
 
 Nguồn ảnh: [dbortnik/digitsDataset](https://github.com/dbortnik/digitsDataset), [yamaton/water-meter-reading](https://github.com/yamaton/water-meter-reading), [QuanhuiZhao/water-datasets](https://github.com/QuanhuiZhao/water-datasets). Ảnh con được xuất riêng; bố cục, seed, phép đang bật và nguồn ảnh lưu trong artifacts/report/v2_layouts/manifest.json. Kế hoạch benchmark giữ tại data/processed/real_attacks/manifest.jsonl.
 
-Kết quả đối chiếu tại runs/sr_joint_mixed/, runs/history_gate_confirmed/, runs/real_attacks/, runs/real_history/, runs/realesrgan_finetune/, runs/quanhui_alignment/ và runs/history_abstention/. Báo cáo V2 tổ chức lại các thực nghiệm đã lưu theo dữ liệu → phương pháp → kết quả → thảo luận.
+Kết quả đối chiếu tại runs/sr_joint_mixed/, runs/history_gate_confirmed/, runs/real_attacks/, runs/real_history/, runs/realesrgan_finetune/, runs/quanhui_alignment/ và runs/history_abstention/. Đối chiếu baseline/fusion theo từng mã mẫu lưu tại **runs/report_matched_history/**; số đúng, mẫu số, coverage và SHA256 đầu vào lưu tại **artifacts/report/matched_history_results.json**. Chạy lại phép đối chiếu bằng `python -m meterread.reporting.matched_history`.

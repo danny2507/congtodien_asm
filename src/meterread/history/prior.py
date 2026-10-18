@@ -42,6 +42,23 @@ class DeltaPrior:
     p_vacant: float
 
 
+def history_only_map(prior: DeltaPrior | None, n_digits: int) -> int | None:
+    """Forecast the current reading from history alone, within the meter range.
+
+    No image likelihood or ground truth enters this baseline. Missing history,
+    or a prior entirely outside the meter's range, yields abstention (None).
+    """
+    if n_digits < 1:
+        raise ValueError('n_digits must be positive')
+    if prior is None:
+        return None
+    values = prior.base + np.arange(len(prior.pmf))
+    keep = (values >= 0) & (values < 10 ** n_digits)
+    if not keep.any():
+        return None
+    return int(values[keep][np.argmax(prior.pmf[keep])])
+
+
 class ConsumptionPrior:
     def __init__(self, cfg: PriorConfig | None = None):
         self.cfg = cfg or PriorConfig()

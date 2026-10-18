@@ -149,12 +149,12 @@ def drawio():
             for x,y in points:ET.SubElement(ar,'mxPoint',x=str(x),y=str(y))
     r=page('Pipeline suy luan',1280,775)
     node(r,'title','<b>ĐỌC CÔNG TƠ VỚI LEARNED SOFT HISTORY GATE</b>',25,15,1220,55,'#ffffff','#ffffff',24)
-    blocks=[('crop','<b>5 ảnh crop</b><br/>LR 24×96<br/>cùng một chỉ số',30,110),('sr','<b>SR ×2</b><br/>RRDB không GAN<br/>HR 48×192',275,110),('ocr','<b>OCR student</b><br/>CNN + BiLSTM<br/>xác suất từng bánh',520,110),('burst','<b>Gộp 5 frame</b><br/>Tổng logit<br/>+ temperature',765,110),('image','<b>P_image</b><br/>Phân phối chỉ số<br/>từ ảnh',1010,110)]
+    blocks=[('crop','<b>5 ảnh crop</b><br/>LR 24×96<br/>cùng một chỉ số',30,110),('sr','<b>SR ×2</b><br/>RRDB không GAN<br/>HR 48×192',275,110),('ocr','<b>OCR student</b><br/>CNN + BiLSTM<br/>xác suất từng bánh',520,110),('burst','<b>Gộp 5 frame</b><br/>Tổng logit<br/>+ temperature',765,110),('image','<b>Image-only: y_I</b><br/>argmax P_image(y)<br/>Số đọc trước fusion',1010,110)]
     for id,text,x,y in blocks:node(r,id,text,x,y,215,110)
     for i,(a,b) in enumerate(zip(['crop','sr','ocr','burst'],['sr','ocr','burst','image'])):edge(r,f'e{i}',a,b,'exitX=1;exitY=0.5;entryX=0;entryY=0.5;')
     node(r,'hist','<b>Lịch sử quan sát</b><br/>Chỉ số các kỳ<br/>Lượng nước / thời điểm',30,355,215,120,'#fff3df','#c5984c')
-    node(r,'prior','<b>Prior tiêu thụ</b><br/>P(reading | history)<br/>+ thành phần ngoại lệ',275,355,215,120,'#fff3df','#c5984c')
-    node(r,'expert','<b>P_image+history</b><br/>Kết hợp bằng chứng<br/>ảnh và lịch sử',520,355,215,120,'#fff3df','#c5984c')
+    node(r,'prior','<b>History-only: y_H</b><br/>argmax H(y)<br/>Prior tiêu thụ H(y)<br/>Dự báo trước fusion',275,355,215,120,'#fff3df','#c5984c',17)
+    node(r,'expert','<b>P_image+history</b><br/>P_image × (0,98 H<br/>+ 0,02 / 10^n)',520,355,215,120,'#fff3df','#c5984c')
     node(r,'gate','<b>Learned soft gate</b><br/>CatBoost · 89 feature<br/><b>g ∈ [0; 0,75]</b>',765,355,215,120,'#e4f3eb','#478366')
     node(r,'mix','<b>Trộn posterior</b><br/>(1−g) P_image<br/>+ g P_image+history',1010,355,215,120,'#e4f3eb','#478366')
     node(r,'output','<b>Chỉ số dự đoán</b><br/>MAP + confidence<br/>5 / 6 bánh số nguyên',1010,580,215,110,'#eaf2f8','#487899')

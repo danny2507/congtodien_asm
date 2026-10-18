@@ -10,7 +10,7 @@
             "label": "OCR ảnh: 000861"
           },
           {
-            "text": "6 kỳ gần nhất: 398589 → 398629 → 398691 → 398724 → 398790 → 398822\nLuôn dùng history: 398861 · Bỏ history: 000861\ng = 0.000001; w_history = 0.000001\nConfidence sau fallback: 0.4028 → kiểm tra/chụp lại"
+            "text": "6 kỳ gần nhất: 398589 → 398629 → 398691 → 398724 → 398790 → 398822\nHistory-only trước fusion: 398859\nImage-only trước fusion: 000861\nSau fusion — g = 1: 398861 · Bỏ history: 000861\ng = 0.000001; w_history = 0.000001\nConfidence sau fallback: 0.4028 → kiểm tra/chụp lại"
           }
         ]
       ],

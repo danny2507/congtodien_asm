@@ -2,9 +2,9 @@
 
 API import, dataloader, các component và train/eval: **[Cấu trúc và cách chạy](docs/PROJECT_STRUCTURE.md)**. Ví dụ Python: [đọc ảnh](examples/read_meter.py), [dataloader](examples/dataloaders.py), [train nhỏ](examples/train_small.py).
 
-**Báo cáo gửi thầy V2:** [PDF](REPORT_GUI_THAY_V2.pdf), [Word](REPORT_GUI_THAY_V2.docx), [nội dung](REPORT_GUI_THAY_V2.md). Bố cục: tổng quan → dữ liệu ảnh → attack → dữ liệu history → phương pháp và baseline → thực nghiệm → thảo luận. Sơ đồ chỉnh sửa bằng draw.io: [PIPELINE_CONGTODIEN.drawio](PIPELINE_CONGTODIEN.drawio). Hình dataset/attack và seed lưu ở `artifacts/report/`.
+**Báo cáo gửi thầy V2 — đối chiếu history:** [PDF](REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.pdf), [Word](REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.docx), [nội dung](REPORT_GUI_THAY_V2.md). Bố cục: tổng quan → dữ liệu ảnh → attack → dữ liệu history → phương pháp và baseline → thực nghiệm → thảo luận. Mục 6.2–6.3 dùng chung mã mẫu, nhãn và baseline ảnh/history trước fusion. Sơ đồ chỉnh sửa bằng draw.io: [PIPELINE_CONGTODIEN.drawio](PIPELINE_CONGTODIEN.drawio). Hình dataset/attack và seed lưu ở `artifacts/report/`.
 
-Ảnh minh họa V2 được căn bằng bảng Word, từng ảnh/nhãn chỉnh riêng. Tạo lại ảnh rời và layout bằng `.venv/Scripts/python.exe -m meterread.reporting.build_report_layouts`, rồi xuất bằng `.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_V2.md --output REPORT_GUI_THAY_V2.docx --pdf`.
+Ảnh minh họa V2 được căn bằng bảng Word, từng ảnh/nhãn chỉnh riêng. Tạo lại ảnh rời và layout bằng `.venv/Scripts/python.exe -m meterread.reporting.build_report_layouts`, rồi xuất bằng `.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_V2.md --output REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.docx --pdf`. Đối chiếu baseline theo mã mẫu bằng `.venv/Scripts/python.exe -m meterread.reporting.matched_history`; số đúng, mẫu số và coverage lưu tại [matched_history_results.json](artifacts/report/matched_history_results.json).
 
 History không khớp ảnh / abstention: **[định nghĩa và cách chấm](docs/HISTORY_ABSTENTION.md)**, [kết quả](runs/history_abstention/RESULTS.md). Tách bỏ history (trọng số thực tế < 1%) khỏi yêu cầu kiểm tra/chụp lại (confidence < 95%); báo tỷ lệ bỏ history lỗi/sạch, AUROC, lỗi sửa ảnh đúng thành sai và coverage.
 

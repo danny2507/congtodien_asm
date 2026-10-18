@@ -15,6 +15,8 @@ from PIL import Image
 from meterread.paths import PROJECT_ROOT
 from meterread.degrade.pipeline import ORDER, DEFAULT_PROBS, apply_plan, sample_plan
 from meterread.synth.render import random_strip
+from meterread.history.prior import ConsumptionPrior, history_only_map
+from meterread.history.sim import ObservedHistory
 
 ROOT = PROJECT_ROOT
 OUT = ROOT / 'artifacts/report/v2_layouts'
@@ -196,14 +198,18 @@ class LayoutBuilder:
         for i, row in enumerate(records):
             case = self.cases[row['case_id']]
             history = ' → '.join('thiếu' if v is None else str(int(v)) for v in row['history']['readings'][-6:])
-            text = (f'6 kỳ gần nhất: {history}\nRule: {row["rule_prediction"]} · Learned: {row["learned_prediction"]}\n'
+            forecast = history_only_map(ConsumptionPrior()(ObservedHistory(**row['history'])), len(case['truth']))
+            forecast_text = str(forecast).zfill(len(case['truth'])) if forecast is not None else 'không dự báo'
+            text = (f'6 kỳ gần nhất: {history}\nHistory-only trước fusion: {forecast_text}\n'
+                    f'Image-only trước fusion: {row["image_prediction"]}\n'
+                    f'Sau fusion — Rule: {row["rule_prediction"]} · Learned: {row["learned_prediction"]}\n'
                     f'g = {float(row["gate"]):.3f}; w_history = {float(row["effective_weight"]):.3f}')
             blocks.append({'title': ('A. History hỗ trợ OCR' if i==0 else 'B. History không liên quan') + f' · {row["case_id"]}',
                            'rows': [[{'image':self.copy(f'history_{i}', (DATA/case['lr_frames'][0]).relative_to(ROOT)),
                                       'label':f'GT {case["truth"]} · ảnh {row["image_prediction"]}'}, {'text':text}]],
                            'widths':[1,2], 'max_height_cm':1.3})
         self.layout('real_history_examples',blocks,
-                    'Hình 8. Hai history mô phỏng trên cùng ảnh thật: trường hợp hỗ trợ OCR và trường hợp không liên quan. g là đầu ra gate, w_history là tỷ trọng history thực tế.')
+                    'Hình 8. Dự báo history-only và số đọc image-only được trình bày trước kết quả fusion. Fusion dùng toàn bộ prior H(y); số MAP history-only là baseline riêng. g là đầu ra gate, w_history là tỷ trọng history thực tế.')
 
     def fine_tune(self):
         records = read_json('artifacts/report/realesrgan_finetune_examples_provenance.json')['examples']
@@ -233,7 +239,11 @@ class LayoutBuilder:
         record=read_json('artifacts/report/history_abstention_example.json')
         row=record['learned']; values=record['history']['readings'][-6:]
         history=' → '.join(str(int(v)) for v in values)
-        text=(f'6 kỳ gần nhất: {history}\nLuôn dùng history: {record["always_history"]["prediction"]} · Bỏ history: {row["prediction"]}\n'
+        forecast=history_only_map(ConsumptionPrior()(ObservedHistory(**record['history'])),len(row['truth']))
+        forecast_text=str(forecast).zfill(len(row['truth'])) if forecast is not None else 'không dự báo'
+        text=(f'6 kỳ gần nhất: {history}\nHistory-only trước fusion: {forecast_text}\n'
+              f'Image-only trước fusion: {row["image_prediction"]}\n'
+              f'Sau fusion — g = 1: {record["always_history"]["prediction"]} · Bỏ history: {row["prediction"]}\n'
               f'g = {float(row["gate"]):.6f}; w_history = {float(row["effective_history_weight"]):.6f}\n'
               f'Confidence sau fallback: {float(row["confidence"]):.4f} → kiểm tra/chụp lại')
         image=self.copy('abstention', (DATA/record['input_path']).relative_to(ROOT))

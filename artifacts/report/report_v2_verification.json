@@ -1,11 +1,11 @@
 {
   "title": "BÁO CÁO GỬI THẦY V2",
   "source": "REPORT_GUI_THAY_V2.md",
-  "pdf_pages": 13,
+  "pdf_pages": 15,
   "native_gallery_count": 9,
   "separate_image_assets": 155,
   "word_inline_pictures": 157,
-  "word_tables": 36,
+  "word_tables": 38,
   "word_verification": "Separate OOXML drawings in editable table cells; labels are native text",
   "flattened_photo_panels_embedded": false,
   "question_headings": false,
@@ -43,8 +43,48 @@
   },
   "layouts_manifest_sha256": "e97c159da4d59d01b104b5b2b9401dee9e2dc1feb77b2b54929d62a4d82b913a",
   "outputs_sha256": {
-    "REPORT_GUI_THAY_V2.md": "efe798ca903f68e9c8fc031dd581e858c0d4eab7f3a4851e9a2114b3de393466",
-    "REPORT_GUI_THAY_V2.docx": "aa8c2c2b5b7371e178345b532a2f27eaa732b983319f844fa9384fa5d90ce8ba",
-    "REPORT_GUI_THAY_V2.pdf": "563a8758a3736846f50e1171785ff71b6b8c0b58047008565e92ac0a6a4c7c8a"
-  }
+    "REPORT_GUI_THAY_V2.md": "c8297ced8d8dc68ddace053dccb7ba1976c294a05ba1e60e96961530b0b072fc",
+    "REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.docx": "623905b4e117a4ec38b11b645c81b30191e4a581d0badb02647c70f78bf82a39",
+    "REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.pdf": "06dd63507d7c3d84e1c6d52101341a6fdaae87036dc8716b63ef7c72fd0d61e2"
+  },
+  "corrected_output": "REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY",
+  "output_naming_reason": "Existing REPORT_GUI_THAY_V2.docx was open and write-locked",
+  "paired_history_audit": {
+    "confirmation": {
+      "test": {
+        "jsonl_sha256": "2a9dce70bdbb2e62e3441f1dd37640a8bda095f784fed0a3b7481e0eb0500e47",
+        "logits_sha256": "c8304dfca27da5357eeddc8fcec46646cf2ba119aefd486898d1a546d6722c32",
+        "details_sha256": "004f1c3b98f0c6854a3707dee345fa4ce6a04b3bf577a47dc624ae75530390fb",
+        "identical_ids_and_truths": true
+      },
+      "unseen": {
+        "jsonl_sha256": "93efdcf15f6119905c036da1359bbd7e344f46f011e4510d555012f25e519d0c",
+        "logits_sha256": "1eb6dde556d8e8c7e6c0002bdc4589a8f416605389355825c95c267f5ca9adcb",
+        "details_sha256": "51cf5238084d9311bfe5d8e3033f87da0ed71f1e07268a9b93170ee0a1ec97df",
+        "identical_ids_and_truths": true
+      }
+    },
+    "real_photos": {
+      "histories_sha256": "a2dc3bdc69b12ee6e3a0e4fe13d501965e38febbe1d76c00c9d031c80778464d",
+      "details_sha256": "cf25590fc9502763c81b84b1f365fbe4fd299117f799961074bdf82e8d80b2ea",
+      "identical_image_history_pairs_and_truths": true
+    }
+  },
+  "paired_history_report_tables_verified": true,
+  "history_only_map_shown_before_fusion": true,
+  "test_rule_harmed_corrected": {
+    "rule_previous": [
+      30,
+      81
+    ],
+    "rule_retuned": [
+      36,
+      84
+    ],
+    "CatBoost": [
+      18,
+      111
+    ]
+  },
+  "tests_passed": 93
 }
