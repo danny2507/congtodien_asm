@@ -10,6 +10,8 @@ Cơ sở phần attack: [ánh xạ related work với code](docs/ATTACK_RELATED_
 
 Gate theo từng bánh số: [phương pháp, dataloader và API](docs/LOCAL_HISTORY_GATE.md), [kết quả pilot cùng mẫu](RESULTS_LOCAL_HISTORY_GATE.md). Chạy bằng `.venv/Scripts/python.exe -m meterread.training.local_gate`; SR/OCR giữ nguyên, head dùng đặc trưng LR và history đối chứng.
 
+So sánh prior và kiến trúc neural nhiều nhánh, 21/10: **[kết quả 20 phương pháp/cấu hình](RESULTS_RESIDUAL_PRIOR.md)**, [PDF](REPORT_RESIDUAL_PRIOR.pdf), [Word](REPORT_RESIDUAL_PRIOR.docx), [kiến trúc/API](docs/RESIDUAL_PRIOR.md), [draw.io](PIPELINE_RESIDUAL_PRIOR.drawio). Test chính 12.192 cặp, stress 6.048 cặp sau khi loại phòng đã chạy smoke; kiểm tra Quanhui 3.168 cặp mỗi nhánh Joint/Real-ESRGAN. Ví dụ chạy từ ảnh: [read_meter_residual.py](examples/read_meter_residual.py).
+
 History không khớp ảnh / abstention: **[định nghĩa và cách chấm](docs/HISTORY_ABSTENTION.md)**, [kết quả](runs/history_abstention/RESULTS.md). Tách bỏ history (trọng số thực tế < 1%) khỏi yêu cầu kiểm tra/chụp lại (confidence < 95%); báo tỷ lệ bỏ history lỗi/sạch, AUROC, lỗi sửa ảnh đúng thành sai và coverage.
 
 Ablation Quanhui: **[quy trình](docs/QUANHUI_ALIGNMENT.md)** và [kết quả](runs/quanhui_alignment/RESULTS.md). Giữ nguyên 22 ảnh và model, so 6 cách crop/geometry/màu/chia slot trên cùng L0–L5, tổng 9.504 dự đoán. Geometry đánh dấu thủ công và khóa trước inference; không báo như detector tự động.

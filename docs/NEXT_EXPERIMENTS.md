@@ -1,6 +1,6 @@
 # Hướng thử nghiệm tiếp theo
 
-Đề xuất ngày 18/10/2026. **Mục 1 đã triển khai và chạy pilot:** [phương pháp/API](LOCAL_HISTORY_GATE.md), [kết quả](../RESULTS_LOCAL_HISTORY_GATE.md). Mục 2–3 chưa được huấn luyện hoặc đánh giá. Ưu tiên head/adapter nhỏ, tận dụng OCR/SR đã freeze và dữ liệu phát triển.
+Đề xuất ngày 18/10/2026. **Mục 1 đã triển khai và chạy pilot:** [phương pháp/API](LOCAL_HISTORY_GATE.md), [kết quả](../RESULTS_LOCAL_HISTORY_GATE.md). Lượt 21/10 bổ sung [mạng residual nhiều nhánh](RESIDUAL_PRIOR.md), so 20 phương pháp/cấu hình với head MLP, GRU/attention, ablation LR quality/giá trị ledger/cap và kiểm tra chuyển nguồn Quanhui. Mục 2–3 dưới đây chưa được huấn luyện hoặc đánh giá. Ưu tiên head/adapter nhỏ, tận dụng OCR/SR đã freeze và dữ liệu phát triển.
 
 ## 1. Gate cục bộ theo chất lượng từng bánh số
 

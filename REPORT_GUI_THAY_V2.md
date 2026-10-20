@@ -185,6 +185,14 @@ Quyết định gồm hai bước: **w_history < 0,01** thì lấy số đọc v
 
 So pretrained với hai nhánh fine-tune từ cùng trọng số: **L1** và **L1 + 0,1 CE + 0,05 KL + 0,25 anchor**. Anchor giữ đầu ra gần ảnh pretrained; CE/KL hướng SR phục vụ OCR. Giữ nguyên backbone 23 RRDB và OCR, học 112.515 tham số ở bốn lớp dựng ảnh cuối. Train dùng 768 dãy (512 glyph + 256 render), validation 192 dãy, learning rate 2e-5, 3 epoch. Đây là thích nghi generator; phần học cách sử dụng history nằm ở gate.
 
+### 5.7. Hiệu chỉnh prior có giới hạn
+
+Mạng mới có **19.946 tham số**, gồm encoder OCR/quality từng bánh, GRU mã hóa sổ theo kỳ, cross attention đối chiếu bánh số–history, encoder đặc trưng toàn chuỗi và hai head học budget/điểm ứng viên. Giữ SR/OCR cố định; history tác động ở bước giải mã:
+
+**s(y) = log P_image(y) + B(x,h) tanh f(y,x,h), với 0 ≤ B ≤ cap.**
+
+Ứng viên là hợp image top-64 và history top-64; ngoài tập giữ nguyên điểm ảnh. Chuẩn hóa gồm toàn bộ 100.000 số. Thiếu history trả image-only; head điểm khởi tạo bằng 0. H(y) vẫn là prior tiêu thụ thiết kế sẵn. Loss gồm reading NLL và KL so với ảnh trên ca ảnh đúng; nhãn chỉ dùng khi train. Đối chứng gồm tempered/bounded log prior, xếp lại image top-10, MLP flattened, ẩn giá trị ledger (giữ mask độ dài và H), bỏ LR quality, đổi cap/KL và seed. Sơ đồ chi tiết: **PIPELINE_RESIDUAL_PRIOR.drawio**; báo cáo đầy đủ: **REPORT_RESIDUAL_PRIOR.pdf**.
+
 ## 6. Thực nghiệm và kết quả
 
 ### 6.1. Thiết lập đánh giá
@@ -379,6 +387,43 @@ Pilot dùng **1.024 phòng train, 256 validation**; test mới có **512 phòng 
 
 Local đầy đủ tăng **43 ca đúng (+0,70 điểm)** so với CatBoost ở test; bootstrap theo phòng cho CI 95% **[0,44; 0,99]**. Stress giảm **4 ca (−0,13 điểm)**, CI **[−0,36; 0,07]**. So với bỏ quality, local đầy đủ tăng 14 ca test và giảm gây hại 21 → 12. So với loss chỉ history sạch, đối chứng giảm gây hại 46 → 12. Scalar CatBoost gây hại 8 ca test và 1 ca stress; local đầy đủ là 12 và 6 ca. Chi tiết cùng ảnh/gate từng bánh: **REPORT_LOCAL_HISTORY_GATE_PILOT.pdf**.
 
+<!-- pagebreak -->
+
+### 6.11. Đối chiếu prior và mạng residual nhiều nhánh
+
+Lượt ngày **21/10/2026** so **20 phương pháp/cấu hình**. Train 1.024 phòng, validation 256 phòng của pilot; khóa model rồi sinh 1.024/512 phòng test/stress. Loại 8 phòng mỗi tập đã xuất hiện ở lượt debugging smoke trước khi khóa model, không fit lại. Kết quả chính còn **1.016 phòng test × 3 burst × 4 history = 12.192 cặp**, stress **504 phòng = 6.048 cặp**. Chấm 5 bánh nguyên, 5 frame, cùng ảnh/history cho mọi phương pháp trong bảng. Đây là cohort riêng với mục 6.2–6.3 và 6.10.
+
+| Phương pháp | Test: 12.192 cặp | Stress: 6.048 cặp |
+|---|---:|---:|
+| History-only | 1,16% | 1,34% |
+| Image-only | 81,56% | 93,25% |
+| Rule tune trên validation pilot | 83,65% | 93,83% |
+| Scalar CatBoost đã freeze | 83,91% | 94,11% |
+| Local gate + quality + đối chứng | 84,60% | 93,92% |
+| Bounded MLP, history flattened | 84,42% | 94,15% |
+| Modular cap 4 + KL, primary | 84,38% | 93,95% |
+| Modular cap 12, bỏ KL | **84,83%** | **94,23%** |
+
+History-only tính ca không dự báo là chưa đúng. Primary chọn trong hai cấu hình cap 4/cap 2 bằng validation trước test. Cap 12 là cấu hình secondary có validation cao nhất trong 7 head mới, đồng thời đạt exact cao nhất quan sát trên test/stress. So với local gate, cap 12 tăng **0,24 điểm %**, CI 95% theo phòng **[−0,19; +0,66]** ở test; stress tăng **0,31 điểm**, CI **[−0,10; +0,71]**.
+
+Cap 12 sửa đúng/gây sai **581/182 ca test** và **87/28 ca stress**; local gate tương ứng **410/40** và **55/15**. Tại ngưỡng confidence 0,95, cap 12 cho qua **9.476 ca test, sai 81**, local gate **9.452 ca, sai 159**. Đây là ngưỡng diagnostic cố định. Bản ẩn giá trị ledger đạt **84,49%/93,98%**, chưa cho thấy lợi ích riêng của GRU/attention. Giới hạn log-score không bảo đảm ít sửa sai hơn posterior mixture.
+
+Kiểm tra chuyển nguồn dùng **22 crop Quanhui × L0–L5 × 24 history = 3.168 cặp mỗi nhánh**, giữ checkpoint và calibration ảnh thật trước đó. Đây là nguồn đã xem trước, history mô phỏng; không fit mạng bằng ảnh Quanhui.
+
+| Phương pháp | Quanhui Joint | Quanhui Real-ESRGAN |
+|---|---:|---:|
+| History-only | 1,70% | 1,70% |
+| Image-only | 4,55% | 5,30% |
+| Scalar CatBoost | 11,02% | 16,60% |
+| Local gate + quality + đối chứng | 10,23% | 17,36% |
+| Local gate: loss history sạch | **13,89%** | **19,60%** |
+| Modular cap 4 + KL | 10,10% | 17,90% |
+| Modular cap 12, bỏ KL | 11,93% | 19,10% |
+
+Local gate học với history sạch đạt cao nhất trên Quanhui nhưng thấp hơn local đầy đủ ở test/stress mô phỏng. Chưa có cấu hình đứng đầu mọi tập. Mạng mới chưa chuyển sang yamaton 6 bánh. Bảng đủ 20 cấu hình, ablation, NLL, latency và kiến trúc: **REPORT_RESIDUAL_PRIOR.pdf**; đối chiếu từng mã mẫu: **artifacts/report/residual_prior/verification.json**.
+
+<!-- gallery: artifacts/report/residual_prior/examples.json -->
+
 ## 7. Thảo luận
 
 ### 7.1. Đóng góp và diễn giải kết quả
@@ -393,7 +438,7 @@ History và burst hiện là mô phỏng. yamaton có 96 ảnh cùng camera; Qua
 
 Bước tiếp theo là thu ảnh đi kèm sổ ghi số thật theo thiết bị/thời gian; bổ sung detector/rectifier vùng số; thích nghi SR/OCR trên dữ liệu train mới; và calibration confidence để cân bằng lỗi với tỷ lệ yêu cầu chụp lại. Thí nghiệm gate cần tiếp tục so với rule tune lại trên nguồn test độc lập.
 
-Pilot gate theo từng bánh số đã chạy ở mục 6.10; bước tiếp theo là xác nhận trên ảnh thật và bổ sung seed độc lập. Hướng **adapter SR nhận history qua gate** còn ở kế hoạch. ABINet [11] đã có gated fusion giữa ảnh và ngôn ngữ; TATT [9] đưa prior nhận dạng vào SR, còn NCAP [10] phân tích tác hại của prior sai. Điểm cần kiểm chứng của project là sử dụng history ghi số ngoài hệ thống có thể lỗi thời/nhầm thiết bị, với các cặp cùng ảnh nhưng history đúng/sai.
+Pilot gate theo từng bánh số ở mục 6.10 được mở rộng bằng mạng residual và kiểm tra Quanhui ở mục 6.11. Bước tiếp theo là đối chứng learned reranker bỏ toàn bộ prior, chọn model theo giới hạn gây hại trên validation và bổ sung seed/thiết bị độc lập. Hướng **adapter SR nhận history qua gate** còn ở kế hoạch. ABINet [11] đã có gated fusion giữa ảnh và ngôn ngữ; TATT [9] đưa prior nhận dạng vào SR, còn NCAP [10] phân tích tác hại của prior sai. Điểm cần kiểm chứng của project là sử dụng history ghi số ngoài hệ thống có thể lỗi thời/nhầm thiết bị, với các cặp cùng ảnh nhưng history đúng/sai.
 
 ### 7.3. Nguồn và đối chiếu
 
