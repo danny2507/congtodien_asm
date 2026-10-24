@@ -118,14 +118,14 @@ Giữ nguyên gate CatBoost, rule và calibration validation cũ; không train/t
 
 '''+ '\n'.join(table)+'''
 
-![Hình 8. Hai history mô phỏng cho cùng ảnh thật: đối chiếu OCR, rule và learned gate. g là trọng số gate; trọng số history thực tế còn phụ thuộc mức khớp ảnh–prior.](artifacts/report/real_history_examples.png)
+![Hình 8. Hai history mô phỏng cho cùng ảnh thật: đối chiếu OCR, rule và learned gate. g là trọng số gate; trọng số history thực tế còn phụ thuộc mức khớp ảnh–prior.](../artifacts/report/real_history_examples.png)
 
 '''+ '; '.join(comparisons)+'.\n\n12 tình huống: sạch, thiếu kỳ, sai một số, thay công tơ, không history, nhầm công tơ, quá cũ, đổi tiêu thụ, lệch sổ, lệch dần, nhầm công tơ có chỉ số gần và nhiều lỗi ghi số. Lịch sử và burst là mô phỏng; nguồn ảnh là crop chụp thật. Chi tiết từng dự đoán và từng tình huống: runs/real_history/details.csv và summary.csv.\n<!-- real-history:end -->\n'
-    base=(ROOT/'REPORT_GUI_THAY_MINH_HOA.md').read_text(encoding='utf-8')
+    base=(ROOT/'reports/2026-10-17_REPORT_GUI_THAY_MINH_HOA.md').read_text(encoding='utf-8')
     base=base.replace('Đợt này đánh giá nhánh ảnh, không ghép history.','Mục 6–7 đánh giá riêng nhánh ảnh; history trên cùng nguồn ảnh được bổ sung ở mục 8.')
     base=base.replace('Ảnh, burst và lịch sử của thí nghiệm gate đều được mô phỏng.','Trong thí nghiệm xác nhận gate ở mục 5, ảnh, burst và lịch sử đều được mô phỏng.')
-    (ROOT/'REPORT_GUI_THAY_HISTORY_ANH_THAT.md').write_text(base.rstrip()+'\n\n'+appendix,encoding='utf-8')
-    detailed=['# Real photos + simulated history','',appendix.replace('(artifacts/report/','(../../artifacts/report/')]
+    (ROOT/'reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.md').write_text(base.rstrip()+'\n\n'+appendix,encoding='utf-8')
+    detailed=['# Real photos + simulated history','',appendix.replace('(../artifacts/report/','(../../artifacts/report/')]
     for branch in BRANCHES:
         for frames in (1,5):
             detailed.extend(['',f'## {branch}, {frames} frame','',
@@ -137,7 +137,7 @@ Giữ nguyên gate CatBoost, rule và calibration validation cũ; không train/t
     (RUN/'RESULTS.md').write_text('\n'.join(detailed),encoding='utf-8')
     audit={'histories':2832,'prediction_rows':len(details),'source_images':118,'frozen_models':True,
            'histories_are_simulated':True,'old_image_predictions_identical':verify['old_image_predictions_identical'],
-           'md_sha256':sha(ROOT/'REPORT_GUI_THAY_HISTORY_ANH_THAT.md')}
+           'md_sha256':sha(ROOT/'reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.md')}
     (OUT/'real_history_verification.json').write_text(json.dumps(audit,indent=2))
     print('Generated real-photo history examples, detailed results and updated teacher report.')
 

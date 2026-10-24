@@ -29,6 +29,6 @@ foreach ($experimentProfile in $experimentProfiles) {
     & $projectPython @evaluationArgs
     if ($LASTEXITCODE -ne 0) { throw "Evaluation failed: $experimentProfile" }
 }
-& $projectPython -m meterread.reporting.report_sr_results --run runs/sr_mixed --run runs/sr_mixed_seed237 --run runs/sr_joint_mixed --output RESULTS_SR.md
+& $projectPython -m meterread.reporting.report_sr_results --run runs/sr_mixed --run runs/sr_mixed_seed237 --run runs/sr_joint_mixed --output reports/2026-10-14_RESULTS_SR.md
 if ($LASTEXITCODE -ne 0) { throw 'SR report failed' }
-Write-Output 'Completed: RESULTS_SR.md'
+Write-Output 'Completed: reports/2026-10-14_RESULTS_SR.md'

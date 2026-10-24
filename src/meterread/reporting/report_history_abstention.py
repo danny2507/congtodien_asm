@@ -106,7 +106,7 @@ def main(argv=None):
 
 **Phân biệt gate và fallback:** g là đầu ra learned gate, không phải xác suất history sai. Trọng số thực tế w_history = g × 0,98Z / (0,02 × 10^(-n) + 0,98Z), với Z là mức đồng thuận OCR–prior và n là số bánh. History có thể bị vô hiệu hóa do cả g thấp hoặc prior gần như không khớp ảnh; tỷ lệ bỏ history trên đây đo toàn bộ cơ chế.
 
-![Hình 11. Một ảnh đúng bị always-history sửa sai; abstain history giữ lại số từ ảnh. Quyết định chụp lại tiếp tục phụ thuộc confidence của ảnh.](artifacts/report/history_abstention_example.png)
+![Hình 11. Một ảnh đúng bị always-history sửa sai; abstain history giữ lại số từ ảnh. Quyết định chụp lại tiếp tục phụ thuộc confidence của ảnh.](../artifacts/report/history_abstention_example.png)
 
 '''+ '\n'.join(reading)+'''
 
@@ -115,8 +115,8 @@ Ngưỡng confidence 95% cho coverage rất thấp trên ảnh thật; số ca s
 Kết quả chi tiết có thêm nhánh fine-tune có OCR, từng tình huống, rule/always-history, phân nhóm ảnh nằm ngoài cửa sổ history và độ nhạy ở ngưỡng w = 1%/5%/10%/25%: runs/history_abstention/. Không dùng nhãn scenario hay ground truth trong quyết định abstain.
 <!-- history-abstention:end -->
 '''
-    (ROOT/'REPORT_GUI_THAY_ABSTENTION.md').write_text((ROOT/'REPORT_GUI_THAY_ALIGNMENT.md').read_text(encoding='utf-8').rstrip()+'\n\n'+appendix,encoding='utf-8')
-    detailed=['# History mismatch and abstention','',appendix.replace('(artifacts/report/','(../../artifacts/report/'),'',
+    (ROOT/'reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.md').write_text((ROOT/'reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.md').read_text(encoding='utf-8').rstrip()+'\n\n'+appendix,encoding='utf-8')
+    detailed=['# History mismatch and abstention','',appendix.replace('(../artifacts/report/','(../../artifacts/report/'),'',
               '## Every branch and policy','',
               '| Dataset / branch / policy | Mismatch reject | Clean reject | AUROC | Mismatch harmful changes | Reading coverage |','|---|---:|---:|---:|---:|---:|']
     for d in ('yamaton','quanhui'):
@@ -127,7 +127,7 @@ Kết quả chi tiết có thêm nhánh fine-tune có OCR, từng tình huống,
     (RUN/'RESULTS.md').write_text('\n'.join(detailed),encoding='utf-8')
     verification={'source_comparisons':101952,'threshold_rows':407808,'source_model_predictions_preserved':True,
                   'no_new_model_or_threshold_fitting':True,'primary_history_threshold':.01,'reading_threshold':.95,
-                  'pdf_source_sha256':sha(ROOT/'REPORT_GUI_THAY_ABSTENTION.md'),'analysis_summary_sha256':sha(RUN/'summary.json')}
+                  'pdf_source_sha256':sha(ROOT/'reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.md'),'analysis_summary_sha256':sha(RUN/'summary.json')}
     (OUT/'history_abstention_verification.json').write_text(json.dumps(verification,indent=2))
     print('Generated history abstention report, detection rates and an actual paired example.')
 

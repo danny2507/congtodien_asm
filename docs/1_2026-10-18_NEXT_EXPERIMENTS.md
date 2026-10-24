@@ -1,6 +1,6 @@
 # Hướng thử nghiệm tiếp theo
 
-Đề xuất ngày 18/10/2026. **Mục 1 đã triển khai và chạy pilot:** [phương pháp/API](LOCAL_HISTORY_GATE.md), [kết quả](../RESULTS_LOCAL_HISTORY_GATE.md). Lượt 21/10 bổ sung [mạng residual nhiều nhánh](RESIDUAL_PRIOR.md), so 20 phương pháp/cấu hình với head MLP, GRU/attention, ablation LR quality/giá trị ledger/cap và kiểm tra chuyển nguồn Quanhui. Mục 2–3 dưới đây chưa được huấn luyện hoặc đánh giá. Ưu tiên head/adapter nhỏ, tận dụng OCR/SR đã freeze và dữ liệu phát triển.
+Đề xuất ngày 18/10/2026. **Mục 1 đã triển khai và chạy pilot:** [phương pháp/API](0_2026-10-18_LOCAL_HISTORY_GATE.md), [kết quả](../reports/2026-10-18_RESULTS_LOCAL_HISTORY_GATE.md). Lượt 21/10 bổ sung [mạng residual nhiều nhánh](0_2026-10-21_RESIDUAL_PRIOR.md), so 20 phương pháp/cấu hình với head MLP, GRU/attention, ablation LR quality/giá trị ledger/cap và kiểm tra chuyển nguồn Quanhui. Mục 2–3 dưới đây chưa được huấn luyện hoặc đánh giá. Ưu tiên head/adapter nhỏ, tận dụng OCR/SR đã freeze và dữ liệu phát triển.
 
 ## 1. Gate cục bộ theo chất lượng từng bánh số
 
@@ -44,4 +44,4 @@ Mọi baseline nhận đúng cùng mã mẫu, nhãn, số bánh, frame, history 
 
 [11] Shancheng Fang, Hongtao Xie, Yuxin Wang, Zhendong Mao and Yongdong Zhang. [Read Like Humans: Autonomous, Bidirectional and Iterative Language Modeling for Scene Text Recognition](https://arxiv.org/abs/2103.06495). CVPR, 2021, pp. 7098–7107. Xem mục 3.3 về gated fusion.
 
-Nguồn của các phép attack được ánh xạ riêng tại [ATTACK_RELATED_WORK.md](ATTACK_RELATED_WORK.md). Rà soát này xác định các công trình gần thiết kế; mức mới của phương pháp cuối cùng cần đối chiếu tiếp sau khi chốt công thức và protocol.
+Nguồn của các phép attack được ánh xạ riêng tại [1_2026-10-18_ATTACK_RELATED_WORK.md](1_2026-10-18_ATTACK_RELATED_WORK.md). Rà soát này xác định các công trình gần thiết kế; mức mới của phương pháp cuối cùng cần đối chiếu tiếp sau khi chốt công thức và protocol.

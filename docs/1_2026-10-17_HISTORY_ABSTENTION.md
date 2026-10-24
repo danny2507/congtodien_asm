@@ -31,9 +31,9 @@ Ví dụ minh họa tại `artifacts/report/history_abstention_example.png/.json
 ```powershell
 .venv/Scripts/python.exe -m meterread.analysis.analyze_history_abstention
 .venv/Scripts/python.exe -m meterread.reporting.report_history_abstention
-.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_ABSTENTION.md --output REPORT_GUI_THAY_ABSTENTION.docx --pdf
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.md --output reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.docx --pdf
 ```
 
 Analysis không ghi đè một output đã tồn tại. Report có thể tạo lại từ kết quả đã khóa. Các kiểm thử abstention ở `tests/test_history_abstention.py` xác nhận fallback dùng confidence của ảnh, history rejection độc lập với reading rejection, quyết định không phụ thuộc truth/scenario và các metric xử lý tie đúng.
 
-Report chính `REPORT_GUI_THAY_ABSTENTION.pdf/.docx/.md` bổ sung mục 11. Ngưỡng confidence 95% hiện có coverage thấp trên ảnh thật; cần báo cả coverage lẫn số sai trong nhóm được cho qua, không dùng số accepted-wrong thấp làm bằng chứng model đọc tốt.
+Report chính `reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.pdf/.docx/.md` bổ sung mục 11. Ngưỡng confidence 95% hiện có coverage thấp trên ảnh thật; cần báo cả coverage lẫn số sai trong nhóm được cho qua, không dùng số accepted-wrong thấp làm bằng chứng model đọc tốt.

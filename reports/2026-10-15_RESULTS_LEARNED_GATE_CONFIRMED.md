@@ -134,7 +134,7 @@ Fusion: `P_final = (1−g) P_image + g P_image+history`. The history expert has 
 .venv/Scripts/python.exe -m meterread.datasets.history --split unseen --count 4096 --seed-version 2026101603 --output runs/history_gate_confirmed/data
 .venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split test
 .venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split unseen
-.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output RESULTS_LEARNED_GATE_CONFIRMED.md
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md
 ```
 
 Completed split generation/selection/evaluation is protected from accidental overwrites. Use a new output/run directory for a new experiment. Run artifacts: `runs/history_gate_v2/`.

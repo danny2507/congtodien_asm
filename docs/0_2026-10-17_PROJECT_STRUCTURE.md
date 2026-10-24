@@ -44,7 +44,7 @@ Factory chỉ nạp nhánh được chọn. Dùng checkpoint/calibration đang c
 
 ## Dataloader
 
-Head history mới: `meterread.history.residual_prior.ResidualPriorFusion` nhận xác suất OCR, history và frame LR. Mạng tách wheel encoder, history GRU, cross attention, budget head và candidate residual head. Import/chạy từ ảnh bằng [examples/read_meter_residual.py](../examples/read_meter_residual.py); kiến trúc, temperature và protocol ở [RESIDUAL_PRIOR.md](RESIDUAL_PRIOR.md). Cache/dataloader dùng `LocalGateDataset`; `compact_record` tạo token và ứng viên từ bằng chứng quan sát được.
+Head history mới: `meterread.history.residual_prior.ResidualPriorFusion` nhận xác suất OCR, history và frame LR. Mạng tách wheel encoder, history GRU, cross attention, budget head và candidate residual head. Import/chạy từ ảnh bằng [examples/read_meter_residual.py](../examples/read_meter_residual.py); kiến trúc, temperature và protocol ở [0_2026-10-21_RESIDUAL_PRIOR.md](0_2026-10-21_RESIDUAL_PRIOR.md). Cache/dataloader dùng `LocalGateDataset`; `compact_record` tạo token và ứng viên từ bằng chứng quan sát được.
 
 ```python
 from meterread.datasets import make_dataloaders

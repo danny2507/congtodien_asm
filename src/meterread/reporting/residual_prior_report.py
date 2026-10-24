@@ -65,7 +65,7 @@ def architecture():
     edge('e11','candidate','output','exitX=0.8;exitY=1;entryX=0.8;entryY=0;')
     edge('image-score','image','output','exitX=0.5;exitY=0;entryX=1;entryY=0.5;',
          [(137,85),(1270,85),(1270,720)],True)
-    path=PROJECT_ROOT/'PIPELINE_RESIDUAL_PRIOR.drawio'
+    path=PROJECT_ROOT/'reports/2026-10-21_PIPELINE_RESIDUAL_PRIOR.drawio'
     ET.ElementTree(mx).write(path,encoding='utf8',xml_declaration=True)
     return path
 
@@ -150,7 +150,7 @@ def main(argv=None):
             'Ablation ẩn ledger zero các token đầu vào, giữ encoder, mask độ dài và H(y)/feature compatibility; '
             'chưa thay cho đối chứng learned reranker bỏ toàn bộ prior.','']
     lines+=['<!-- pagebreak -->','','## 4. Kiến trúc neural network','',
-            '![Kiến trúc mạng nhiều nhánh; sơ đồ chỉnh sửa trong PIPELINE_RESIDUAL_PRIOR.drawio.](artifacts/report/residual_prior/architecture.png)','',
+            '![Kiến trúc mạng nhiều nhánh; sơ đồ chỉnh sửa trong 2026-10-21_PIPELINE_RESIDUAL_PRIOR.drawio.](../artifacts/report/residual_prior/architecture.png)','',
             '**Nhánh ảnh:** feature OCR và chất lượng LR theo từng bánh. **Nhánh history:** GRU mã hóa delta/missingness của chuỗi kỳ. '
             '**Nhánh khớp:** attention giữa hai nhánh và global context. **Hai head:** học budget và residual điểm ứng viên.','',
             '**s(y) = log P_image(y) + B(x,h) tanh f(y,x,h).** '
@@ -241,17 +241,17 @@ def main(argv=None):
     (path/'examples.json').write_text(json.dumps({'caption':'LR frame đầu của cohort mới; số history trước fusion, số ảnh và số sau residual. Public API khớp prediction đã đánh giá.',
                                                 'blocks':blocks},ensure_ascii=False,indent=2),encoding='utf8')
     lines+=['','## 7. Ví dụ ảnh và prior','',
-            '<!-- gallery: artifacts/report/residual_prior/examples.json -->']
+            '<!-- gallery: ../artifacts/report/residual_prior/examples.json -->']
     lines+=['',
             '## 8. Tái lập','',
             'Code: meterread.history.residual_prior và meterread.training.residual_prior. '
             'API import: ResidualPriorFusion. Dataloader: LocalGateDataset và compact_record. '
             'Checkpoint, seed, SHA256 và per-case CSV: runs/residual_prior_v1/. '
-            'Tài liệu kiến trúc/công thức: docs/RESIDUAL_PRIOR.md.','',
+            'Tài liệu kiến trúc/công thức: docs/0_2026-10-21_RESIDUAL_PRIOR.md.','',
             'History và burst đều mô phỏng. Mạng mới chạy trên render và kiểm tra chuyển nguồn Quanhui; '
             'chưa train end-to-end SR–OCR–history hoặc đánh giá với sổ ghi số thật.']
-    (PROJECT_ROOT/'RESULTS_RESIDUAL_PRIOR.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
-    print('Saved RESULTS_RESIDUAL_PRIOR.md')
+    (PROJECT_ROOT/'reports/2026-10-21_RESULTS_RESIDUAL_PRIOR.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+    print('Saved reports/2026-10-21_RESULTS_RESIDUAL_PRIOR.md')
 
 
 if __name__=='__main__':main()

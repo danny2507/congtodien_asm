@@ -23,7 +23,7 @@ Chạy đủ và xuất report:
 ```powershell
 .venv/Scripts/python.exe -m meterread.evaluation.real_history
 .venv/Scripts/python.exe -m meterread.reporting.report_real_history
-.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_HISTORY_ANH_THAT.md --output REPORT_GUI_THAY_HISTORY_ANH_THAT.docx --pdf
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.md --output reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.docx --pdf
 ```
 
 Mỗi lượt dùng thư mục output mới. Để chạy tiếp một lượt đã trích xong logits nhưng chưa có `summary.json`, dùng `--reuse-logits` cùng `--output` và `--limit` cũ. Không ghi đè lượt đã hoàn tất.
@@ -38,4 +38,4 @@ Trong `runs/real_history/`:
 - `verification.json`: đối chiếu 2.832 dự đoán image-only với đợt attack cũ; kiểm tra thiếu history thì gate = 0 và dự đoán giữ nguyên; hash gate không thay đổi.
 - `RESULTS.md`: bảng kết quả và hình minh họa.
 
-Report đầy đủ: `REPORT_GUI_THAY_HISTORY_ANH_THAT.pdf/.docx/.md`; mục 8 bổ sung thí nghiệm history trên ảnh chụp thật. Các mục 6–7 giữ kết quả nhánh ảnh để đối chiếu.
+Report đầy đủ: `reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.pdf/.docx/.md`; mục 8 bổ sung thí nghiệm history trên ảnh chụp thật. Các mục 6–7 giữ kết quả nhánh ảnh để đối chiếu.

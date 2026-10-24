@@ -59,10 +59,10 @@ Trên test, quality tăng thêm **14 ca đúng** so với local bỏ quality; s�
 
 ## 4. Ví dụ quan sát
 
-<!-- gallery: artifacts/report/local_gate_pilot/examples.json -->
+<!-- gallery: ../artifacts/report/local_gate_pilot/examples.json -->
 
 ## 5. Tái lập
 
 Lệnh chạy: `python -m meterread.training.local_gate`. API: `from meterread.history.local_gate import LocalHistoryFusion`. Dataloader: `meterread.datasets.local_gate.LocalGateDataset`.
 
-Chi tiết: docs/LOCAL_HISTORY_GATE.md. Checkpoint, manifest và dự đoán từng mẫu: runs/local_history_gate_pilot/. Kết quả này là pilot trên render và history mô phỏng; các cặp dùng chung phòng được đánh giá theo nhóm nguồn.
+Chi tiết: docs/0_2026-10-18_LOCAL_HISTORY_GATE.md. Checkpoint, manifest và dự đoán từng mẫu: runs/local_history_gate_pilot/. Kết quả này là pilot trên render và history mô phỏng; các cặp dùng chung phòng được đánh giá theo nhóm nguồn.

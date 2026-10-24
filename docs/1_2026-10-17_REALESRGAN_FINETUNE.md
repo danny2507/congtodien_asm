@@ -22,7 +22,7 @@ Chạy smoke rồi full tuần tự trên GPU 6 GB:
 .venv/Scripts/python.exe -m meterread.evaluation.finetuned_sr
 .venv/Scripts/python.exe -m meterread.evaluation.finetuned_history
 .venv/Scripts/python.exe -m meterread.reporting.report_realesrgan_finetune
-.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_FINETUNE.md --output REPORT_GUI_THAY_FINETUNE.docx --pdf
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.md --output reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.docx --pdf
 ```
 
 Mỗi lượt dùng đường dẫn output mới để giữ kết quả cũ. Lượt smoke hoàn tất lưu trong `runs/realesrgan_finetune_smoke/evaluation_v2/`.

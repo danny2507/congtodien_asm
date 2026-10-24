@@ -114,8 +114,8 @@ Từng bảng gộp các mức nhiễu đã chạy trong cùng nguồn. Các m�
 
 ## File
 
-- [Nghiên cứu pipeline biển số](docs/LICENSE_PLATE_PIPELINES.md).
-- [Nguồn dataset, split và quyền sử dụng](docs/DATASETS_EXTENDED.md).
-- [sr_mixed: summary](runs/sr_mixed/sr_evaluation/summary.json), [chi tiết](runs/sr_mixed/sr_evaluation/details.csv), [ảnh so sánh](runs/sr_mixed/sr_evaluation/contact_sheet.png).
-- [sr_mixed_seed237: summary](runs/sr_mixed_seed237/sr_evaluation/summary.json), [chi tiết](runs/sr_mixed_seed237/sr_evaluation/details.csv), [ảnh so sánh](runs/sr_mixed_seed237/sr_evaluation/contact_sheet.png).
-- [sr_joint_mixed: summary](runs/sr_joint_mixed/sr_evaluation/summary.json), [chi tiết](runs/sr_joint_mixed/sr_evaluation/details.csv), [ảnh so sánh](runs/sr_joint_mixed/sr_evaluation/contact_sheet.png).
+- [Nghiên cứu pipeline biển số](../docs/1_2026-10-14_LICENSE_PLATE_PIPELINES.md).
+- [Nguồn dataset, split và quyền sử dụng](../docs/0_2026-10-14_DATASETS_EXTENDED.md).
+- [sr_mixed: summary](../runs/sr_mixed/sr_evaluation/summary.json), [chi tiết](../runs/sr_mixed/sr_evaluation/details.csv), [ảnh so sánh](../runs/sr_mixed/sr_evaluation/contact_sheet.png).
+- [sr_mixed_seed237: summary](../runs/sr_mixed_seed237/sr_evaluation/summary.json), [chi tiết](../runs/sr_mixed_seed237/sr_evaluation/details.csv), [ảnh so sánh](../runs/sr_mixed_seed237/sr_evaluation/contact_sheet.png).
+- [sr_joint_mixed: summary](../runs/sr_joint_mixed/sr_evaluation/summary.json), [chi tiết](../runs/sr_joint_mixed/sr_evaluation/details.csv), [ảnh so sánh](../runs/sr_joint_mixed/sr_evaluation/contact_sheet.png).

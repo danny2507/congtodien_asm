@@ -29,7 +29,7 @@ if (Test-Path -LiteralPath 'runs/history_abstention/summary.json') {
 }
 if (-not (Test-Path -LiteralPath $DrawioExe)) { throw 'Provide -DrawioExe with a draw.io Desktop executable.' }
 $reportDrawio = (Resolve-Path -LiteralPath $DrawioExe).Path
-$reportSource = Join-Path $reportRoot 'PIPELINE_CONGTODIEN.drawio'
+$reportSource = Join-Path $reportRoot 'reports/2026-10-17_PIPELINE_CONGTODIEN.drawio'
 foreach ($reportPage in @(1, 2)) {
     $reportName = if ($reportPage -eq 1) { 'pipeline' } else { 'attack_pipeline' }
     $reportImage = Join-Path $reportRoot "artifacts/report/$reportName.png"
@@ -37,15 +37,15 @@ foreach ($reportPage in @(1, 2)) {
     $reportProcess.WaitForExit()
     if ($reportProcess.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $reportImage)) { throw "draw.io export failed for page $reportPage." }
 }
-$reportSourceMd = if (Test-Path -LiteralPath 'runs/realesrgan_finetune/history_evaluation/summary.json') { 'REPORT_GUI_THAY_FINETUNE.md' } elseif (Test-Path -LiteralPath 'runs/real_history/summary.json') { 'REPORT_GUI_THAY_HISTORY_ANH_THAT.md' } else { 'REPORT_GUI_THAY_MINH_HOA.md' }
-$reportOutput = if (Test-Path -LiteralPath 'runs/realesrgan_finetune/history_evaluation/summary.json') { 'REPORT_GUI_THAY_FINETUNE.docx' } elseif (Test-Path -LiteralPath 'runs/real_history/summary.json') { 'REPORT_GUI_THAY_HISTORY_ANH_THAT.docx' } elseif (Test-Path -LiteralPath 'runs/real_attacks/summary.json') { 'REPORT_GUI_THAY_ATTACK_ANH_THAT.docx' } else { 'REPORT_GUI_THAY_MINH_HOA.docx' }
+$reportSourceMd = if (Test-Path -LiteralPath 'runs/realesrgan_finetune/history_evaluation/summary.json') { 'reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.md' } elseif (Test-Path -LiteralPath 'runs/real_history/summary.json') { 'reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.md' } else { 'reports/2026-10-17_REPORT_GUI_THAY_MINH_HOA.md' }
+$reportOutput = if (Test-Path -LiteralPath 'runs/realesrgan_finetune/history_evaluation/summary.json') { 'reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.docx' } elseif (Test-Path -LiteralPath 'runs/real_history/summary.json') { 'reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.docx' } elseif (Test-Path -LiteralPath 'runs/real_attacks/summary.json') { 'reports/2026-10-17_REPORT_GUI_THAY_ATTACK_ANH_THAT.docx' } else { 'reports/2026-10-17_REPORT_GUI_THAY_MINH_HOA.docx' }
 if (Test-Path -LiteralPath 'runs/quanhui_alignment/summary.json') {
-    $reportSourceMd = 'REPORT_GUI_THAY_ALIGNMENT.md'
-    $reportOutput = 'REPORT_GUI_THAY_ALIGNMENT.docx'
+    $reportSourceMd = 'reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.md'
+    $reportOutput = 'reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.docx'
 }
 if (Test-Path -LiteralPath 'runs/history_abstention/summary.json') {
-    $reportSourceMd = 'REPORT_GUI_THAY_ABSTENTION.md'
-    $reportOutput = 'REPORT_GUI_THAY_ABSTENTION.docx'
+    $reportSourceMd = 'reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.md'
+    $reportOutput = 'reports/2026-10-17_REPORT_GUI_THAY_ABSTENTION.docx'
 }
 & $reportPython '-m' 'meterread.reporting.export_teacher_report' '--source' $reportSourceMd '--output' $reportOutput '--pdf'
 if ($LASTEXITCODE -ne 0) { throw 'Report export failed.' }

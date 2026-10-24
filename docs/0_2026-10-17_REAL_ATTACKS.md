@@ -1,6 +1,6 @@
 # Attack trên crop ảnh chụp thật
 
-Cơ sở nghiên cứu, mức kế thừa ý tưởng và nguồn citation cho từng nhóm phép: [ATTACK_RELATED_WORK.md](ATTACK_RELATED_WORK.md). BibTeX: [references.bib](references.bib).
+Cơ sở nghiên cứu, mức kế thừa ý tưởng và nguồn citation cho từng nhóm phép: [1_2026-10-18_ATTACK_RELATED_WORK.md](1_2026-10-18_ATTACK_RELATED_WORK.md). BibTeX: [1_2026-10-18_references.bib](1_2026-10-18_references.bib).
 
 Chạy trên toàn bộ **96 ảnh yamaton + 22 ảnh Quanhui** trong các manifest test hiện có. Nhãn được giữ dạng chuỗi: yamaton 6 số, Quanhui 5 số, giữ số 0 đầu. Các ảnh cùng nguồn/camera có thể tương quan; số biến thể attack không phải số ảnh chụp độc lập.
 
@@ -32,7 +32,7 @@ Tổng hợp và cập nhật báo cáo minh họa:
 
 ```powershell
 .venv/Scripts/python.exe -m meterread.reporting.report_real_attacks
-.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_MINH_HOA.md --output REPORT_GUI_THAY_ATTACK_ANH_THAT.docx --pdf
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source reports/2026-10-17_REPORT_GUI_THAY_MINH_HOA.md --output reports/2026-10-17_REPORT_GUI_THAY_ATTACK_ANH_THAT.docx --pdf
 ```
 
 Kết quả `runs/real_attacks/`: `details.csv` (44.368 dự đoán), `summary.json` (theo nguồn, loại attack, mức, model), `calibration.json`, `verification.json` và `RESULTS.md`. `all_attacks` chỉ gộp kết quả 1 frame trên L1–L5; `combined_L0_L5` gộp riêng tổ hợp và L0, có cả 1/5 frame. Mỗi loại và mức được tính trọng số bằng nhau. Exact match là đúng toàn chuỗi số.

@@ -140,14 +140,14 @@ def main(argv=None):
             '| Head | Tham số | Epoch chọn bằng validation |','|---|---:|---:|']
     for name,m in selection['models'].items():lines.append(f'| {LABELS[name]} | {m["parameters"]} | {m["best_epoch"]} |')
     lines+=['','## 4. Ví dụ quan sát','',
-            '<!-- gallery: artifacts/report/local_gate_pilot/examples.json -->','',
+            '<!-- gallery: ../artifacts/report/local_gate_pilot/examples.json -->','',
             '## 5. Tái lập','',
             'Lệnh chạy: `python -m meterread.training.local_gate`. '
             'API: `from meterread.history.local_gate import LocalHistoryFusion`. '
             'Dataloader: `meterread.datasets.local_gate.LocalGateDataset`.','',
-            'Chi tiết: docs/LOCAL_HISTORY_GATE.md. Checkpoint, manifest và dự đoán từng mẫu: runs/local_history_gate_pilot/. '
+            'Chi tiết: docs/0_2026-10-18_LOCAL_HISTORY_GATE.md. Checkpoint, manifest và dự đoán từng mẫu: runs/local_history_gate_pilot/. '
             'Kết quả này là pilot trên render và history mô phỏng; các cặp dùng chung phòng được đánh giá theo nhóm nguồn.']
-    path=PROJECT_ROOT/'RESULTS_LOCAL_HISTORY_GATE.md';path.write_text('\n'.join(lines)+'\n',encoding='utf8')
+    path=PROJECT_ROOT/'reports/2026-10-18_RESULTS_LOCAL_HISTORY_GATE.md';path.write_text('\n'.join(lines)+'\n',encoding='utf8')
     audit={'results':results,'selection_sha256':sha256(root/'selection.json'),'examples':examples,
            'data_manifests':{s:json.loads((root/'data'/f'{s}.manifest.json').read_text()) for s in ('train','validation','test','stress')}}
     (directory/'results.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf8')

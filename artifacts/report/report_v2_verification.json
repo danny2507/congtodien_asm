@@ -1,6 +1,6 @@
 {
   "title": "BÁO CÁO GỬI THẦY V2",
-  "source": "REPORT_GUI_THAY_V2.md",
+  "source": "reports/2026-10-18_REPORT_GUI_THAY_V2.md",
   "pdf_pages": 18,
   "native_gallery_count": 10,
   "separate_image_assets": 157,
@@ -43,12 +43,12 @@
   },
   "layouts_manifest_sha256": "e97c159da4d59d01b104b5b2b9401dee9e2dc1feb77b2b54929d62a4d82b913a",
   "outputs_sha256": {
-    "REPORT_GUI_THAY_V2.md": "f11dbfef55f04a391797a72fddc86e9f1e4642505d287adca0eb70c0cadd457e",
-    "REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.docx": "088720b7116ee42a21a0b99401512153705aabb6eefbd54730187f8638572528",
-    "REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.pdf": "523539eca730d64c3054e6507c7f4aa2cd5d79e9b8884aac00dbd6fb76784757"
+    "reports/2026-10-18_REPORT_GUI_THAY_V2.md": "e8fcc3346149c672e44ce22b60be1ae501bc410b7b5150c31a017f8f4bf65485",
+    "reports/2026-10-18_REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.docx": "088720b7116ee42a21a0b99401512153705aabb6eefbd54730187f8638572528",
+    "reports/2026-10-18_REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY.pdf": "523539eca730d64c3054e6507c7f4aa2cd5d79e9b8884aac00dbd6fb76784757"
   },
   "corrected_output": "REPORT_GUI_THAY_V2_DOI_CHIEU_HISTORY",
-  "output_naming_reason": "Existing REPORT_GUI_THAY_V2.docx was open and write-locked",
+  "output_naming_reason": "Existing reports/2026-10-18_REPORT_GUI_THAY_V2.docx was open and write-locked",
   "paired_history_audit": {
     "confirmation": {
       "test": {
@@ -94,9 +94,9 @@
     "numerical_tables_unchanged": true,
     "degradation_implementation_unchanged": true,
     "experiment_proposals_run": "Local gate and bounded residual completed; SR conditioning adapter and render verifier pending",
-    "mapping": "docs/ATTACK_RELATED_WORK.md",
-    "bibtex": "docs/references.bib",
-    "proposals": "docs/NEXT_EXPERIMENTS.md"
+    "mapping": "docs/1_2026-10-18_ATTACK_RELATED_WORK.md",
+    "bibtex": "docs/1_2026-10-18_references.bib",
+    "proposals": "docs/1_2026-10-18_NEXT_EXPERIMENTS.md"
   },
   "local_gate_pilot": "artifacts/report/local_gate_pilot/results.json",
   "existing_result_tables_preserved": true,

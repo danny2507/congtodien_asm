@@ -163,7 +163,7 @@
     "scripts/freeze_gate_confirmation.py": "ce7aaa685742cb1956910015ab872e8d76208c54567f9778bcde104cfa22276f",
     "scripts/report_history_gate_v2.py": "c6ed689d79e855c73131dd325fd81325974c978e40883806283189df690d1bb7",
     "tests/test_history_gate_v2.py": "d4b4fb2cc35d397340e25d99ee0a94b379879c688b013c9347885088ea378980",
-    "RESULTS_LEARNED_GATE_CONFIRMED.md": "9b59b2cdbd52e6f987937e3ac1f8bc4318a825ca7adfaac4da2ee2fa9c5f4493"
+    "reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md": "718bedc1b37569e5af35f09f3db6b39042aa47cab8dce293c842fdeb93e500ed"
   },
   "cli_with_and_without_history_verified": true,
   "cli_matches_frozen_batch_predictions": true

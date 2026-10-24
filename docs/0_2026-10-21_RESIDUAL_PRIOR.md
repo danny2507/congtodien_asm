@@ -83,4 +83,4 @@ Chạy từ ảnh crop bằng [examples/read_meter_residual.py](../examples/read
 .venv/Scripts/python.exe examples/read_meter_residual.py --frames frame0.png frame1.png frame2.png frame3.png frame4.png --history history.json --temperature 4.0680966377 --aligned
 ```
 
-Đầu vào xác suất 5 bánh nguyên; LR RGB uint8 với 6 slot hình học; temperature dùng như nhánh ảnh cố định. `LocalGateDataset` tiếp tục cung cấp data/feature cache; tensor history và candidate do `compact_record` dựng từ evidence quan sát được. Checkpoint và metadata trong `runs/residual_prior_v1/`; kết quả review ở `RESULTS_RESIDUAL_PRIOR.md`.
+Đầu vào xác suất 5 bánh nguyên; LR RGB uint8 với 6 slot hình học; temperature dùng như nhánh ảnh cố định. `LocalGateDataset` tiếp tục cung cấp data/feature cache; tensor history và candidate do `compact_record` dựng từ evidence quan sát được. Checkpoint và metadata trong `runs/residual_prior_v1/`; kết quả review ở `reports/2026-10-21_RESULTS_RESIDUAL_PRIOR.md`.

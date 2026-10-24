@@ -23,7 +23,7 @@ def comparison(rows, selected, reference):
 
 def main(argv=None):
     parser=argparse.ArgumentParser();parser.add_argument('--run',default='runs/history_gate_v2')
-    parser.add_argument('--output',default='RESULTS_LEARNED_GATE_V2.md');args=parser.parse_args(argv)
+    parser.add_argument('--output',default='reports/2026-10-15_RESULTS_LEARNED_GATE_V2.md');args=parser.parse_args(argv)
     root=Path(args.run);sel=json.loads((root/'selection.json').read_text());name=sel['selected']['name']
     tables={};intervals={};lookup={}
     for split in ('test','unseen'):
@@ -105,16 +105,16 @@ def main(argv=None):
                            '.venv/Scripts/python.exe -m meterread.datasets.history --split unseen --count 4096 --seed-version 2026101603 --output runs/history_gate_confirmed/data',
                            '.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split test',
                            '.venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split unseen',
-                           '.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output RESULTS_LEARNED_GATE_CONFIRMED.md']
+                           '.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md']
         lines.append('The original V2 study must finish first. Confirmation artifacts: `runs/history_gate_confirmed/`; frozen training histories remain in `runs/history_gate_v2/train_histories.jsonl`.')
     Path(args.output).write_text('\n'.join(lines)+'\n',encoding='utf-8')
     prefix='history_gate_confirmed' if 'promotion' in sel else 'history_gate_v2'
     Path(f'artifacts/{prefix}_intervals.json').write_text(json.dumps(intervals,indent=2))
     Path(f'artifacts/{prefix}_goal_check.json').write_text(json.dumps(goal,indent=2))
     full='# Full project results\n\nEach section has its own evaluation protocol.\n\n'
-    for path in ('RESULTS_LEARNED_GATE_CONFIRMED.md','RESULTS_LEARNED_GATE_V2.md','RESULTS_LEARNED_GATE.md','RESULTS_BASELINES.md','RESULTS_SR.md','RESULTS.md'):
+    for path in ('reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md','reports/2026-10-15_RESULTS_LEARNED_GATE_V2.md','reports/2026-10-15_RESULTS_LEARNED_GATE.md','reports/2026-10-15_RESULTS_BASELINES.md','reports/2026-10-14_RESULTS_SR.md','reports/2026-10-14_RESULTS.md'):
         if Path(path).exists():full+=Path(path).read_text(encoding='utf-8')+'\n\n'
-    Path('FULL_RESULTS.md').write_text(full,encoding='utf-8')
+    Path('reports/2026-10-14_FULL_RESULTS.md').write_text(full,encoding='utf-8')
     print(json.dumps(goal,indent=2))
 
 

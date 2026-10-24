@@ -29,11 +29,11 @@ Lệnh thực hiện:
 # Xem runs/quanhui_alignment/geometry_preview_*.png trước khi chạy OCR.
 .venv/Scripts/python.exe -m meterread.evaluation.alignment --reuse-inputs
 .venv/Scripts/python.exe -m meterread.reporting.report_quanhui_alignment
-.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source REPORT_GUI_THAY_ALIGNMENT.md --output REPORT_GUI_THAY_ALIGNMENT.docx --pdf
+.venv/Scripts/python.exe -m meterread.reporting.export_teacher_report --source reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.md --output reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.docx --pdf
 ```
 
 Dùng `--limit 1 --output runs/quanhui_alignment_smoke` cho lượt nhỏ riêng. Mỗi output mới chỉ được tạo một lần; không ghi đè kết quả hoàn tất.
 
 Kết quả trong `runs/quanhui_alignment/`: `protocol.json`, annotation hash, PNG đầu vào từng case, `inputs.jsonl`, `inputs_manifest.json`, ảnh overlay geometry cho đủ 22 ảnh, `details.csv`, `summary.csv/.json`, `verification.json`, `RESULTS.md`. Bảng summary báo exact toàn chuỗi, accuracy từng số, số sai theo vị trí và số ca sửa đúng/làm sai so với crop cũ. `level=-1` gộp L0–L5 với trọng số bằng nhau.
 
-Report mới `REPORT_GUI_THAY_ALIGNMENT.pdf/.docx/.md` giữ các thí nghiệm trước và thêm mục 10. Chỉ sử dụng ablation này để chẩn đoán geometry, cách chia slot và phần lỗi còn lại; muốn đo khả năng tự crop cần đánh giá thêm detector/segmenter tự động.
+Report mới `reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.pdf/.docx/.md` giữ các thí nghiệm trước và thêm mục 10. Chỉ sử dụng ablation này để chẩn đoán geometry, cách chia slot và phần lỗi còn lại; muốn đo khả năng tự crop cần đánh giá thêm detector/segmenter tự động.

@@ -86,13 +86,13 @@ Giữ nguyên **22 ảnh, nhãn, OCR và SR**; không train hay tune temperature
 
 '''+ '\n'.join(table)+'''
 
-![Hình 10. Cùng ảnh nguồn và model Real-ESRGAN, thay crop/alignment; nhãn và dự đoán 1 frame hiển thị bên dưới.](artifacts/report/quanhui_alignment_examples.png)
+![Hình 10. Cùng ảnh nguồn và model Real-ESRGAN, thay crop/alignment; nhãn và dự đoán 1 frame hiển thị bên dưới.](../artifacts/report/quanhui_alignment_examples.png)
 
 **Real-ESRGAN / L0:** '''+'; '.join(descriptions)+'''.
 
 '''+ '\n'.join(attack)+ '\n\n**Nhận xét:** '+conclusion+'\n\nĐợt chạy gồm **9.504 dự đoán** trên 22 nguồn × 6 mức × 6 biến thể × 6 nhánh × 1/5 frame; 5 frame là burst mô phỏng. Cả 1.320 dự đoán crop cũ của 5 nhánh khớp các lượt trước. Annotation, input PNG, checksum và kết quả từng chữ số: data/metadata/quanhui_alignment.json; runs/quanhui_alignment/.\n<!-- quanhui-alignment:end -->\n'
-    (ROOT/'REPORT_GUI_THAY_ALIGNMENT.md').write_text((ROOT/'REPORT_GUI_THAY_FINETUNE.md').read_text(encoding='utf-8').rstrip()+'\n\n'+appendix,encoding='utf-8')
-    detailed=['# Quanhui crop/alignment ablation','',appendix.replace('(artifacts/report/','(../../artifacts/report/'),'',
+    (ROOT/'reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.md').write_text((ROOT/'reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.md').read_text(encoding='utf-8').rstrip()+'\n\n'+appendix,encoding='utf-8')
+    detailed=['# Quanhui crop/alignment ablation','',appendix.replace('(../artifacts/report/','(../../artifacts/report/'),'',
               '## Every model, L0, one frame','',
               '| Variant / model | Exact | Digit accuracy | Wrong per wheel L→R |','|---|---:|---:|---|']
     for variant in VARIANTS:
@@ -108,7 +108,7 @@ Giữ nguyên **22 ảnh, nhãn, OCR và SR**; không train hay tune temperature
     (RUN/'RESULTS.md').write_text('\n'.join(detailed),encoding='utf-8')
     (OUT/'quanhui_alignment_verification.json').write_text(json.dumps({'source_photos':22,'predictions':9504,
        'old_predictions_identical':1320,'geometry_frozen_before_inference':True,'manual_geometry':True,
-       'md_sha256':digest(ROOT/'REPORT_GUI_THAY_ALIGNMENT.md'),'summary_sha256':digest(RUN/'summary.json')},indent=2))
+       'md_sha256':digest(ROOT/'reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.md'),'summary_sha256':digest(RUN/'summary.json')},indent=2))
     print('Generated Quanhui alignment report with every predeclared diagnostic variant.')
 
 

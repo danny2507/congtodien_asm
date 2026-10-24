@@ -21,7 +21,7 @@
     "tests/test_history_gate.py": "c7db579b13e6d8f5eed606fe6356ff14264e0aededcff3c85ef0decfededf2ea",
     "runs/learned_history_gate/gate.pt": "64d30c52bb6c46317e412ce8633de2cb2fa4b676d1e3f267c64c3af15f197011",
     "runs/learned_history_gate/calibration.json": "aa39f1ec067a9b45cfb989b5332370e6c486e784c0924b43b6007f8c3b03fe89",
-    "RESULTS_LEARNED_GATE.md": "c868caba19d85b7854a489346da174a98b50611d4966d28fbdf43d3deb6cb233"
+    "reports/2026-10-15_RESULTS_LEARNED_GATE.md": "468175d997566261772d76e4cb3b8592ed6a7c683a8d1e35dbb8557576de5f83"
   },
   "pytest": {
     "command": ".venv/Scripts/python.exe -m pytest -q",

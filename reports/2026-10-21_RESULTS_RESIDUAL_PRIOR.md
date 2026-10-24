@@ -76,7 +76,7 @@ Residual head có thể xếp lại các ứng viên từ ảnh ngay cả khi hi
 
 ## 4. Kiến trúc neural network
 
-![Kiến trúc mạng nhiều nhánh; sơ đồ chỉnh sửa trong PIPELINE_RESIDUAL_PRIOR.drawio.](artifacts/report/residual_prior/architecture.png)
+![Kiến trúc mạng nhiều nhánh; sơ đồ chỉnh sửa trong reports/2026-10-21_PIPELINE_RESIDUAL_PRIOR.drawio.](../artifacts/report/residual_prior/architecture.png)
 
 **Nhánh ảnh:** feature OCR và chất lượng LR theo từng bánh. **Nhánh history:** GRU mã hóa delta/missingness của chuỗi kỳ. **Nhánh khớp:** attention giữa hai nhánh và global context. **Hai head:** học budget và residual điểm ứng viên.
 
@@ -151,10 +151,10 @@ Lượt sinh/evaluate cache stress gốc: peak allocated **276 MB**, peak reserv
 
 ## 7. Ví dụ ảnh và prior
 
-<!-- gallery: artifacts/report/residual_prior/examples.json -->
+<!-- gallery: ../artifacts/report/residual_prior/examples.json -->
 
 ## 8. Tái lập
 
-Code: meterread.history.residual_prior và meterread.training.residual_prior. API import: ResidualPriorFusion. Dataloader: LocalGateDataset và compact_record. Checkpoint, seed, SHA256 và per-case CSV: runs/residual_prior_v1/. Tài liệu kiến trúc/công thức: docs/RESIDUAL_PRIOR.md.
+Code: meterread.history.residual_prior và meterread.training.residual_prior. API import: ResidualPriorFusion. Dataloader: LocalGateDataset và compact_record. Checkpoint, seed, SHA256 và per-case CSV: runs/residual_prior_v1/. Tài liệu kiến trúc/công thức: docs/0_2026-10-21_RESIDUAL_PRIOR.md.
 
 History và burst đều mô phỏng. Mạng mới chạy trên render và kiểm tra chuyển nguồn Quanhui; chưa train end-to-end SR–OCR–history hoặc đánh giá với sổ ghi số thật.

@@ -138,7 +138,7 @@ Fusion: `P_final = (1−g) P_image + g P_image+history`. The history expert has 
 .venv/Scripts/python.exe -m meterread.datasets.history --split unseen --count 4096 --seed-version 2026101603 --output runs/history_gate_confirmed/data
 .venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split test
 .venv/Scripts/python.exe -m meterread.evaluation.history_gate_v2 --run runs/history_gate_confirmed --split unseen
-.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output RESULTS_LEARNED_GATE_CONFIRMED.md
+.venv/Scripts/python.exe -m meterread.reporting.report_history_gate_v2 --run runs/history_gate_confirmed --output reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md
 ```
 
 Completed split generation/selection/evaluation is protected from accidental overwrites. Use a new output/run directory for a new experiment. Run artifacts: `runs/history_gate_v2/`.
@@ -801,11 +801,11 @@ Từng bảng gộp các mức nhiễu đã chạy trong cùng nguồn. Các m�
 
 ## File
 
-- [Nghiên cứu pipeline biển số](docs/LICENSE_PLATE_PIPELINES.md).
-- [Nguồn dataset, split và quyền sử dụng](docs/DATASETS_EXTENDED.md).
-- [sr_mixed: summary](runs/sr_mixed/sr_evaluation/summary.json), [chi tiết](runs/sr_mixed/sr_evaluation/details.csv), [ảnh so sánh](runs/sr_mixed/sr_evaluation/contact_sheet.png).
-- [sr_mixed_seed237: summary](runs/sr_mixed_seed237/sr_evaluation/summary.json), [chi tiết](runs/sr_mixed_seed237/sr_evaluation/details.csv), [ảnh so sánh](runs/sr_mixed_seed237/sr_evaluation/contact_sheet.png).
-- [sr_joint_mixed: summary](runs/sr_joint_mixed/sr_evaluation/summary.json), [chi tiết](runs/sr_joint_mixed/sr_evaluation/details.csv), [ảnh so sánh](runs/sr_joint_mixed/sr_evaluation/contact_sheet.png).
+- [Nghiên cứu pipeline biển số](../docs/1_2026-10-14_LICENSE_PLATE_PIPELINES.md).
+- [Nguồn dataset, split và quyền sử dụng](../docs/0_2026-10-14_DATASETS_EXTENDED.md).
+- [sr_mixed: summary](../runs/sr_mixed/sr_evaluation/summary.json), [chi tiết](../runs/sr_mixed/sr_evaluation/details.csv), [ảnh so sánh](../runs/sr_mixed/sr_evaluation/contact_sheet.png).
+- [sr_mixed_seed237: summary](../runs/sr_mixed_seed237/sr_evaluation/summary.json), [chi tiết](../runs/sr_mixed_seed237/sr_evaluation/details.csv), [ảnh so sánh](../runs/sr_mixed_seed237/sr_evaluation/contact_sheet.png).
+- [sr_joint_mixed: summary](../runs/sr_joint_mixed/sr_evaluation/summary.json), [chi tiết](../runs/sr_joint_mixed/sr_evaluation/details.csv), [ảnh so sánh](../runs/sr_joint_mixed/sr_evaluation/contact_sheet.png).
 
 
 # Kết quả pilot công tơ cơ
@@ -923,7 +923,7 @@ Các MAE của OCR chỉ tính trên chuỗi có độ dài hợp lệ; exact ac
 - `runs/pilot/evaluation/summary.json`: nhóm metric, AURC và latency trên máy này.
 - `runs/pilot/evaluation/risk_coverage.png`: risk–coverage.
 - `runs/pilot/evaluation/contact_sheet.png`: ảnh rõ/nhiễu/phục hồi.
-- `docs/DATASETS.md`: nguồn và giới hạn dataset.
+- `docs/0_2026-10-13_DATASETS.md`: nguồn và giới hạn dataset.
 
 ## Kiểm tra thực thi
 

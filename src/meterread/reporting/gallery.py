@@ -7,9 +7,9 @@ from PIL import Image
 from meterread.paths import PROJECT_ROOT
 
 
-def gallery_path(line):
+def gallery_path(line, base_dir=PROJECT_ROOT):
     match = re.fullmatch(r'<!-- gallery: ([^>]+) -->', line.strip())
-    return PROJECT_ROOT / match[1].strip() if match else None
+    return Path(base_dir) / match[1].strip() if match else None
 
 
 def load_gallery(path):

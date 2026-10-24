@@ -115,13 +115,13 @@ def main(argv=None):
               'Generated ledgers: `runs/learned_history_gate/data/{train,validation,test,ood}.jsonl`; frozen OCR evidence: matching `.npz` files. Seeds, hashes and split provenance: `data/manifest.json`.', '',
               f'Observed monthly ledger table: `runs/learned_history_gate/data/ledger_months.csv`, {ledger_count:,} rows, with no current truth or scenario labels. Missing readings remain blank.', '',
               'Selected model: `runs/learned_history_gate/gate.pt`; raw predictions and summaries: `test_details.csv`, `ood_details.csv`, `test_summary.json`, `ood_summary.json`.']
-    Path('RESULTS_LEARNED_GATE.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+    Path('reports/2026-10-15_RESULTS_LEARNED_GATE.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
     Path('artifacts/history_gate_intervals.json').write_text(json.dumps(intervals, indent=2))
     full = '# Full project results\n\nEach section uses its own documented evaluation protocol.\n\n'
-    for name in ('RESULTS_LEARNED_GATE_CONFIRMED.md','RESULTS_LEARNED_GATE_V2.md','RESULTS_LEARNED_GATE.md', 'RESULTS_BASELINES.md', 'RESULTS_SR.md', 'RESULTS.md'):
+    for name in ('reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md','reports/2026-10-15_RESULTS_LEARNED_GATE_V2.md','reports/2026-10-15_RESULTS_LEARNED_GATE.md', 'reports/2026-10-15_RESULTS_BASELINES.md', 'reports/2026-10-14_RESULTS_SR.md', 'reports/2026-10-14_RESULTS.md'):
         if Path(name).exists():full += Path(name).read_text(encoding='utf-8')+'\n\n'
-    Path('FULL_RESULTS.md').write_text(full, encoding='utf-8')
-    print('Wrote RESULTS_LEARNED_GATE.md and refreshed FULL_RESULTS.md')
+    Path('reports/2026-10-14_FULL_RESULTS.md').write_text(full, encoding='utf-8')
+    print('Wrote reports/2026-10-15_RESULTS_LEARNED_GATE.md and refreshed reports/2026-10-14_FULL_RESULTS.md')
 
 
 if __name__ == '__main__': main()

@@ -30,8 +30,8 @@ def inline(paragraph, text):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source',default='REPORT_GUI_THAY.md')
-    parser.add_argument('--output',default='REPORT_GUI_THAY.docx')
+    parser.add_argument('--source',default='reports/2026-10-17_REPORT_GUI_THAY.md')
+    parser.add_argument('--output',default='reports/2026-10-17_REPORT_GUI_THAY.docx')
     parser.add_argument('--pdf',action='store_true')
     args=parser.parse_args(argv)
     doc = Document(); section = doc.sections[0]
@@ -45,7 +45,9 @@ def main(argv=None):
         doc.styles[name].font.color.rgb = RGBColor.from_string('173F59')
         doc.styles[name].paragraph_format.space_before = Pt(8)
         doc.styles[name].paragraph_format.space_after = Pt(4)
-    lines = (ROOT/args.source).read_text(encoding='utf-8').splitlines(); i = 0
+    source_path = ROOT / args.source
+    source_dir = source_path.parent
+    lines = source_path.read_text(encoding='utf-8').splitlines(); i = 0
     report_title = next((line[2:].strip() for line in lines if line.startswith('# ')), 'Báo cáo thực nghiệm')
     explicit_breaks=any('<!-- pagebreak -->' in line for line in lines)
     if explicit_breaks:
@@ -55,8 +57,8 @@ def main(argv=None):
     while i < len(lines):
         line = lines[i].strip(); i += 1
         if not line: continue
-        if gallery_path(line):
-            add_word_gallery(doc, gallery_path(line))
+        if gallery_path(line, source_dir):
+            add_word_gallery(doc, gallery_path(line, source_dir))
             continue
         if line.startswith('<!--') and line!='<!-- pagebreak -->':continue
         if line=='<!-- pagebreak -->':
@@ -66,7 +68,7 @@ def main(argv=None):
             if not match:raise ValueError('Malformed report figure')
             p=doc.add_paragraph();p.paragraph_format.space_after=Pt(2)
             p.paragraph_format.keep_with_next=True
-            p.add_run().add_picture(str(ROOT/match[2]),width=Cm(17.6))
+            p.add_run().add_picture(str(source_dir/match[2]),width=Cm(17.6))
             caption=doc.add_paragraph(match[1]);caption.paragraph_format.space_after=Pt(5)
             for run in caption.runs:run.font.size=Pt(9);run.font.italic=True
         elif line.startswith('# '):
@@ -111,7 +113,7 @@ def main(argv=None):
     doc.core_properties.subject = 'Báo cáo thực nghiệm'
     doc.save(ROOT/args.output)
     print('Saved',args.output)
-    if args.pdf:export_pdf(lines,(ROOT/args.output).with_suffix('.pdf'))
+    if args.pdf:export_pdf(lines,(ROOT/args.output).with_suffix('.pdf'),source_dir)
 
 
 def pdf_inline(text):
@@ -121,7 +123,7 @@ def pdf_inline(text):
     return re.sub(r'\[([^]]+)\]\(([^)]+)\)',r'<link href="\2" color="#245A81">\1</link>',text)
 
 
-def export_pdf(lines,path):
+def export_pdf(lines,path,source_dir=ROOT):
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
@@ -143,13 +145,13 @@ def export_pdf(lines,path):
     while i<len(lines):
         line=lines[i].strip();i+=1
         if not line:continue
-        if gallery_path(line):
-            story.extend(pdf_gallery(gallery_path(line), normal, caption))
+        if gallery_path(line, source_dir):
+            story.extend(pdf_gallery(gallery_path(line, source_dir), normal, caption))
             continue
         if line.startswith('<!--') and line!='<!-- pagebreak -->':continue
         if line=='<!-- pagebreak -->':story.append(PageBreak())
         elif line.startswith('!['):
-            match=re.fullmatch(r'!\[([^]]*)\]\(([^)]+)\)',line);image_path=ROOT/match[2]
+            match=re.fullmatch(r'!\[([^]]*)\]\(([^)]+)\)',line);image_path=source_dir/match[2]
             w,h=PILImage.open(image_path).size
             story.append(KeepTogether([Image(str(image_path),width=width,height=width*h/w),Spacer(1,3),Paragraph(pdf_inline(match[1]),caption)]))
         elif line.startswith('# '):story.append(Paragraph(pdf_inline(line[2:]),title))

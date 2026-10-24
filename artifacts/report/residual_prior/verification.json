@@ -192,8 +192,8 @@
   },
   "teacher_new_results_table_matches_checked_counts": true,
   "artifact_sha256": {
-    "RESULTS_RESIDUAL_PRIOR.md": "73715bc635c3c4cbfe1b890d7d3c25a40f5a6108753e611c4726238b37eca704",
-    "PIPELINE_RESIDUAL_PRIOR.drawio": "08c4146953ab228d457be8e7f75151625594232303ea889ad0543832bc011781",
+    "reports/2026-10-21_RESULTS_RESIDUAL_PRIOR.md": "126ecb43922989348a4187ce2aa3b6b56bde2aaeb5916bd2bcf20ed65c4b73c4",
+    "reports/2026-10-21_PIPELINE_RESIDUAL_PRIOR.drawio": "08c4146953ab228d457be8e7f75151625594232303ea889ad0543832bc011781",
     "artifacts\\report\\residual_prior\\examples.json": "1e8eb5f9bfe0c1980d855b2f206e09e5b956d001ee9a5a4e7be6da2f22d429c4",
     "artifacts\\report\\residual_prior\\architecture.png": "8cc2a0ffd6e3b4a7ddcd981c310c14a2fbb0902800976675f199a82d3db97be5"
   }

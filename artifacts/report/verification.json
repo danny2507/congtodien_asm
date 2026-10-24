@@ -1,6 +1,6 @@
 {
-  "pdf": "REPORT_GUI_THAY_ATTACK_ANH_THAT.pdf",
-  "docx": "REPORT_GUI_THAY_ATTACK_ANH_THAT.docx",
+  "pdf": "reports/2026-10-17_REPORT_GUI_THAY_ATTACK_ANH_THAT.pdf",
+  "docx": "reports/2026-10-17_REPORT_GUI_THAY_ATTACK_ANH_THAT.docx",
   "pages": 7,
   "embedded_images": 7,
   "tables": 5,
@@ -9,10 +9,10 @@
   "real_attack_cases": 4838,
   "predictions": 44368,
   "sha256": {
-    "REPORT_GUI_THAY_ATTACK_ANH_THAT.pdf": "852106d919ac6052a54d13102b965688def7195e7ea70db0d3db8a8f347664c2",
-    "REPORT_GUI_THAY_ATTACK_ANH_THAT.docx": "114749ca19afe6b72123768d9cf8e0e9083a8d1abd115fd69228ed7d66313fa4",
-    "REPORT_GUI_THAY_MINH_HOA.md": "f7ba9c4a96ba9c122bae7f4b0432a171ec704b862a5574e79bef910f9b63af10",
-    "PIPELINE_CONGTODIEN.drawio": "97269685e731c2cffaf89a6ae8125cde2297404ac9274e764c8ff753d8cdb77d"
+    "reports/2026-10-17_REPORT_GUI_THAY_ATTACK_ANH_THAT.pdf": "852106d919ac6052a54d13102b965688def7195e7ea70db0d3db8a8f347664c2",
+    "reports/2026-10-17_REPORT_GUI_THAY_ATTACK_ANH_THAT.docx": "114749ca19afe6b72123768d9cf8e0e9083a8d1abd115fd69228ed7d66313fa4",
+    "reports/2026-10-17_REPORT_GUI_THAY_MINH_HOA.md": "ef76092329e3e97db1ed304d6c798e6b9528d3043f9cb63fa69dc8e7142ab67f",
+    "reports/2026-10-17_PIPELINE_CONGTODIEN.drawio": "97269685e731c2cffaf89a6ae8125cde2297404ac9274e764c8ff753d8cdb77d"
   },
   "comments_hidden": true
 }

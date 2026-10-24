@@ -175,7 +175,7 @@ def results(result):
 
 **118 ảnh chụp thật:** 96 yamaton và 22 Quanhui. Mỗi crop được áp dụng 7 phép riêng và 1 tổ hợp ở L1–L5, cộng L0 gốc: **4.838 trường hợp** (3.936 yamaton, 902 Quanhui). Attack chạy ở kích thước crop nguồn, sau đó resize/pad về LR 24×96. Kích thước blur và vật che tỷ lệ với chiều cao crop; thứ tự phép giữ như mục 3. Nhãn giữ nguyên 6 số yamaton và 5 số Quanhui, gồm cả số 0 đầu.
 
-![Hình 6. Attack trên cùng crop chụp thật của từng bộ: L0, L3 và L5 cho từng phép; hai hàng cuối là đầu vào LR phối hợp L0–L5. Đây là các file PNG thực tế dùng trong đánh giá.](artifacts/report/real_attacks_by_type.png)
+![Hình 6. Attack trên cùng crop chụp thật của từng bộ: L0, L3 và L5 cho từng phép; hai hàng cuối là đầu vào LR phối hợp L0–L5. Đây là các file PNG thực tế dùng trong đánh giá.](../artifacts/report/real_attacks_by_type.png)
 
 Mỗi baseline nhận cùng ảnh. Các model và temperature từ validation cũ được giữ cố định. Tổ hợp attack được chạy thêm 5 frame mô phỏng từ cùng crop; mỗi nguồn vẫn có một ảnh chụp gốc. Đợt này đánh giá nhánh ảnh, không ghép history.
 
@@ -187,16 +187,16 @@ Mỗi baseline nhận cùng ảnh. Các model và temperature từ validation c�
 
 '''+ '\n'.join(table)+'''
 
-![Hình 7. Exact match theo L0–L5 khi phối hợp attack; đường đứt dùng 5 frame mô phỏng.](artifacts/report/real_attacks_results.png)
+![Hình 7. Exact match theo L0–L5 khi phối hợp attack; đường đứt dùng 5 frame mô phỏng.](../artifacts/report/real_attacks_results.png)
 
 '''+ ' '.join(summary_text)+ '\n\n**Gộp 5 frame với Joint SR–OCR không GAN**, trung bình tổ hợp L0–L5: '+ '; '.join(combo)+'.\n\nĐợt chạy gồm **44.368 dự đoán**. Toàn bộ 944 dự đoán L0 của 8 baseline khớp lượt test ảnh gốc trước đó. File kết quả: runs/real_attacks/details.csv; summary.json; verification.json. Seed, kế hoạch attack, đường dẫn ảnh và checksum lưu trong data/processed/real_attacks/manifest.jsonl.\n<!-- real-attacks:end -->\n'
-    report=ROOT/'REPORT_GUI_THAY_MINH_HOA.md';content=report.read_text(encoding='utf-8')
+    report=ROOT/'reports/2026-10-17_REPORT_GUI_THAY_MINH_HOA.md';content=report.read_text(encoding='utf-8')
     if '<!-- real-attacks:start -->' in content:content=content.split('<!-- real-attacks:start -->')[0].rstrip()+'\n\n'
     content=content.replace('Dùng test OCR một frame.','Test L0 và attack L1–L5; xem mục 6–7.')
     content=content.replace('Test ảnh chụp thật dùng crop nguồn và resize về LR; mỗi ảnh chạy một frame.','Test ảnh chụp thật gồm L0 gốc và attack trực tiếp crop nguồn trước resize; đánh giá 1 frame và burst 5 frame mô phỏng cho attack phối hợp (mục 6–7).')
     content=content.replace('**Ảnh thật:** trên yamaton','**Ảnh thật gốc, chưa thêm attack (L0):** trên yamaton')
     report.write_text(content.rstrip()+'\n\n'+appendix,encoding='utf-8')
-    (RUN/'RESULTS.md').write_text('# Attack on real counter photos\n\n'+appendix.replace('(artifacts/report/','(../../artifacts/report/'),encoding='utf-8')
+    (RUN/'RESULTS.md').write_text('# Attack on real counter photos\n\n'+appendix.replace('(../artifacts/report/','(../../artifacts/report/'),encoding='utf-8')
     print('Updated real-photo figures, result charts, verification and teacher report.')
 
 

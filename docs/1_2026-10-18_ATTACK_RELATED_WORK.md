@@ -42,4 +42,4 @@ Phép glare hiện tại là mô phỏng hotspot trên crop công tơ. Cơ chế
 
 [8] Goutam Bhat, Martin Danelljan, Luc Van Gool and Radu Timofte. [Deep Burst Super-Resolution](https://openaccess.thecvf.com/content/CVPR2021/html/Bhat_Deep_Burst_Super-Resolution_CVPR_2021_paper.html). CVPR, 2021, pp. 9209–9218.
 
-BibTeX: [references.bib](references.bib). Hướng thử nghiệm tiếp theo: [NEXT_EXPERIMENTS.md](NEXT_EXPERIMENTS.md).
+BibTeX: [1_2026-10-18_references.bib](1_2026-10-18_references.bib). Hướng thử nghiệm tiếp theo: [1_2026-10-18_NEXT_EXPERIMENTS.md](1_2026-10-18_NEXT_EXPERIMENTS.md).

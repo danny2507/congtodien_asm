@@ -78,14 +78,14 @@ Train **768 dãy** (512 ghép glyph chụp thật + 256 render), validation 192 
 
 '''+ '\n'.join(t1)+'''
 
-![Hình 9. Cùng LR ở phối hợp L3: pretrained, fine-tune L1 và fine-tune có OCR. Chọn cố định ảnh đầu của mỗi bộ; dòng OCR là dự đoán 1 frame.](artifacts/report/realesrgan_finetune_examples.png)
+![Hình 9. Cùng LR ở phối hợp L3: pretrained, fine-tune L1 và fine-tune có OCR. Chọn cố định ảnh đầu của mỗi bộ; dòng OCR là dự đoán 1 frame.](../artifacts/report/realesrgan_finetune_examples.png)
 
 **Cộng history:** giữ nguyên 2.832 history và gate; đánh giá trên phối hợp L0–L5. Ba SR được calibration trên cùng 192 validation. Bảng dưới dùng 5 frame mô phỏng; ảnh = không history, gate = learned soft gate.
 
 '''+ '\n'.join(t2)+ '\n\n'+ '; '.join(description)+'. Kết quả đầy đủ gồm 16.638 dự đoán nhánh ảnh và 509.760 dự đoán với history, lưu tại runs/realesrgan_finetune/. Fine-tune là ablation thích nghi SR; phần fusion/gate học mức ảnh hưởng của history là phương pháp đề xuất.\n<!-- fine-tune:end -->\n'
-    source=ROOT/'REPORT_GUI_THAY_HISTORY_ANH_THAT.md'
-    (ROOT/'REPORT_GUI_THAY_FINETUNE.md').write_text(source.read_text(encoding='utf-8').rstrip()+'\n\n'+appendix,encoding='utf-8')
-    detailed=['# Real-ESRGAN fine-tuning ablation','',appendix.replace('(artifacts/report/','(../../artifacts/report/'),'',
+    source=ROOT/'reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.md'
+    (ROOT/'reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.md').write_text(source.read_text(encoding='utf-8').rstrip()+'\n\n'+appendix,encoding='utf-8')
+    detailed=['# Real-ESRGAN fine-tuning ablation','',appendix.replace('(../artifacts/report/','(../../artifacts/report/'),'',
               '## Held-out glyph/render test','', '| Model | Exact |','|---|---:|']
     derived=json.loads((EVAL/'derived_test_summary.json').read_text())
     for r in derived['summary']:detailed.append(f'| {r["method"]} | {pct(r["exact_accuracy"])} |')
@@ -99,7 +99,7 @@ Train **768 dãy** (512 ghép glyph chụp thật + 256 render), validation 192 
     (RUN/'RESULTS.md').write_text('\n'.join(detailed),encoding='utf-8')
     audit={'real_image_cases':4838,'image_predictions':16638,'history_predictions':509760,
            'train_cases':768,'validation_cases':192,'test_photos_used_for_fitting':False,
-           'pretrained_prediction_regression_count':5546,'md_sha256':sha(ROOT/'REPORT_GUI_THAY_FINETUNE.md')}
+           'pretrained_prediction_regression_count':5546,'md_sha256':sha(ROOT/'reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.md')}
     (OUT/'realesrgan_finetune_verification.json').write_text(json.dumps(audit,indent=2))
     print('Updated fine-tuning ablation report and actual SR image comparisons.')
 

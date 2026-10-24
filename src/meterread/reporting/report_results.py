@@ -18,7 +18,7 @@ def number(value):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, default=Path('runs/pilot'))
-    parser.add_argument('--output', type=Path, default=Path('RESULTS.md'))
+    parser.add_argument('--output', type=Path, default=Path('reports/2026-10-14_RESULTS.md'))
     args = parser.parse_args(argv)
     run = args.run
     summary = json.loads((run / 'evaluation/summary.json').read_text(encoding='utf8'))
@@ -131,7 +131,7 @@ def main(argv=None):
               f'- `{run.as_posix()}/evaluation/summary.json`: nhóm metric, AURC và latency trên máy này.',
               f'- `{run.as_posix()}/evaluation/risk_coverage.png`: risk–coverage.',
               f'- `{run.as_posix()}/evaluation/contact_sheet.png`: ảnh rõ/nhiễu/phục hồi.',
-              '- `docs/DATASETS.md`: nguồn và giới hạn dataset.', '']
+              '- `docs/0_2026-10-13_DATASETS.md`: nguồn và giới hạn dataset.', '']
     verification_path = Path('artifacts/verification.json')
     if verification_path.exists():
         verification = json.loads(verification_path.read_text(encoding='utf8'))

@@ -104,16 +104,16 @@ def main(argv=None):
               '.venv/Scripts/python.exe -m meterread.evaluation.sr_history',
               '.venv/Scripts/python.exe -m meterread.reporting.report_additional_baselines', '```', '',
               'Raw predictions, calibration, hashes and JSON summaries: `runs/additional_baselines/` and `runs/sr_history_baselines/`.']
-    Path('RESULTS_BASELINES.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    Path('reports/2026-10-15_RESULTS_BASELINES.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     full = '# Full project results\n\nCompleted local experiments; see each section for its evaluation protocol.\n\n'
     full += 'Image experiments score complete 5/6-wheel labels; history experiments score five integer kWh wheels. Percentages across different protocols are not directly comparable.\n\n'
-    for newer in ('RESULTS_LEARNED_GATE_CONFIRMED.md','RESULTS_LEARNED_GATE_V2.md','RESULTS_LEARNED_GATE.md'):
+    for newer in ('reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md','reports/2026-10-15_RESULTS_LEARNED_GATE_V2.md','reports/2026-10-15_RESULTS_LEARNED_GATE.md'):
         if Path(newer).exists():full += Path(newer).read_text(encoding='utf-8')+'\n\n'
-    full += Path('RESULTS_BASELINES.md').read_text(encoding='utf-8') + '\n\n'
-    full += Path('RESULTS_SR.md').read_text(encoding='utf-8') + '\n\n'
-    full += Path('RESULTS.md').read_text(encoding='utf-8')
-    Path('FULL_RESULTS.md').write_text(full, encoding='utf-8')
-    print('Wrote RESULTS_BASELINES.md and artifacts/additional_baseline_intervals.json')
+    full += Path('reports/2026-10-15_RESULTS_BASELINES.md').read_text(encoding='utf-8') + '\n\n'
+    full += Path('reports/2026-10-14_RESULTS_SR.md').read_text(encoding='utf-8') + '\n\n'
+    full += Path('reports/2026-10-14_RESULTS.md').read_text(encoding='utf-8')
+    Path('reports/2026-10-14_FULL_RESULTS.md').write_text(full, encoding='utf-8')
+    print('Wrote reports/2026-10-15_RESULTS_BASELINES.md and artifacts/additional_baseline_intervals.json')
 
 
 if __name__ == '__main__': main()

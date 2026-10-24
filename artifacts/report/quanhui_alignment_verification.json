@@ -4,10 +4,10 @@
   "old_predictions_identical": 1320,
   "geometry_frozen_before_inference": true,
   "manual_geometry": true,
-  "md_sha256": "b66ba15e30387610fdfb5da717e8bc0c4601f2302b41f1d4ec5536a69346ab32",
+  "md_sha256": "e34a1218f1ef929c27a58d156572874ba2b9fe96f3b8fed10c754434917e5af5",
   "summary_sha256": "a15a086d2b1f251255f843782cfe361ac585351d6b754e53810f667b4d7db31b",
-  "pdf": "REPORT_GUI_THAY_ALIGNMENT.pdf",
-  "docx": "REPORT_GUI_THAY_ALIGNMENT.docx",
+  "pdf": "reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.pdf",
+  "docx": "reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.docx",
   "pages": 10,
   "embedded_images": 10,
   "tables": 10,
@@ -16,9 +16,9 @@
   "model_hashes_unchanged": true,
   "annotation_hash_unchanged": true,
   "sha256": {
-    "REPORT_GUI_THAY_ALIGNMENT.pdf": "092ebcb3abe7305812e7f5685d24ba10660bbaabe4dcff63f2b5bd490cdf3fc6",
-    "REPORT_GUI_THAY_ALIGNMENT.docx": "d263a7a0483608d777122030bf3d76a03496d29f1f295f6e11157e1719d11bfa",
-    "REPORT_GUI_THAY_ALIGNMENT.md": "b66ba15e30387610fdfb5da717e8bc0c4601f2302b41f1d4ec5536a69346ab32",
+    "reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.pdf": "092ebcb3abe7305812e7f5685d24ba10660bbaabe4dcff63f2b5bd490cdf3fc6",
+    "reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.docx": "d263a7a0483608d777122030bf3d76a03496d29f1f295f6e11157e1719d11bfa",
+    "reports/2026-10-17_REPORT_GUI_THAY_ALIGNMENT.md": "e34a1218f1ef929c27a58d156572874ba2b9fe96f3b8fed10c754434917e5af5",
     "data/metadata/quanhui_alignment.json": "4e1ecfa33056ebbacdd0ceb45919257fd507541cca2e958be5a292ec129b710d",
     "runs/quanhui_alignment/summary.json": "a15a086d2b1f251255f843782cfe361ac585351d6b754e53810f667b4d7db31b"
   }

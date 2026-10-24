@@ -6,7 +6,7 @@
 
 Nhận dạng chỉ số công tơ cơ từ ảnh độ phân giải thấp, mờ, thiếu sáng, lóa hoặc che khuất. Đầu vào là vùng dãy số đã crop. Lịch sử ghi số hỗ trợ OCR thông qua một trọng số học được, thay đổi theo độ phù hợp giữa ảnh và history.
 
-![Hình 1. Pipeline suy luận, vẽ bằng draw.io; đường nét đứt biểu diễn đầu vào đặc trưng cho gate.](artifacts/report/pipeline.png)
+![Hình 1. Pipeline suy luận, vẽ bằng draw.io; đường nét đứt biểu diễn đầu vào đặc trưng cho gate.](../artifacts/report/pipeline.png)
 
 **Nhánh ảnh:** RRDB SR không GAN tăng kích thước 24×96 lên 48×192; CNN–BiLSTM nhận dạng từng bánh số; tổng logit của 5 frame được hiệu chỉnh bằng temperature. SR–OCR được huấn luyện cùng nhau với EMA teacher.
 
@@ -16,13 +16,13 @@ Nhận dạng chỉ số công tơ cơ từ ảnh độ phân giải thấp, m�
 
 Thiếu history thì g = 0. Khi ảnh và prior ít đồng thuận, ảnh hưởng thực tế của history giảm qua cả gate và thành phần ngoại lệ của prior. Kết quả là chỉ số MAP cùng confidence. Trong thí nghiệm gate, SR và OCR được giữ cố định.
 
-Nguồn sơ đồ chỉnh sửa được: **PIPELINE_CONGTODIEN.drawio**, gồm trang pipeline suy luận và trang tạo ảnh suy giảm.
+Nguồn sơ đồ chỉnh sửa được: **reports/2026-10-17_PIPELINE_CONGTODIEN.drawio**, gồm trang pipeline suy luận và trang tạo ảnh suy giảm.
 
 <!-- pagebreak -->
 
 ## 2. Dữ liệu: ảnh gốc, crop và dữ liệu tạo thêm
 
-![Hình 2. Mẫu của từng nguồn. GT là chuỗi nhãn; roll là mức chuyển bánh số. Glyph chụp thật được ghép thành dãy; ảnh yamaton và Quanhui được crop từ nguồn.](artifacts/report/datasets.png)
+![Hình 2. Mẫu của từng nguồn. GT là chuỗi nhãn; roll là mức chuyển bánh số. Glyph chụp thật được ghép thành dãy; ảnh yamaton và Quanhui được crop từ nguồn.](../artifacts/report/datasets.png)
 
 | Nguồn | Quy mô và cách sử dụng |
 |---|---|
@@ -39,7 +39,7 @@ Nguồn sơ đồ chỉnh sửa được: **PIPELINE_CONGTODIEN.drawio**, gồm 
 
 Attack trong báo cáo là chuỗi suy giảm mô phỏng quá trình chụp bằng camera. Mỗi ảnh chọn một tập phép, áp dụng đúng thứ tự: phối cảnh → lóa/bụi → blur → thiếu sáng → camera/JPEG → căn lại phối cảnh → downsample ×2.
 
-![Hình 3. Tách riêng 7 phép attack trên cùng ảnh GT 124578: sạch, L1, L3 và L5. Ảnh ở đây là 48×192 trước downsample; tham số lấy trực tiếp từ code thí nghiệm.](artifacts/report/attacks_by_type.png)
+![Hình 3. Tách riêng 7 phép attack trên cùng ảnh GT 124578: sạch, L1, L3 và L5. Ảnh ở đây là 48×192 trước downsample; tham số lấy trực tiếp từ code thí nghiệm.](../artifacts/report/attacks_by_type.png)
 
 | Phép suy giảm | Cách thực hiện và tham số chính ở ảnh cao 48 px |
 |---|---|
@@ -57,11 +57,11 @@ L0 giữ ảnh sạch; L1–L5 tăng cường độ tham số. Tập phép đư�
 
 ## 4. Từ ảnh sạch đến LR và burst 5 frame
 
-![Hình 4. Trên: cùng ảnh qua L0–L5 sau downsample. Giữa: 5 frame cùng một chỉ số ở L4. Dưới: ảnh sạch, ảnh sau attack và ảnh LR đầu vào. Các ô được phóng lớn để nhìn pixel.](artifacts/report/levels_burst.png)
+![Hình 4. Trên: cùng ảnh qua L0–L5 sau downsample. Giữa: 5 frame cùng một chỉ số ở L4. Dưới: ảnh sạch, ảnh sau attack và ảnh LR đầu vào. Các ô được phóng lớn để nhìn pixel.](../artifacts/report/levels_burst.png)
 
 Các frame dùng chung ảnh, nhãn và seed của lóa/bụi/hình học. Blur, noise và JPEG thay đổi theo frame; phối cảnh có thêm rung nhỏ. Gộp logit giúp tận dụng chữ số rõ ở các frame khác nhau.
 
-![Hình 5. Quy trình áp dụng trên hai nguồn train: render và glyph ghép. Bicubic là phép nội suy đối chứng; SR học phục hồi từ cùng LR.](artifacts/report/source_processing.png)
+![Hình 5. Quy trình áp dụng trên hai nguồn train: render và glyph ghép. Bicubic là phép nội suy đối chứng; SR học phục hồi từ cùng LR.](../artifacts/report/source_processing.png)
 
 Ảnh render/glyph dùng attack rồi downsample để tạo cặp HR–LR. Test ảnh chụp thật gồm L0 gốc và attack trực tiếp crop nguồn trước resize; đánh giá 1 frame và burst 5 frame mô phỏng cho attack phối hợp (mục 6–7). Mỗi baseline nhận cùng đầu vào tương ứng.
 
@@ -110,7 +110,7 @@ Nguồn ảnh: [dbortnik/digitsDataset](https://github.com/dbortnik/digitsDatase
 
 **118 ảnh chụp thật:** 96 yamaton và 22 Quanhui. Mỗi crop được áp dụng 7 phép riêng và 1 tổ hợp ở L1–L5, cộng L0 gốc: **4.838 trường hợp** (3.936 yamaton, 902 Quanhui). Attack chạy ở kích thước crop nguồn, sau đó resize/pad về LR 24×96. Kích thước blur và vật che tỷ lệ với chiều cao crop; thứ tự phép giữ như mục 3. Nhãn giữ nguyên 6 số yamaton và 5 số Quanhui, gồm cả số 0 đầu.
 
-![Hình 6. Attack trên cùng crop chụp thật của từng bộ: L0, L3 và L5 cho từng phép; hai hàng cuối là đầu vào LR phối hợp L0–L5. Đây là các file PNG thực tế dùng trong đánh giá.](artifacts/report/real_attacks_by_type.png)
+![Hình 6. Attack trên cùng crop chụp thật của từng bộ: L0, L3 và L5 cho từng phép; hai hàng cuối là đầu vào LR phối hợp L0–L5. Đây là các file PNG thực tế dùng trong đánh giá.](../artifacts/report/real_attacks_by_type.png)
 
 Mỗi baseline nhận cùng ảnh. Các model và temperature từ validation cũ được giữ cố định. Tổ hợp attack được chạy thêm 5 frame mô phỏng từ cùng crop; mỗi nguồn vẫn có một ảnh chụp gốc. Mục 6–7 đánh giá riêng nhánh ảnh; history trên cùng nguồn ảnh được bổ sung ở mục 8.
 
@@ -131,7 +131,7 @@ Mỗi baseline nhận cùng ảnh. Các model và temperature từ validation c�
 | Joint SR–OCR, không GAN | 21,88% | 9,09% | 16,22% | 4,66% |
 | Joint SR–OCR, có GAN | 37,50% | 9,09% | 27,27% | 4,77% |
 
-![Hình 7. Exact match theo L0–L5 khi phối hợp attack; đường đứt dùng 5 frame mô phỏng.](artifacts/report/real_attacks_results.png)
+![Hình 7. Exact match theo L0–L5 khi phối hợp attack; đường đứt dùng 5 frame mô phỏng.](../artifacts/report/real_attacks_results.png)
 
 yamaton: **Real-ESRGAN + OCR** cao nhất trên trung bình 8 kiểu attack × L1–L5, đạt **50,60%**. quanhui: **CLAHE + OCR** cao nhất trên trung bình 8 kiểu attack × L1–L5, đạt **6,02%**.
 
@@ -159,7 +159,7 @@ Giữ nguyên gate CatBoost, rule và calibration validation cũ; không train/t
 | Soft rule tune cũ | 28,43% | 7,48% | 50,35% | 11,77% |
 | Learned soft gate | 33,85% | 11,02% | 51,69% | 16,60% |
 
-![Hình 8. Hai history mô phỏng cho cùng ảnh thật: đối chiếu OCR, rule và learned gate. g là trọng số gate; trọng số history thực tế còn phụ thuộc mức khớp ảnh–prior.](artifacts/report/real_history_examples.png)
+![Hình 8. Hai history mô phỏng cho cùng ảnh thật: đối chiếu OCR, rule và learned gate. g là trọng số gate; trọng số history thực tế còn phụ thuộc mức khớp ảnh–prior.](../artifacts/report/real_history_examples.png)
 
 Joint SR–OCR / yamaton: learned tăng 5,42 điểm % so với rule tune cũ; Joint SR–OCR / quanhui: learned tăng 3,54 điểm % so với rule tune cũ; Real-ESRGAN / yamaton: learned tăng 1,34 điểm % so với rule tune cũ; Real-ESRGAN / quanhui: learned tăng 4,83 điểm % so với rule tune cũ.
 
@@ -183,7 +183,7 @@ Train **768 dãy** (512 ghép glyph chụp thật + 256 render), validation 192 
 | Fine-tune L1 | 69,79% | 4,55% | 51,88% | 4,89% |
 | Fine-tune L1 + OCR | 68,75% | 4,55% | 51,48% | 4,89% |
 
-![Hình 9. Cùng LR ở phối hợp L3: pretrained, fine-tune L1 và fine-tune có OCR. Chọn cố định ảnh đầu của mỗi bộ; dòng OCR là dự đoán 1 frame.](artifacts/report/realesrgan_finetune_examples.png)
+![Hình 9. Cùng LR ở phối hợp L3: pretrained, fine-tune L1 và fine-tune có OCR. Chọn cố định ảnh đầu của mỗi bộ; dòng OCR là dự đoán 1 frame.](../artifacts/report/realesrgan_finetune_examples.png)
 
 **Cộng history:** giữ nguyên 2.832 history và gate; đánh giá trên phối hợp L0–L5. Ba SR được calibration trên cùng 192 validation. Bảng dưới dùng 5 frame mô phỏng; ảnh = không history, gate = learned soft gate.
 
@@ -214,7 +214,7 @@ Giữ nguyên **22 ảnh, nhãn, OCR và SR**; không train hay tune temperature
 | Căn 5 bánh + ảnh xám | 1/22 | 3/22 | 3/22 | 1/22 |
 | Căn 5 bánh + OCR 5 slot | 1/22 | 4/22 | 3/22 | 1/22 |
 
-![Hình 10. Cùng ảnh nguồn và model Real-ESRGAN, thay crop/alignment; nhãn và dự đoán 1 frame hiển thị bên dưới.](artifacts/report/quanhui_alignment_examples.png)
+![Hình 10. Cùng ảnh nguồn và model Real-ESRGAN, thay crop/alignment; nhãn và dự đoán 1 frame hiển thị bên dưới.](../artifacts/report/quanhui_alignment_examples.png)
 
 **Real-ESRGAN / L0:** Crop cũ: **58,18%** từng số, số đầu sai **17/22**; Căn thẳng cả dãy: **58,18%** từng số, số đầu sai **14/22**; Căn riêng 5 bánh: **57,27%** từng số, số đầu sai **14/22**; Căn 5 bánh + OCR 5 slot: **65,45%** từng số, số đầu sai **11/22**.
 
@@ -231,39 +231,3 @@ Giữ nguyên **22 ảnh, nhãn, OCR và SR**; không train hay tune temperature
 
 Đợt chạy gồm **9.504 dự đoán** trên 22 nguồn × 6 mức × 6 biến thể × 6 nhánh × 1/5 frame; 5 frame là burst mô phỏng. Cả 1.320 dự đoán crop cũ của 5 nhánh khớp các lượt trước. Annotation, input PNG, checksum và kết quả từng chữ số: data/metadata/quanhui_alignment.json; runs/quanhui_alignment/.
 <!-- quanhui-alignment:end -->
-
-<!-- history-abstention:start -->
-<!-- pagebreak -->
-
-## 11. Abstain khi history không khớp ảnh
-
-**Hai quyết định riêng:** (1) bỏ history nếu trọng số ảnh hưởng thực tế **w_history < 0,01**, quay về dự đoán/confidence image-only; (2) nếu confidence sau đó **< 0,95**, yêu cầu kiểm tra/chụp lại. Ngưỡng cố định, không fit lại model hay chọn ngưỡng theo kết quả test.
-
-Đánh giá trên Real-ESRGAN pretrained, 5 frame mô phỏng, phối hợp L0–L5. Nhóm “nhầm/thay” gồm history lấy từ công tơ khác và history trước khi thay công tơ; đối chứng là history sạch. Dùng lại 118 ảnh crop thật và history mô phỏng của mục 9, **chưa áp dụng geometry mới ở mục 10**. Các ca dùng chung ảnh nguồn.
-
-| Phát hiện/bỏ history, pretrained | yamaton | Quanhui |
-|---|---:|---:|
-| Số ca history nhầm/thay đồng hồ | 2304 | 528 |
-| Rule: bỏ history | 80,03% | 60,23% |
-| Learned + fallback: bỏ history | 90,36% | 78,79% |
-| Riêng raw gate g < 1% | 30,16% | 20,27% |
-| History sạch bị bỏ (learned + fallback) | 1,65% | 12,12% |
-| AUROC: nhầm/thay so với sạch | 0,952 | 0,901 |
-| Ảnh đúng bị history sửa sai: luôn dùng | 75 | 0 |
-| Ảnh đúng bị history sửa sai: rule | 7 | 0 |
-| Ảnh đúng bị history sửa sai: learned + abstain | 4 | 0 |
-
-**Phân biệt gate và fallback:** g là đầu ra learned gate, không phải xác suất history sai. Trọng số thực tế w_history = g × 0,98Z / (0,02 × 10^(-n) + 0,98Z), với Z là mức đồng thuận OCR–prior và n là số bánh. History có thể bị vô hiệu hóa do cả g thấp hoặc prior gần như không khớp ảnh; tỷ lệ bỏ history trên đây đo toàn bộ cơ chế.
-
-![Hình 11. Một ảnh đúng bị always-history sửa sai; abstain history giữ lại số từ ảnh. Quyết định chụp lại tiếp tục phụ thuộc confidence của ảnh.](artifacts/report/history_abstention_example.png)
-
-| Quyết định đọc số trên history nhầm/thay | yamaton | Quanhui |
-|---|---:|---:|
-| Yêu cầu kiểm tra/chụp lại | 2304/2304 | 524/528 |
-| Cho qua ngưỡng confidence 95% | 0/2304 | 4/528 |
-| Số đọc sai trong nhóm cho qua | Không có mẫu cho qua | 0/4 |
-
-Ngưỡng confidence 95% cho coverage rất thấp trên ảnh thật; số ca sai được cho qua thấp đi kèm nhiều yêu cầu kiểm tra/chụp lại. “Bỏ history” không đồng nghĩa “không đọc được số”, và history bị bỏ không đảm bảo OCR ảnh đúng.
-
-Kết quả chi tiết có thêm nhánh fine-tune có OCR, từng tình huống, rule/always-history, phân nhóm ảnh nằm ngoài cửa sổ history và độ nhạy ở ngưỡng w = 1%/5%/10%/25%: runs/history_abstention/. Không dùng nhãn scenario hay ground truth trong quyết định abstain.
-<!-- history-abstention:end -->

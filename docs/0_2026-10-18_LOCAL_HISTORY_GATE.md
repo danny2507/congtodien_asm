@@ -65,4 +65,4 @@ print(result.prediction, result.wheel_history_gates)
 
 Pilot chấm năm bánh số nguyên, với slot thứ sáu là bánh thập phân không chấm. Lượt inference đầu tính SR/OCR trên GPU; học head từ cache không cập nhật SR/OCR.
 
-Kết quả và bảng đối chiếu: [RESULTS_LOCAL_HISTORY_GATE.md](../RESULTS_LOCAL_HISTORY_GATE.md). Per-case CSV, checkpoint và manifest nằm tại `runs/local_history_gate_pilot/`.
+Kết quả và bảng đối chiếu: [reports/2026-10-18_RESULTS_LOCAL_HISTORY_GATE.md](../reports/2026-10-18_RESULTS_LOCAL_HISTORY_GATE.md). Per-case CSV, checkpoint và manifest nằm tại `runs/local_history_gate_pilot/`.

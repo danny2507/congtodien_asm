@@ -15,7 +15,7 @@ def pct(x):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='append', required=True, type=Path)
-    parser.add_argument('--output', type=Path, default=Path('RESULTS_SR.md'))
+    parser.add_argument('--output', type=Path, default=Path('reports/2026-10-14_RESULTS_SR.md'))
     args = parser.parse_args(argv)
     bundles = []
     for run in args.run:
@@ -135,8 +135,8 @@ def main(argv=None):
               'Chi tiết trong `artifacts/verification_sr.json`. Các checkpoint được chọn bằng validation, '
               'không chỉnh model hoặc ngưỡng bằng nhãn test sau khi xem bảng kết quả.', '',
               '## File', '',
-              '- [Nghiên cứu pipeline biển số](docs/LICENSE_PLATE_PIPELINES.md).',
-              '- [Nguồn dataset, split và quyền sử dụng](docs/DATASETS_EXTENDED.md).']
+              '- [Nghiên cứu pipeline biển số](docs/1_2026-10-14_LICENSE_PLATE_PIPELINES.md).',
+              '- [Nguồn dataset, split và quyền sử dụng](docs/0_2026-10-14_DATASETS_EXTENDED.md).']
     for run, *_ in bundles:
         rel = run.as_posix()
         lines += [f'- [{run.name}: summary]({rel}/sr_evaluation/summary.json), '

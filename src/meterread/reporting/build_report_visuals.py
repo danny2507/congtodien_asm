@@ -177,7 +177,7 @@ def drawio():
     for k,(a,b) in enumerate(zip(['sensor','isp','rect'],['isp','rect','lr'])):edge(r,f'bot{k}',a,b)
     node(r,'b','<b>Lặp 5 frame cùng ảnh / cùng nhãn</b><br/>Giữ seed của phối cảnh, lóa và bụi; đổi blur, nhiễu và JPEG theo frame.<br/>Mức L0 sạch; L1–L5 tăng cường độ suy giảm. Mỗi mẫu chọn một tập phép biến đổi.',35,490,1200,135,'#e4f3eb','#478366',21)
     edge(r,'lrb','lr','b','exitX=0.5;exitY=1;entryX=0.1;entryY=0;')
-    path=ROOT/'PIPELINE_CONGTODIEN.drawio';ET.ElementTree(mx).write(path,encoding='utf-8',xml_declaration=True)
+    path=ROOT/'reports/2026-10-17_PIPELINE_CONGTODIEN.drawio';ET.ElementTree(mx).write(path,encoding='utf-8',xml_declaration=True)
     META['drawio']={'file':str(path.relative_to(ROOT)),'pages':['Pipeline suy luan','Tao du lieu va attack'],'native_editable_cells':True}
 
 
