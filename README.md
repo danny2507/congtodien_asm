@@ -53,6 +53,28 @@ Luôn ép history vào Real-ESRGAN làm yamaton giảm từ 46,88% xuống 39,33
 
 Kết quả đầy đủ: [SR và multi-frame](reports/2026-10-14_RESULTS_SR.md) · [baseline bổ sung](reports/2026-10-15_RESULTS_BASELINES.md) · [xác nhận learned gate](reports/2026-10-15_RESULTS_LEARNED_GATE_CONFIRMED.md) · [ảnh thật + history](reports/2026-10-17_REPORT_GUI_THAY_HISTORY_ANH_THAT.md) · [fine-tune Real-ESRGAN](reports/2026-10-17_REPORT_GUI_THAY_FINETUNE.md) · [residual prior](reports/2026-10-21_RESULTS_RESIDUAL_PRIOR.md).
 
+### Đọc từ ảnh nguyên khung (bổ sung 09/11/2026)
+
+Thêm bước tự động định vị và nắn thẳng dãy bánh số từ ảnh chụp cả mặt công tơ, train **không cần box gán tay**. Pseudo-box được sinh từ nhãn số đọc bằng cách chọn box mà recognizer đọc đúng số đó với xác suất cao nhất. Sau đó train `StripLocalizer` (ResNet-18 + đầu CenterNet) và thích nghi recognizer sang ảnh thật, kèm một vòng self-training.
+
+| Quanhui, ảnh nguyên khung | Exact |
+|---|---:|
+| Test 487 ảnh: prior box + recognizer glyph/synthetic | 5,3% |
+| Test 487 ảnh: định vị cổ điển MSER + recognizer thích nghi | 1,8% |
+| **Test 487 ảnh: StripLocalizer + recognizer thích nghi (vòng 2)** | **63,4%** |
+| 22 ảnh audit: crop tay, recognizer trước đây | 9,1–13,6% |
+| **22 ảnh audit: tự động từ ảnh nguyên khung** | **81,8%** |
+
+Đối chứng **nhận dạng cổ điển** (CLAHE, Otsu, connected components, HOG, k-NN/SVM/template) trên cùng box: tốt nhất 29,8% exact / 75,4% từng chữ số, so với 63,4% / 91,4% của recognizer deep.
+
+Đọc thử một ảnh:
+
+```powershell
+.venv/Scripts/python.exe examples/read_full_frame.py "data/raw/quanhui_water/images/00424.jpg" --n-digits 5 --save-vis out.png
+```
+
+Chi tiết: [phương pháp](docs/0_2026-11-09_FULL_FRAME_LOCALIZATION.md) · [kết quả (EN)](reports/2026-11-09_RESULTS_LOCALIZATION.md) · chạy lại bằng `scripts/run_localization.ps1 -SecondRound`.
+
 ## Pipeline sử dụng
 
 ```text
