@@ -1,7 +1,7 @@
 # Mechanical Meter Reading from Degraded Images
 
 **Course:** Computer Vision, semester HK261 — Ho Chi Minh City University of Technology (HCMUT)  
-**Team:** Lê Ngọc Hùng Dũng (`<student ID>`), Nguyễn Hồ Khanh (`<student ID>`), Đào Trường Phúc (`<student ID>`)  
+**Team:** Lê Ngọc Hùng Dũng (2452224), Nguyễn Hồ Khanh (2452487), Đào Trường Phúc (2452978)  
 **Code:** <https://github.com/danny2507/congtodien_asm>, branch `feature/full-frame-localization` (Section 9)
 
 ## 1. Introduction
@@ -132,7 +132,7 @@ Reading histories are also simulated. In the room experiments, past consumption 
 Quanhui provides reading labels but no training boxes. A filename specifies the value, not its image coordinates, and the manually reviewed boxes are reserved for evaluation. We instead use the glyph/render recognizer to ask which candidate region best explains the known training reading. For image $I$, label $y=(y_1,\ldots,y_N)$, and candidate box $b$, we select:
 
 $$
- b^*=\arg\max_b\sum_{j=1}^{N}\log P_\theta(y_j\mid\operatorname{crop}(I,b),j).
+ b^*=\arg\max_b\sum_{j=1}^{N}\log P_\theta(y_j\mid\mathrm{crop}(I,b),j).
 $$
 
 Here, $N$ is the wheel count, $y_j$ is its labelled digit at position $j$, and $P_\theta$ is the fixed recognizer with parameters $\theta$. The crop function extracts a candidate strip from $I$. Summing log-probabilities scores how well the entire labelled sequence fits that crop. The box describes centre, height, wheel spacing, and angle. A coarse position/size search is followed by local refinement; the script retains candidates whose geometric mean labelled-digit probability is at least approximately 0.5.
