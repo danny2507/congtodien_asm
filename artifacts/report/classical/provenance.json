@@ -1,9 +1,0 @@
-{
- "evaluation": "runs/localization_r2/evaluation.json",
- "seed": 5,
- "files": [
-  "006603.jpg",
-  "001557.jpg",
-  "00000 (20).jpg"
- ]
-}

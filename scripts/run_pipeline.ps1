@@ -34,6 +34,4 @@ if ($WithRealData) {
     & $projectPython @realArgs
     if ($LASTEXITCODE -ne 0) { throw 'Real evaluation failed' }
 }
-& $projectPython -m meterread.reporting.report_results --run $runPath --output "$runPath/RESULTS.md"
-if ($LASTEXITCODE -ne 0) { throw 'Result report failed' }
-Write-Output "Completed: $runPath/RESULTS.md"
+Write-Output "Completed: $runPath/evaluation"

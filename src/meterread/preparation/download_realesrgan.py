@@ -1,4 +1,4 @@
-"""Download official Real-ESRGAN x2 weights and inert architecture references."""
+"""Download official Real-ESRGAN x2 weights and their upstream licenses."""
 from meterread.paths import PROJECT_ROOT
 from pathlib import Path
 from .download_datasets import download
@@ -16,13 +16,10 @@ def main(argv=None):
     download(url,root/'RealESRGAN_x2plus.pth',70_000_000,SHA256)
     references={
         'Real-ESRGAN_LICENSE.txt':f'https://raw.githubusercontent.com/xinntao/Real-ESRGAN/{REAL}/LICENSE',
-        'Real-ESRGAN_inference.py':f'https://raw.githubusercontent.com/xinntao/Real-ESRGAN/{REAL}/inference_realesrgan.py',
         'BasicSR_LICENSE.txt':f'https://raw.githubusercontent.com/XPixelGroup/BasicSR/{BASIC}/LICENSE.txt',
-        'rrdbnet_arch.py':f'https://raw.githubusercontent.com/XPixelGroup/BasicSR/{BASIC}/basicsr/archs/rrdbnet_arch.py',
-        'arch_util.py':f'https://raw.githubusercontent.com/XPixelGroup/BasicSR/{BASIC}/basicsr/archs/arch_util.py',
     }
     for name,url in references.items():download(url,root/'upstream'/name,100_000)
     print('Official general-image SR x2 weights verified:',SHA256)
-    print('Architecture references downloaded as files only; no import or model execution.')
+    print('Upstream licenses saved in data/pretrained/upstream/.')
 
 if __name__=='__main__':main()
